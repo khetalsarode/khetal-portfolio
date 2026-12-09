@@ -13,7 +13,7 @@ export const profile = {
     linkedin: "https://www.linkedin.com/in/khetal-sarode-3b0a80118/",
     github: "https://github.com/khetalsarode",
   },
-  sketchImage: "/profile-sketch.jpg",
+  sketchImage: "/profile-sketch.jpg", // intro portrait photo
   about: [
     "I am a Python developer with 5+ years of experience delivering web applications, REST APIs, and data-processing automation for cross-functional teams.",
     "At Shivaami Cloud Services I own full-stack workflows — schema design in MySQL, backend services in Flask and Django, and React interfaces that keep product teams moving.",
