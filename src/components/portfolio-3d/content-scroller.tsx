@@ -78,20 +78,25 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
             }
           >
             {sketchReady ? (
-              <div className="relative mx-auto w-full max-w-[280px] lg:mx-0 lg:max-w-none">
+              <figure className="relative mx-auto w-full max-w-[260px] lg:mx-0 lg:max-w-[300px]">
                 <div
-                  className="absolute -inset-3 rounded-sm bg-gradient-to-br from-[#c9852d]/35 via-transparent to-[#14a396]/25 blur-xl"
+                  className="absolute -inset-4 rounded-full bg-[radial-gradient(circle_at_50%_40%,rgba(201,133,45,0.22),transparent_65%)] blur-2xl"
                   aria-hidden
                 />
-                <div className="relative overflow-hidden rounded-sm border border-white/20 bg-[#101820] shadow-[0_24px_60px_-30px_rgba(0,0,0,0.9)]">
-                  <img
-                    src={profile.sketchImage}
-                    alt={`Sketch portrait of ${profile.name}`}
-                    className="aspect-square w-full object-cover object-top"
-                    onError={() => setSketchReady(false)}
-                  />
+                <div className="relative overflow-hidden rounded-[1.25rem] border border-white/25 bg-[#f4efe6] p-2 shadow-[0_28px_70px_-36px_rgba(0,0,0,0.95)]">
+                  <div className="overflow-hidden rounded-[0.9rem] border border-[#d7cbb8] bg-[#f7f2ea]">
+                    <img
+                      src={profile.sketchImage}
+                      alt={`Professional sketch portrait of ${profile.name}`}
+                      className="aspect-[4/5] w-full object-cover object-[center_18%]"
+                      onError={() => setSketchReady(false)}
+                    />
+                  </div>
                 </div>
-              </div>
+                <figcaption className="mt-3 text-center font-mono text-[0.65rem] tracking-[0.18em] text-white/45 uppercase">
+                  Portrait sketch
+                </figcaption>
+              </figure>
             ) : null}
             <div>
               <p className="font-mono text-[0.72rem] tracking-[0.24em] text-[#ffb454] uppercase">
