@@ -167,6 +167,29 @@
   }
 }
 
+@keyframes loader-ring-pulse {
+  0% {
+    transform: scale(0.86);
+    opacity: 0.55;
+  }
+  70% {
+    transform: scale(1.18);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.18);
+    opacity: 0;
+  }
+}
+
+.loader-ring {
+  animation: loader-ring-pulse 1.8s ease-out infinite;
+}
+
+.loader-ring-delayed {
+  animation: loader-ring-pulse 1.8s ease-out 0.55s infinite;
+}
+
 @keyframes tech-orbit-spin {
   to {
     transform: rotate(360deg);
@@ -223,7 +246,9 @@
   .stage-aside-item,
   .metric-bar,
   .tech-orbit,
-  .tech-orbit-counter {
+  .tech-orbit-counter,
+  .loader-ring,
+  .loader-ring-delayed {
     animation: none !important;
   }
 

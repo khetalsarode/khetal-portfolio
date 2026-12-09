@@ -4,6 +4,7 @@ import { Canvas } from "@react-three/fiber";
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { ContentScroller } from "@/components/portfolio-3d/content-scroller";
 import { Hud } from "@/components/portfolio-3d/hud";
+import { ProfileLoader } from "@/components/portfolio-3d/profile-loader";
 import {
   MobileAnalysisSheet,
   StageAside,
@@ -48,7 +49,7 @@ export function Portfolio3DExperience() {
   }, []);
 
   if (!ready) {
-    return <div className="min-h-svh bg-[#0a1017]" />;
+    return <ProfileLoader />;
   }
 
   if (reducedMotion) {
