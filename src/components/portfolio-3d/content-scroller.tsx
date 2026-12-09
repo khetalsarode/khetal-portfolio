@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { profile, stages, totalPages } from "@/components/portfolio-3d/sections-data";
 import { portfolioScroll } from "@/components/portfolio-3d/scroll-store";
 
@@ -36,6 +36,7 @@ type ContentScrollerProps = {
 
 export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProps) {
   const localRef = useRef<HTMLDivElement | null>(null);
+  const [sketchReady, setSketchReady] = useState(true);
 
   useEffect(() => {
     const el = localRef.current;
@@ -69,22 +70,48 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
     >
       <Stage id="intro">
         <Panel>
-          <p className="font-mono text-[0.72rem] tracking-[0.24em] text-[#ffb454] uppercase">
-            {stages[0].eyebrow}
-          </p>
-          <h1 className="mt-4 font-display text-[clamp(2.8rem,9vw,6rem)] leading-[0.9] font-semibold tracking-[-0.05em]">
-            {profile.firstName}
-            <span className="block text-[#ffb454]">{profile.lastName}</span>
-          </h1>
-          <p className="mt-3 font-mono text-xs tracking-[0.18em] text-white/60 uppercase">
-            {profile.title} · {profile.location}
-          </p>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/80 sm:text-lg">
-            {profile.tagline}
-          </p>
-          <p className="mt-8 font-mono text-[0.7rem] tracking-[0.2em] text-[#9fe8db] uppercase">
-            Scroll to travel through my details in 3D
-          </p>
+          <div
+            className={
+              sketchReady
+                ? "grid items-center gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]"
+                : "grid items-center gap-8"
+            }
+          >
+            {sketchReady ? (
+              <div className="relative mx-auto w-full max-w-[280px] lg:mx-0 lg:max-w-none">
+                <div
+                  className="absolute -inset-3 rounded-sm bg-gradient-to-br from-[#c9852d]/35 via-transparent to-[#14a396]/25 blur-xl"
+                  aria-hidden
+                />
+                <div className="relative overflow-hidden rounded-sm border border-white/20 bg-[#101820] shadow-[0_24px_60px_-30px_rgba(0,0,0,0.9)]">
+                  <img
+                    src={profile.sketchImage}
+                    alt={`Sketch portrait of ${profile.name}`}
+                    className="aspect-[4/5] w-full object-cover object-top"
+                    onError={() => setSketchReady(false)}
+                  />
+                </div>
+              </div>
+            ) : null}
+            <div>
+              <p className="font-mono text-[0.72rem] tracking-[0.24em] text-[#ffb454] uppercase">
+                {stages[0].eyebrow}
+              </p>
+              <h1 className="mt-4 font-display text-[clamp(2.8rem,9vw,6rem)] leading-[0.9] font-semibold tracking-[-0.05em]">
+                {profile.firstName}
+                <span className="block text-[#ffb454]">{profile.lastName}</span>
+              </h1>
+              <p className="mt-3 font-mono text-xs tracking-[0.18em] text-white/60 uppercase">
+                {profile.title} · {profile.location}
+              </p>
+              <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/80 sm:text-lg">
+                {profile.tagline}
+              </p>
+              <p className="mt-8 font-mono text-[0.7rem] tracking-[0.2em] text-[#9fe8db] uppercase">
+                Scroll to travel through my details in 3D
+              </p>
+            </div>
+          </div>
         </Panel>
       </Stage>
 

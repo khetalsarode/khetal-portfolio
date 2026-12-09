@@ -12,7 +12,7 @@ const Portfolio3DExperience = dynamic(
     loading: () => (
       <div className="flex min-h-svh items-center justify-center bg-[#070b10] text-white">
         <p className="font-mono text-xs tracking-[0.2em] text-[#ffb454] uppercase">
-          Loading 3D portfolio…
+          Loading profile
         </p>
       </div>
     ),
