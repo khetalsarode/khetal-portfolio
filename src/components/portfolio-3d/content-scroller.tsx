@@ -28,11 +28,9 @@ function Stage({
   return (
     <section
       id={id}
-      className="flex min-h-svh w-full snap-start items-center px-5 pt-24 pb-20 sm:px-8 sm:pt-28 lg:px-12"
+      className="flex min-h-full w-full snap-start items-center py-3 lg:py-4"
     >
-      <div className="mx-auto w-full max-w-3xl lg:mr-[min(42vw,28rem)] lg:ml-6 lg:max-w-xl xl:mr-[min(40vw,30rem)] xl:ml-10 xl:max-w-2xl">
-        {children}
-      </div>
+      <div className="w-full">{children}</div>
     </section>
   );
 }
@@ -190,7 +188,7 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
         localRef.current = node;
         scrollerRef.current = node;
       }}
-      className="portfolio-scroll relative z-10 h-svh overflow-y-auto scroll-smooth overscroll-contain text-slate-100"
+      className="portfolio-scroll relative z-10 h-full overflow-y-auto scroll-smooth overscroll-contain text-slate-100"
       style={{ scrollSnapType: "y proximity" }}
     >
       <Stage id="intro">

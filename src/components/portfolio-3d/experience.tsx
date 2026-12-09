@@ -80,8 +80,17 @@ export function Portfolio3DExperience() {
       </div>
 
       <Hud activeIndex={activeIndex} onJump={onJump} />
-      <StageAside activeIndex={activeIndex} />
-      <ContentScroller onProgress={onProgress} scrollerRef={scrollerRef} />
+
+      <div className="absolute inset-0 z-10">
+        <div className="mx-auto grid h-full max-w-6xl grid-cols-1 gap-4 px-4 pt-[4.5rem] pb-12 sm:gap-5 sm:px-6 lg:max-w-7xl lg:grid-cols-[minmax(0,1.2fr)_minmax(17.5rem,0.88fr)] lg:gap-5 xl:gap-6 xl:px-8">
+          <div className="min-h-0">
+            <ContentScroller onProgress={onProgress} scrollerRef={scrollerRef} />
+          </div>
+          <div className="hidden min-h-0 lg:block">
+            <StageAside activeIndex={activeIndex} />
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

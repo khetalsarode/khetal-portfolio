@@ -95,35 +95,48 @@ function OrbitTechs({ names }: { names: string[] }) {
 }
 
 function IntroAside() {
+  const coreStack = ["Python", "Flask", "Django", "ReactJS", "MySQL", "REST APIs"];
   return (
     <AsideShell
       stageKey="intro"
-      eyebrow="Live signal"
-      title="Python delivery, end to end"
+      eyebrow="Profile signal"
+      title="What you will scroll through"
     >
       <div className="space-y-4">
-        <div className="stage-aside-item rounded-2xl border border-white/10 bg-white/[0.04] p-5">
-          <p className="text-xs tracking-[0.14em] text-slate-400 uppercase">
-            Availability
-          </p>
-          <p className="mt-2 font-display text-xl font-semibold text-teal-300">
-            {profile.availability.status}
-          </p>
-          <p className="mt-1 text-sm text-slate-400">
-            {profile.availability.preference}
-          </p>
-        </div>
-        <div className="grid grid-cols-3 gap-3">
-          {profile.availability.focus.map((item, index) => (
+        <div className="grid grid-cols-2 gap-3">
+          {profile.metrics.slice(0, 4).map((item, index) => (
             <div
-              key={item}
-              className="stage-aside-item rounded-xl border border-teal-400/20 bg-teal-400/5 px-3 py-4 text-center"
-              style={{ animationDelay: `${(index + 1) * 100}ms` }}
+              key={item.label}
+              className="stage-aside-item rounded-xl border border-white/10 bg-white/[0.03] p-3"
+              style={{ animationDelay: `${index * 70}ms` }}
             >
-              <p className="text-xs font-medium text-teal-200">{item}</p>
+              <p className="font-display text-lg font-semibold text-teal-300">
+                {item.value}
+              </p>
+              <p className="mt-1 text-[0.7rem] text-slate-400">{item.label}</p>
             </div>
           ))}
         </div>
+        <div className="stage-aside-item rounded-2xl border border-white/10 bg-white/[0.04] p-4">
+          <p className="text-[0.7rem] tracking-[0.14em] text-slate-400 uppercase">
+            Core stack preview
+          </p>
+          <div className="mt-4 grid grid-cols-3 gap-3">
+            {coreStack.map((tech, index) => (
+              <div
+                key={tech}
+                className="stage-aside-item"
+                style={{ animationDelay: `${index * 60}ms` }}
+              >
+                <TechMark name={tech} size="sm" />
+              </div>
+            ))}
+          </div>
+        </div>
+        <p className="text-sm leading-relaxed text-slate-400">
+          Left side carries the story. This panel tracks stage analysis as you
+          move through the roadmap.
+        </p>
       </div>
     </AsideShell>
   );
@@ -379,15 +392,12 @@ export function StageAside({ activeIndex }: StageAsideProps) {
   }
 
   return (
-    <aside
-      aria-live="polite"
-      className="pointer-events-none absolute inset-y-0 right-0 z-20 hidden w-[min(42vw,28rem)] lg:block xl:w-[min(40vw,30rem)]"
-    >
-      <div className="flex h-full items-stretch pr-6 pl-4 pt-20 pb-16 xl:pr-10">
-        <div className="relative w-full overflow-hidden rounded-2xl border border-white/10 bg-[#0d1520]/72 p-6 shadow-[0_30px_100px_-50px_rgba(0,0,0,0.9)] backdrop-blur-xl xl:p-8">
-          <div className="pointer-events-none absolute -top-16 -right-10 size-44 rounded-full bg-teal-400/10 blur-3xl" />
-          <div className="pointer-events-none absolute -bottom-20 -left-10 size-48 rounded-full bg-sky-400/10 blur-3xl" />
-          <div className="relative h-full overflow-y-auto panel-scroll">{body}</div>
+    <aside aria-live="polite" className="flex h-full min-h-0 flex-col">
+      <div className="relative flex h-full min-h-0 flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0d1520]/78 p-5 shadow-[0_30px_100px_-50px_rgba(0,0,0,0.9)] backdrop-blur-xl xl:p-6">
+        <div className="pointer-events-none absolute -top-16 -right-10 size-44 rounded-full bg-teal-400/10 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-20 -left-10 size-48 rounded-full bg-sky-400/10 blur-3xl" />
+        <div className="relative min-h-0 flex-1 overflow-y-auto panel-scroll">
+          {body}
         </div>
       </div>
     </aside>
