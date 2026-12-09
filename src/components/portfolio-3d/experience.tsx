@@ -1,23 +1,29 @@
 "use client";
 
-import { Canvas } from "@react-three/fiber";
-import { Suspense, useCallback, useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ContentScroller } from "@/components/portfolio-3d/content-scroller";
 import { Hud } from "@/components/portfolio-3d/hud";
-import { ProfileLoader } from "@/components/portfolio-3d/profile-loader";
 import {
   MobileAnalysisSheet,
   StageAside,
 } from "@/components/portfolio-3d/stage-aside";
-import { World } from "@/components/portfolio-3d/world";
 import { profile, totalPages } from "@/components/portfolio-3d/sections-data";
-import { portfolioScroll } from "@/components/portfolio-3d/scroll-store";
+
+const SceneCanvas = dynamic(
+  () =>
+    import("@/components/portfolio-3d/scene-canvas").then(
+      (mod) => mod.SceneCanvas
+    ),
+  { ssr: false, loading: () => null }
+);
 
 export function Portfolio3DExperience() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [isDesktop, setIsDesktop] = useState(false);
   const [ready, setReady] = useState(false);
+  const [mountScene, setMountScene] = useState(false);
   const scrollerRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -36,6 +42,20 @@ export function Portfolio3DExperience() {
     };
   }, []);
 
+  useEffect(() => {
+    if (!ready || reducedMotion) return;
+
+    let cancelled = false;
+    const timeoutId = window.setTimeout(() => {
+      if (!cancelled) setMountScene(true);
+    }, 80);
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timeoutId);
+    };
+  }, [ready, reducedMotion]);
+
   const onProgress = useCallback((_progress: number, index: number) => {
     setActiveIndex(index);
   }, []);
@@ -49,7 +69,13 @@ export function Portfolio3DExperience() {
   }, []);
 
   if (!ready) {
-    return <ProfileLoader />;
+    return (
+      <div className="flex min-h-svh items-center justify-center bg-[#0a1017]">
+        <div className="h-1 w-40 overflow-hidden rounded-full bg-white/10">
+          <div className="h-full w-1/2 animate-pulse rounded-full bg-teal-400/80" />
+        </div>
+      </div>
+    );
   }
 
   if (reducedMotion) {
@@ -75,24 +101,8 @@ export function Portfolio3DExperience() {
 
   return (
     <div className="relative h-svh w-full overflow-hidden bg-[#0a1017]">
-      <div className="pointer-events-none absolute inset-0 z-0">
-        <Canvas
-          className="h-full w-full"
-          dpr={isDesktop ? [1, 1.5] : [1, 1.15]}
-          camera={{ position: [0, 0.15, 5.4], fov: 42, near: 0.1, far: 60 }}
-          gl={{
-            antialias: true,
-            alpha: false,
-            powerPreference: "high-performance",
-          }}
-          onCreated={() => {
-            portfolioScroll.progress = 0;
-          }}
-        >
-          <Suspense fallback={null}>
-            <World />
-          </Suspense>
-        </Canvas>
+      <div className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_60%_40%,rgba(45,212,191,0.12),transparent_55%),radial-gradient(ellipse_at_30%_70%,rgba(56,189,248,0.08),transparent_50%),#0a1017]">
+        {mountScene ? <SceneCanvas isDesktop={isDesktop} /> : null}
       </div>
 
       <Hud activeIndex={activeIndex} onJump={onJump} />

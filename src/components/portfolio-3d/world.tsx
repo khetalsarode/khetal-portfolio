@@ -1,10 +1,9 @@
 "use client";
 
-import { Float } from "@react-three/drei";
 import { useFrame } from "@react-three/fiber";
 import { useMemo, useRef } from "react";
-import type { Group, Mesh } from "three";
-import * as THREE from "three";
+import type { Group, Mesh, Points } from "three";
+import { MathUtils, BufferAttribute, BufferGeometry, DoubleSide } from "three";
 import { totalPages } from "@/components/portfolio-3d/sections-data";
 import { portfolioScroll } from "@/components/portfolio-3d/scroll-store";
 
@@ -21,10 +20,10 @@ function FloatingCore() {
     mesh.current.rotation.x = t * 0.22 + offset * Math.PI * 0.6;
     mesh.current.rotation.y = t * 0.32;
     mesh.current.position.y = Math.sin(t * 0.55) * 0.22;
-    mesh.current.position.x = THREE.MathUtils.lerp(1.7, -0.2, offset * 0.55);
-    mesh.current.position.z = THREE.MathUtils.lerp(0.1, -8.5, offset);
+    mesh.current.position.x = MathUtils.lerp(1.7, -0.2, offset * 0.55);
+    mesh.current.position.z = MathUtils.lerp(0.1, -8.5, offset);
     mesh.current.scale.setScalar(
-      THREE.MathUtils.lerp(1.25, 0.85, Math.min(offset * 1.15, 1))
+      MathUtils.lerp(1.25, 0.85, Math.min(offset * 1.15, 1))
     );
 
     ring.current.position.copy(mesh.current.position);
@@ -39,35 +38,35 @@ function FloatingCore() {
   return (
     <group>
       <mesh ref={mesh}>
-        <icosahedronGeometry args={[1.15, 1]} />
-        <meshPhysicalMaterial
+        <icosahedronGeometry args={[1.15, 0]} />
+        <meshStandardMaterial
           color="#2dd4bf"
-          roughness={0.12}
-          metalness={0.18}
-          transmission={0.55}
-          thickness={1.05}
+          roughness={0.22}
+          metalness={0.35}
           transparent
-          opacity={0.82}
+          opacity={0.88}
+          emissive="#0f766e"
+          emissiveIntensity={0.18}
         />
       </mesh>
       <mesh ref={ring} scale={1.7}>
-        <torusGeometry args={[1.28, 0.035, 24, 120]} />
+        <torusGeometry args={[1.28, 0.035, 12, 64]} />
         <meshStandardMaterial
           color="#5eead4"
           metalness={0.55}
-          roughness={0.2}
+          roughness={0.25}
           emissive="#0f766e"
           emissiveIntensity={0.2}
         />
       </mesh>
       <mesh ref={ringB} scale={1.95}>
-        <torusGeometry args={[1.35, 0.018, 16, 100]} />
+        <torusGeometry args={[1.35, 0.018, 10, 48]} />
         <meshStandardMaterial
           color="#7dd3fc"
-          metalness={0.45}
-          roughness={0.25}
+          metalness={0.4}
+          roughness={0.3}
           transparent
-          opacity={0.7}
+          opacity={0.65}
         />
       </mesh>
     </group>
@@ -83,7 +82,6 @@ function OrbitNodes() {
         [-1.5, 0.8, 0.5],
         [0.4, -1.4, 0.7],
         [-0.8, 1.45, -0.2],
-        [1.2, -0.9, -0.4],
       ] as const,
     []
   );
@@ -92,21 +90,21 @@ function OrbitNodes() {
     if (!group.current) return;
     const offset = portfolioScroll.progress;
     group.current.rotation.y = state.clock.elapsedTime * 0.25;
-    group.current.position.x = THREE.MathUtils.lerp(1.5, 0.2, offset * 0.5);
-    group.current.position.z = THREE.MathUtils.lerp(0, -7.5, offset);
+    group.current.position.x = MathUtils.lerp(1.5, 0.2, offset * 0.5);
+    group.current.position.z = MathUtils.lerp(0, -7.5, offset);
   });
 
   return (
     <group ref={group}>
       {nodes.map((position, index) => (
         <mesh key={index} position={position} scale={0.12 + index * 0.015}>
-          <sphereGeometry args={[1, 24, 24]} />
+          <sphereGeometry args={[1, 12, 12]} />
           <meshStandardMaterial
             color={index % 2 === 0 ? "#2dd4bf" : "#38bdf8"}
             emissive={index % 2 === 0 ? "#0f766e" : "#0369a1"}
             emissiveIntensity={0.25}
-            roughness={0.28}
-            metalness={0.45}
+            roughness={0.3}
+            metalness={0.4}
           />
         </mesh>
       ))}
@@ -127,63 +125,61 @@ function StageFrames() {
     []
   );
 
-  useFrame((_, delta) => {
+  useFrame((state, delta) => {
     if (!group.current) return;
     const targetZ = portfolioScroll.progress * (totalPages - 1) * 4.2;
-    group.current.position.z = THREE.MathUtils.damp(
+    group.current.position.z = MathUtils.damp(
       group.current.position.z,
       targetZ,
       4,
       delta
     );
+    group.current.children.forEach((child, index) => {
+      child.position.y = Math.sin(state.clock.elapsedTime * 0.8 + index) * 0.08;
+    });
   });
 
   return (
     <group ref={group}>
       {frames.map((frame) => (
-        <Float
+        <group
           key={frame.index}
-          speed={1.1 + frame.index * 0.05}
-          rotationIntensity={0.12}
-          floatIntensity={0.2}
+          position={[frame.x, 0.05, frame.z]}
+          rotation={[0, frame.rotY, 0]}
         >
-          <mesh position={[frame.x, 0.05, frame.z]} rotation={[0, frame.rotY, 0]}>
+          <mesh>
             <planeGeometry args={[3.1, 4.1]} />
-            <meshPhysicalMaterial
+            <meshStandardMaterial
               color="#163042"
-              roughness={0.28}
-              metalness={0.2}
+              roughness={0.4}
+              metalness={0.15}
               transparent
-              opacity={0.28}
-              transmission={0.16}
-              thickness={0.35}
-              side={THREE.DoubleSide}
+              opacity={0.26}
+              side={DoubleSide}
             />
           </mesh>
-          <mesh
-            position={[frame.x, 0.05, frame.z + 0.03]}
-            rotation={[0, frame.rotY, 0]}
-          >
-            <ringGeometry args={[1.75, 1.9, 64]} />
-            <meshBasicMaterial color="#2dd4bf" transparent opacity={0.28} />
+          <mesh position={[0, 0, 0.03]}>
+            <ringGeometry args={[1.75, 1.9, 32]} />
+            <meshBasicMaterial color="#2dd4bf" transparent opacity={0.24} />
           </mesh>
-        </Float>
+        </group>
       ))}
     </group>
   );
 }
 
 function OrbitDust() {
-  const points = useRef<THREE.Points>(null);
+  const points = useRef<Points>(null);
   const geometry = useMemo(() => {
-    const geo = new THREE.BufferGeometry();
-    const arr = new Float32Array(380 * 3);
-    for (let i = 0; i < 380; i += 1) {
+    const geo = new BufferGeometry();
+    const count = 140;
+    const arr = new Float32Array(count * 3);
+    for (let i = 0; i < count; i += 1) {
       arr[i * 3] = (Math.random() - 0.5) * 16;
       arr[i * 3 + 1] = (Math.random() - 0.5) * 9;
       arr[i * 3 + 2] = -Math.random() * 30;
     }
-    geo.setAttribute("position", new THREE.BufferAttribute(arr, 3));
+    geo.setAttribute("position", new BufferAttribute(arr, 3));
     return geo;
   }, []);
 
@@ -199,7 +195,7 @@ function OrbitDust() {
         size={0.028}
         color="#99f6e4"
         transparent
-        opacity={0.45}
+        opacity={0.4}
         depthWrite={false}
       />
     </points>
@@ -222,15 +218,15 @@ function RoadmapSpine() {
     if (!group.current || !nodesRef.current) return;
     const offset = portfolioScroll.progress;
     const targetZ = offset * (totalPages - 1) * 4.2;
-    group.current.position.z = THREE.MathUtils.damp(
+    group.current.position.z = MathUtils.damp(
       group.current.position.z,
       targetZ,
       4,
       delta
     );
-    group.current.position.x = THREE.MathUtils.damp(
+    group.current.position.x = MathUtils.damp(
       group.current.position.x,
-      THREE.MathUtils.lerp(2.25, 1.65, offset),
+      MathUtils.lerp(2.25, 1.65, offset),
       3,
       delta
     );
@@ -239,11 +235,11 @@ function RoadmapSpine() {
       const active = Math.abs(offset * (totalPages - 1) - index) < 0.55;
       const mesh = child as Mesh;
       mesh.scale.setScalar(
-        THREE.MathUtils.damp(mesh.scale.x, active ? 1.35 : 0.85, 6, delta)
+        MathUtils.damp(mesh.scale.x, active ? 1.35 : 0.85, 6, delta)
       );
-      const mat = mesh.material as THREE.MeshStandardMaterial;
+      const mat = mesh.material as { emissiveIntensity?: number };
       if (mat?.emissiveIntensity !== undefined) {
-        mat.emissiveIntensity = THREE.MathUtils.damp(
+        mat.emissiveIntensity = MathUtils.damp(
           mat.emissiveIntensity,
           active ? 0.55 : 0.12,
           6,
@@ -259,13 +255,13 @@ function RoadmapSpine() {
         position={[0, 0, -((totalPages - 1) * 4.2) / 2]}
         rotation={[Math.PI / 2, 0, 0]}
       >
-        <cylinderGeometry args={[0.018, 0.018, (totalPages - 1) * 4.2, 16]} />
+        <cylinderGeometry args={[0.018, 0.018, (totalPages - 1) * 4.2, 8]} />
         <meshStandardMaterial
           color="#2dd4bf"
           emissive="#0f766e"
           emissiveIntensity={0.25}
-          metalness={0.4}
-          roughness={0.3}
+          metalness={0.35}
+          roughness={0.35}
           transparent
           opacity={0.7}
         />
@@ -278,8 +274,8 @@ function RoadmapSpine() {
               color="#5eead4"
               emissive="#14b8a6"
               emissiveIntensity={0.12}
-              metalness={0.55}
-              roughness={0.22}
+              metalness={0.5}
+              roughness={0.25}
             />
           </mesh>
         ))}
@@ -292,13 +288,13 @@ function CameraRig() {
   useFrame((state, delta) => {
     const offset = portfolioScroll.progress;
     const camera = state.camera;
-    camera.position.z = THREE.MathUtils.damp(
+    camera.position.z = MathUtils.damp(
       camera.position.z,
       5.5 - offset * 2.0,
       4,
       delta
     );
-    camera.position.y = THREE.MathUtils.damp(
+    camera.position.y = MathUtils.damp(
       camera.position.y,
       0.15 + Math.sin(offset * Math.PI) * 0.12,
       4,
@@ -314,11 +310,10 @@ export function World() {
   return (
     <>
       <color attach="background" args={["#0a1017"]} />
-      <fog attach="fog" args={["#0a1017", 6.5, 26]} />
-      <ambientLight intensity={0.55} />
-      <directionalLight position={[4, 6, 2]} intensity={1.1} color="#e2e8f0" />
-      <pointLight position={[-3, 2, 2]} intensity={0.9} color="#2dd4bf" />
-      <pointLight position={[3, -1, -3]} intensity={0.55} color="#38bdf8" />
+      <fog attach="fog" args={["#0a1017", 7, 24]} />
+      <ambientLight intensity={0.6} />
+      <directionalLight position={[4, 6, 2]} intensity={1} color="#e2e8f0" />
+      <pointLight position={[-3, 2, 2]} intensity={0.75} color="#2dd4bf" />
       <CameraRig />
       <FloatingCore />
       <OrbitNodes />
