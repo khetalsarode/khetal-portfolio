@@ -18,19 +18,22 @@ export function Hud({ onJump, activeIndex }: HudProps) {
 
   return (
     <>
-      <header className="pointer-events-none fixed inset-x-0 top-0 z-40 border-b border-white/5 bg-[#0a1017]/55 backdrop-blur-md">
-        <div className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between px-5 sm:px-8">
-          <p className="pointer-events-auto font-display text-sm font-semibold tracking-tight text-white">
+      <header className="pointer-events-none fixed inset-x-0 top-0 z-40 border-b border-white/5 bg-[#0a1017]/55 pt-[env(safe-area-inset-top)] backdrop-blur-md">
+        <div className="mx-auto flex h-14 w-full max-w-7xl items-center justify-between gap-3 px-3 sm:px-6 xl:px-8">
+          <p className="pointer-events-auto truncate font-display text-sm font-semibold tracking-tight text-white">
             {profile.name}
           </p>
-          <nav className="pointer-events-auto hidden items-center gap-5 lg:flex" aria-label="Primary">
+          <nav
+            className="pointer-events-auto hidden items-center gap-3 xl:flex xl:gap-4"
+            aria-label="Primary"
+          >
             {stages.map((stage, index) => (
               <button
                 key={stage.id}
                 type="button"
                 onClick={() => onJump(index)}
                 className={cn(
-                  "text-xs font-medium transition",
+                  "whitespace-nowrap text-xs font-medium transition",
                   activeIndex === index
                     ? "text-teal-300"
                     : "text-slate-400 hover:text-white"
@@ -42,7 +45,7 @@ export function Hud({ onJump, activeIndex }: HudProps) {
           </nav>
           <button
             type="button"
-            className="pointer-events-auto rounded-md border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-medium text-white lg:hidden"
+            className="pointer-events-auto rounded-md border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-medium text-white xl:hidden"
             onClick={() => setOpen((value) => !value)}
           >
             {open ? "Close" : "Menu"}
@@ -50,12 +53,12 @@ export function Hud({ onJump, activeIndex }: HudProps) {
         </div>
       </header>
 
-      <div className="pointer-events-none fixed inset-x-0 bottom-0 z-40">
-        <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-5 pb-4 sm:px-8">
-          <p className="text-xs text-slate-400">
+      <div className="pointer-events-none fixed inset-x-0 bottom-0 z-40 pb-[env(safe-area-inset-bottom)]">
+        <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-3 px-3 pb-3 sm:gap-4 sm:px-6 sm:pb-4 xl:px-8">
+          <p className="shrink-0 text-[0.7rem] text-slate-400 sm:text-xs">
             {stages[activeIndex]?.label} · {activeIndex + 1}/{totalPages}
           </p>
-          <div className="h-0.5 flex-1 max-w-xs overflow-hidden rounded-full bg-white/10">
+          <div className="h-0.5 min-w-0 flex-1 max-w-[10rem] overflow-hidden rounded-full bg-white/10 sm:max-w-xs">
             <div
               className="h-full bg-teal-400 transition-[width] duration-300"
               style={{ width: `${((activeIndex + 1) / totalPages) * 100}%` }}
@@ -65,8 +68,8 @@ export function Hud({ onJump, activeIndex }: HudProps) {
       </div>
 
       {open ? (
-        <div className="fixed inset-0 z-50 bg-[#0a1017]/96 backdrop-blur-md lg:hidden">
-          <div className="mx-auto flex h-14 max-w-md items-center justify-between px-5">
+        <div className="fixed inset-0 z-50 bg-[#0a1017]/96 backdrop-blur-md xl:hidden">
+          <div className="mx-auto flex h-14 max-w-md items-center justify-between px-4 pt-[env(safe-area-inset-top)] sm:px-5">
             <p className="text-sm text-slate-400">Navigate</p>
             <button
               type="button"
@@ -76,7 +79,7 @@ export function Hud({ onJump, activeIndex }: HudProps) {
               Close
             </button>
           </div>
-          <div className="mx-auto flex max-w-md flex-col gap-1 px-5 pb-8">
+          <div className="mx-auto flex max-h-[calc(100svh-4rem)] max-w-md flex-col gap-1 overflow-y-auto px-4 pb-8 sm:px-5">
             {stages.map((stage, index) => (
               <button
                 key={stage.id}

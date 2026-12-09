@@ -7,6 +7,7 @@ import { cn } from "cn";
 
 type StageAsideProps = {
   activeIndex: number;
+  className?: string;
 };
 
 function AsideShell({
@@ -23,15 +24,15 @@ function AsideShell({
   return (
     <div
       key={stageKey}
-      className="stage-aside-panel pointer-events-auto flex h-full flex-col justify-center"
+      className="stage-aside-panel pointer-events-auto flex h-full flex-col justify-start sm:justify-center"
     >
-      <p className="text-[0.7rem] font-medium tracking-[0.18em] text-teal-300/90 uppercase">
+      <p className="text-[0.65rem] font-medium tracking-[0.18em] text-teal-300/90 uppercase sm:text-[0.7rem]">
         {eyebrow}
       </p>
-      <h3 className="mt-2 font-display text-2xl font-semibold tracking-tight text-white xl:text-3xl">
+      <h3 className="mt-2 font-display text-xl font-semibold tracking-tight text-white sm:text-2xl xl:text-3xl">
         {title}
       </h3>
-      <div className="mt-6">{children}</div>
+      <div className="mt-4 sm:mt-6">{children}</div>
     </div>
   );
 }
@@ -42,9 +43,13 @@ function MetricBars({
   items: { label: string; value: number }[];
 }) {
   return (
-    <div className="space-y-4">
+    <div className="space-y-3 sm:space-y-4">
       {items.map((item, index) => (
-        <div key={item.label} className="stage-aside-item" style={{ animationDelay: `${index * 90}ms` }}>
+        <div
+          key={item.label}
+          className="stage-aside-item"
+          style={{ animationDelay: `${index * 90}ms` }}
+        >
           <div className="mb-1.5 flex items-center justify-between gap-3 text-xs">
             <span className="text-slate-300">{item.label}</span>
             <span className="font-medium text-teal-300">{item.value}%</span>
@@ -63,7 +68,7 @@ function MetricBars({
 
 function OrbitTechs({ names }: { names: string[] }) {
   return (
-    <div className="relative mx-auto aspect-square w-full max-w-[22rem]">
+    <div className="tech-orbit-frame relative mx-auto aspect-square w-full max-w-[14rem] sm:max-w-[18rem] xl:max-w-[22rem]">
       <div className="absolute inset-[18%] rounded-full border border-teal-400/20" />
       <div className="absolute inset-[32%] rounded-full border border-sky-400/15" />
       <div className="tech-orbit absolute inset-0">
@@ -72,9 +77,9 @@ function OrbitTechs({ names }: { names: string[] }) {
           return (
             <div
               key={name}
-              className="absolute top-1/2 left-1/2"
+              className="tech-orbit-slot absolute top-1/2 left-1/2"
               style={{
-                transform: `rotate(${angle}deg) translateY(-8.5rem) rotate(-${angle}deg)`,
+                ["--orbit-angle" as string]: `${angle}deg`,
               }}
             >
               <div className="tech-orbit-counter">
@@ -85,9 +90,13 @@ function OrbitTechs({ names }: { names: string[] }) {
         })}
       </div>
       <div className="absolute inset-0 flex items-center justify-center">
-        <div className="rounded-2xl border border-white/10 bg-[#121a24]/80 px-4 py-3 text-center backdrop-blur-md">
-          <p className="font-display text-sm font-semibold text-white">Stack focus</p>
-          <p className="mt-1 text-xs text-slate-400">Live project signals</p>
+        <div className="rounded-2xl border border-white/10 bg-[#121a24]/80 px-3 py-2 text-center backdrop-blur-md sm:px-4 sm:py-3">
+          <p className="font-display text-xs font-semibold text-white sm:text-sm">
+            Stack focus
+          </p>
+          <p className="mt-1 text-[0.65rem] text-slate-400 sm:text-xs">
+            Live project signals
+          </p>
         </div>
       </div>
     </div>
@@ -103,25 +112,27 @@ function IntroAside() {
       title="What you will scroll through"
     >
       <div className="space-y-4">
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
           {profile.metrics.slice(0, 4).map((item, index) => (
             <div
               key={item.label}
               className="stage-aside-item rounded-xl border border-white/10 bg-white/[0.03] p-3"
               style={{ animationDelay: `${index * 70}ms` }}
             >
-              <p className="font-display text-lg font-semibold text-teal-300">
+              <p className="font-display text-base font-semibold text-teal-300 sm:text-lg">
                 {item.value}
               </p>
-              <p className="mt-1 text-[0.7rem] text-slate-400">{item.label}</p>
+              <p className="mt-1 text-[0.65rem] text-slate-400 sm:text-[0.7rem]">
+                {item.label}
+              </p>
             </div>
           ))}
         </div>
-        <div className="stage-aside-item rounded-2xl border border-white/10 bg-white/[0.04] p-4">
-          <p className="text-[0.7rem] tracking-[0.14em] text-slate-400 uppercase">
+        <div className="stage-aside-item rounded-2xl border border-white/10 bg-white/[0.04] p-3 sm:p-4">
+          <p className="text-[0.65rem] tracking-[0.14em] text-slate-400 uppercase sm:text-[0.7rem]">
             Core stack preview
           </p>
-          <div className="mt-4 grid grid-cols-3 gap-3">
+          <div className="mt-3 grid grid-cols-3 gap-2 sm:mt-4 sm:gap-3">
             {coreStack.map((tech, index) => (
               <div
                 key={tech}
@@ -133,10 +144,6 @@ function IntroAside() {
             ))}
           </div>
         </div>
-        <p className="text-sm leading-relaxed text-slate-400">
-          Left side carries the story. This panel tracks stage analysis as you
-          move through the roadmap.
-        </p>
       </div>
     </AsideShell>
   );
@@ -153,17 +160,19 @@ function AboutAside() {
           { label: "React delivery", value: 78 },
         ]}
       />
-      <div className="mt-6 grid grid-cols-2 gap-3">
+      <div className="mt-5 grid grid-cols-2 gap-2.5 sm:mt-6 sm:gap-3">
         {profile.metrics.slice(0, 4).map((item, index) => (
           <div
             key={item.label}
             className="stage-aside-item rounded-xl border border-white/10 bg-white/[0.03] p-3"
             style={{ animationDelay: `${index * 80}ms` }}
           >
-            <p className="font-display text-lg font-semibold text-white">
+            <p className="font-display text-base font-semibold text-white sm:text-lg">
               {item.value}
             </p>
-            <p className="mt-1 text-[0.7rem] text-slate-400">{item.label}</p>
+            <p className="mt-1 text-[0.65rem] text-slate-400 sm:text-[0.7rem]">
+              {item.label}
+            </p>
           </div>
         ))}
       </div>
@@ -178,15 +187,15 @@ function ExperienceAside() {
       eyebrow="Career pulse"
       title="Role progression"
     >
-      <div className="relative space-y-3 pl-2">
-        <span className="absolute top-2 bottom-2 left-[1.15rem] w-px bg-gradient-to-b from-teal-400 via-teal-400/40 to-transparent" />
+      <div className="relative space-y-3 pl-1 sm:pl-2">
+        <span className="absolute top-2 bottom-2 left-[1.05rem] w-px bg-gradient-to-b from-teal-400 via-teal-400/40 to-transparent sm:left-[1.15rem]" />
         {profile.experience.map((job, index) => (
           <div
             key={`${job.company}-${job.role}`}
-            className="stage-aside-item relative grid grid-cols-[28px_1fr] gap-3"
+            className="stage-aside-item relative grid grid-cols-[24px_1fr] gap-2.5 sm:grid-cols-[28px_1fr] sm:gap-3"
             style={{ animationDelay: `${index * 90}ms` }}
           >
-            <span className="mt-2 size-3 justify-self-center rounded-full border border-teal-300 bg-[#0a1017] shadow-[0_0_0_4px_rgba(45,212,191,0.12)]" />
+            <span className="mt-2 size-2.5 justify-self-center rounded-full border border-teal-300 bg-[#0a1017] shadow-[0_0_0_4px_rgba(45,212,191,0.12)] sm:size-3" />
             <div className="rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2.5">
               <p className="text-sm font-medium text-white">{job.role}</p>
               <p className="text-xs text-teal-300/90">{job.company}</p>
@@ -213,33 +222,35 @@ function ProjectsAside({ cycle }: { cycle: number }) {
       eyebrow="Project stack"
       title={project.name}
     >
-      <p className="mb-5 text-sm leading-relaxed text-slate-400">
+      <p className="mb-4 text-sm leading-relaxed text-slate-400 sm:mb-5">
         Technologies in focus for this build, with a rotating analysis view across
         selected projects.
       </p>
-      <div className="mb-6 grid grid-cols-4 gap-3">
+      <div className="mb-5 grid grid-cols-3 gap-2 sm:mb-6 sm:grid-cols-4 sm:gap-3">
         {project.stack.map((tech, index) => (
           <div
             key={tech}
             className="stage-aside-item"
             style={{ animationDelay: `${index * 70}ms` }}
           >
-            <TechMark name={tech} size="md" />
+            <TechMark name={tech} size="sm" />
           </div>
         ))}
       </div>
       <OrbitTechs names={allTech.slice(0, 8)} />
-      <div className="mt-6 rounded-xl border border-white/10 bg-white/[0.03] p-4">
-        <p className="text-[0.7rem] tracking-[0.14em] text-slate-400 uppercase">
+      <div className="mt-5 rounded-xl border border-white/10 bg-white/[0.03] p-3 sm:mt-6 sm:p-4">
+        <p className="text-[0.65rem] tracking-[0.14em] text-slate-400 uppercase sm:text-[0.7rem]">
           Stack mix across selected builds
         </p>
-        <MetricBars
-          items={[
-            { label: "Python / ML", value: 86 },
-            { label: "SQL / data prep", value: 80 },
-            { label: "Dashboards", value: 72 },
-          ]}
-        />
+        <div className="mt-3">
+          <MetricBars
+            items={[
+              { label: "Python / ML", value: 86 },
+              { label: "SQL / data prep", value: 80 },
+              { label: "Dashboards", value: 72 },
+            ]}
+          />
+        </div>
       </div>
     </AsideShell>
   );
@@ -249,7 +260,7 @@ function SkillsAside() {
   const skills = profile.skillGroups.flatMap((group) => group.items).slice(0, 12);
   return (
     <AsideShell stageKey="skills" eyebrow="Capability map" title="Tech constellation">
-      <div className="grid grid-cols-4 gap-x-2 gap-y-5">
+      <div className="grid grid-cols-3 gap-x-2 gap-y-4 sm:grid-cols-4 sm:gap-y-5">
         {skills.map((skill, index) => (
           <div
             key={skill}
@@ -275,7 +286,7 @@ function EducationAside() {
         {profile.education.map((item, index) => (
           <div
             key={item.credential}
-            className="stage-aside-item rounded-xl border border-white/10 bg-white/[0.03] p-4"
+            className="stage-aside-item rounded-xl border border-white/10 bg-white/[0.03] p-3 sm:p-4"
             style={{ animationDelay: `${index * 80}ms` }}
           >
             <p className="text-sm font-medium text-white">{item.credential}</p>
@@ -299,8 +310,12 @@ function VoiceAside() {
   const item = profile.recommendations[index];
 
   return (
-    <AsideShell stageKey={`voice-${index}`} eyebrow="Collaborator signal" title="In their words">
-      <blockquote className="rounded-2xl border border-teal-400/20 bg-teal-400/[0.06] p-5 text-base leading-relaxed text-slate-200 italic">
+    <AsideShell
+      stageKey={`voice-${index}`}
+      eyebrow="Collaborator signal"
+      title="In their words"
+    >
+      <blockquote className="rounded-2xl border border-teal-400/20 bg-teal-400/[0.06] p-4 text-sm leading-relaxed text-slate-200 italic sm:p-5 sm:text-base">
         “{item.quote}”
       </blockquote>
       <p className="mt-4 text-sm font-medium text-white">{item.name}</p>
@@ -324,7 +339,7 @@ function ContactAside() {
   return (
     <AsideShell stageKey="contact" eyebrow="Next step" title="Ready to connect">
       <div className="space-y-4">
-        <div className="stage-aside-item rounded-2xl border border-white/10 bg-white/[0.04] p-5">
+        <div className="stage-aside-item rounded-2xl border border-white/10 bg-white/[0.04] p-4 sm:p-5">
           <p className="text-sm text-slate-300">{profile.availability.note}</p>
           <div className="mt-4 flex flex-wrap gap-2">
             {profile.availability.focus.map((item) => (
@@ -337,7 +352,10 @@ function ContactAside() {
             ))}
           </div>
         </div>
-        <div className="stage-aside-item grid grid-cols-2 gap-3" style={{ animationDelay: "100ms" }}>
+        <div
+          className="stage-aside-item grid grid-cols-1 gap-3 sm:grid-cols-2"
+          style={{ animationDelay: "100ms" }}
+        >
           <div className="rounded-xl border border-white/10 bg-[#121a24]/70 p-4">
             <p className="text-[0.7rem] text-slate-400 uppercase">Email</p>
             <p className="mt-2 break-all text-sm text-white">{profile.email}</p>
@@ -352,7 +370,7 @@ function ContactAside() {
   );
 }
 
-export function StageAside({ activeIndex }: StageAsideProps) {
+function useStageBody(activeIndex: number) {
   const [projectCycle, setProjectCycle] = useState(0);
   const stage = stages[activeIndex] ?? stages[0];
 
@@ -364,36 +382,35 @@ export function StageAside({ activeIndex }: StageAsideProps) {
     return () => window.clearInterval(id);
   }, [stage.id]);
 
-  let body: React.ReactNode = <IntroAside />;
   switch (stage.id) {
     case "about":
-      body = <AboutAside />;
-      break;
+      return <AboutAside />;
     case "experience":
-      body = <ExperienceAside />;
-      break;
+      return <ExperienceAside />;
     case "projects":
-      body = <ProjectsAside cycle={projectCycle} />;
-      break;
+      return <ProjectsAside cycle={projectCycle} />;
     case "skills":
-      body = <SkillsAside />;
-      break;
+      return <SkillsAside />;
     case "education":
-      body = <EducationAside />;
-      break;
+      return <EducationAside />;
     case "voice":
-      body = <VoiceAside />;
-      break;
+      return <VoiceAside />;
     case "contact":
-      body = <ContactAside />;
-      break;
+      return <ContactAside />;
     default:
-      body = <IntroAside />;
+      return <IntroAside />;
   }
+}
+
+export function StageAside({ activeIndex, className }: StageAsideProps) {
+  const body = useStageBody(activeIndex);
 
   return (
-    <aside aria-live="polite" className="flex h-full min-h-0 flex-col">
-      <div className="relative flex h-full min-h-0 flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0d1520]/78 p-5 shadow-[0_30px_100px_-50px_rgba(0,0,0,0.9)] backdrop-blur-xl xl:p-6">
+    <aside
+      aria-live="polite"
+      className={cn("flex h-full min-h-0 flex-col", className)}
+    >
+      <div className="relative flex h-full min-h-0 flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0d1520]/78 p-4 shadow-[0_30px_100px_-50px_rgba(0,0,0,0.9)] backdrop-blur-xl sm:p-5 xl:p-6">
         <div className="pointer-events-none absolute -top-16 -right-10 size-44 rounded-full bg-teal-400/10 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-20 -left-10 size-48 rounded-full bg-sky-400/10 blur-3xl" />
         <div className="relative min-h-0 flex-1 overflow-y-auto panel-scroll">
@@ -401,5 +418,71 @@ export function StageAside({ activeIndex }: StageAsideProps) {
         </div>
       </div>
     </aside>
+  );
+}
+
+export function MobileAnalysisSheet({ activeIndex }: { activeIndex: number }) {
+  const [open, setOpen] = useState(false);
+  const body = useStageBody(activeIndex);
+  const stage = stages[activeIndex] ?? stages[0];
+
+  useEffect(() => {
+    setOpen(false);
+  }, [activeIndex]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  return (
+    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-30 lg:hidden">
+      <div className="pointer-events-auto mx-auto flex w-full max-w-6xl justify-end px-4 pb-[calc(3.75rem+env(safe-area-inset-bottom))] sm:px-6">
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          className="rounded-md border border-teal-400/30 bg-[#0d1520]/90 px-3 py-2 text-xs font-semibold text-teal-200 shadow-lg backdrop-blur-md"
+        >
+          Stage analysis · {stage.label}
+        </button>
+      </div>
+
+      {open ? (
+        <div className="pointer-events-auto fixed inset-0 z-50 flex flex-col justify-end bg-[#0a1017]/70 backdrop-blur-sm">
+          <button
+            type="button"
+            className="absolute inset-0 cursor-default"
+            aria-label="Close analysis"
+            onClick={() => setOpen(false)}
+          />
+          <div className="relative max-h-[78svh] overflow-hidden rounded-t-2xl border border-white/10 bg-[#0d1520] shadow-[0_-24px_80px_-40px_rgba(0,0,0,0.85)]">
+            <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
+              <div>
+                <p className="text-[0.65rem] tracking-[0.16em] text-teal-300/90 uppercase">
+                  Stage analysis
+                </p>
+                <p className="font-display text-sm font-semibold text-white">
+                  {stage.label}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setOpen(false)}
+                className="rounded-md border border-white/15 px-3 py-1.5 text-xs text-white"
+              >
+                Close
+              </button>
+            </div>
+            <div className="max-h-[calc(78svh-3.5rem)] overflow-y-auto panel-scroll p-4 pb-[calc(1rem+env(safe-area-inset-bottom))]">
+              {body}
+            </div>
+          </div>
+        </div>
+      ) : null}
+    </div>
   );
 }

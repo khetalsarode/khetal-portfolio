@@ -4,7 +4,10 @@ import { Canvas } from "@react-three/fiber";
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { ContentScroller } from "@/components/portfolio-3d/content-scroller";
 import { Hud } from "@/components/portfolio-3d/hud";
-import { StageAside } from "@/components/portfolio-3d/stage-aside";
+import {
+  MobileAnalysisSheet,
+  StageAside,
+} from "@/components/portfolio-3d/stage-aside";
 import { World } from "@/components/portfolio-3d/world";
 import { profile, totalPages } from "@/components/portfolio-3d/sections-data";
 import { portfolioScroll } from "@/components/portfolio-3d/scroll-store";
@@ -12,16 +15,24 @@ import { portfolioScroll } from "@/components/portfolio-3d/scroll-store";
 export function Portfolio3DExperience() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(false);
   const [ready, setReady] = useState(false);
   const scrollerRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => setReducedMotion(media.matches);
-    update();
-    media.addEventListener("change", update);
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const updateMotion = () => setReducedMotion(motion.matches);
+    const updateDesktop = () => setIsDesktop(desktop.matches);
+    updateMotion();
+    updateDesktop();
+    motion.addEventListener("change", updateMotion);
+    desktop.addEventListener("change", updateDesktop);
     setReady(true);
-    return () => media.removeEventListener("change", update);
+    return () => {
+      motion.removeEventListener("change", updateMotion);
+      desktop.removeEventListener("change", updateDesktop);
+    };
   }, []);
 
   const onProgress = useCallback((_progress: number, index: number) => {
@@ -42,10 +53,14 @@ export function Portfolio3DExperience() {
 
   if (reducedMotion) {
     return (
-      <div className="min-h-svh overflow-auto bg-[#0a1017] px-5 py-16 text-white">
+      <div className="min-h-svh overflow-auto bg-[#0a1017] px-4 py-14 text-white sm:px-6 sm:py-16">
         <div className="mx-auto max-w-3xl">
-          <h1 className="font-display text-4xl font-semibold">{profile.name}</h1>
-          <p className="mt-3 text-slate-300">{profile.tagline}</p>
+          <h1 className="font-display text-3xl font-semibold sm:text-4xl">
+            {profile.name}
+          </h1>
+          <p className="mt-3 text-sm text-slate-300 sm:text-base">
+            {profile.tagline}
+          </p>
           <a
             href={`mailto:${profile.email}`}
             className="mt-8 inline-flex rounded-md bg-teal-400 px-4 py-3 text-sm font-semibold text-slate-950"
@@ -62,7 +77,7 @@ export function Portfolio3DExperience() {
       <div className="pointer-events-none absolute inset-0 z-0">
         <Canvas
           className="h-full w-full"
-          dpr={[1, 1.5]}
+          dpr={isDesktop ? [1, 1.5] : [1, 1.15]}
           camera={{ position: [0, 0.15, 5.4], fov: 42, near: 0.1, far: 60 }}
           gl={{
             antialias: true,
@@ -82,15 +97,28 @@ export function Portfolio3DExperience() {
       <Hud activeIndex={activeIndex} onJump={onJump} />
 
       <div className="absolute inset-0 z-10">
-        <div className="mx-auto grid h-full max-w-6xl grid-cols-1 gap-4 px-4 pt-[4.5rem] pb-12 sm:gap-5 sm:px-6 lg:max-w-7xl lg:grid-cols-[minmax(0,1.2fr)_minmax(17.5rem,0.88fr)] lg:gap-5 xl:gap-6 xl:px-8">
-          <div className="min-h-0">
-            <ContentScroller onProgress={onProgress} scrollerRef={scrollerRef} />
+        <div
+          className={
+            isDesktop
+              ? "mx-auto grid h-full max-w-7xl grid-cols-[minmax(0,1.2fr)_minmax(17rem,0.88fr)] gap-4 px-4 pt-[4.25rem] pb-12 sm:px-6 lg:gap-5 lg:px-6 xl:gap-6 xl:px-8"
+              : "mx-auto flex h-full max-w-3xl flex-col px-3 pt-[4.25rem] pb-[4.75rem] sm:px-5 sm:pb-16"
+          }
+        >
+          <div className="min-h-0 flex-1">
+            <ContentScroller
+              onProgress={onProgress}
+              scrollerRef={scrollerRef}
+            />
           </div>
-          <div className="hidden min-h-0 lg:block">
-            <StageAside activeIndex={activeIndex} />
-          </div>
+          {isDesktop ? (
+            <div className="min-h-0">
+              <StageAside activeIndex={activeIndex} />
+            </div>
+          ) : null}
         </div>
       </div>
+
+      {!isDesktop ? <MobileAnalysisSheet activeIndex={activeIndex} /> : null}
     </div>
   );
 }

@@ -200,6 +200,24 @@
   animation: tech-orbit-spin-reverse 28s linear infinite;
 }
 
+.tech-orbit-slot {
+  --orbit-radius: 5.4rem;
+  transform: rotate(var(--orbit-angle)) translateY(calc(var(--orbit-radius) * -1))
+    rotate(calc(var(--orbit-angle) * -1));
+}
+
+@media (min-width: 640px) {
+  .tech-orbit-slot {
+    --orbit-radius: 6.8rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .tech-orbit-slot {
+    --orbit-radius: 8.5rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .stage-aside-panel,
   .stage-aside-item,

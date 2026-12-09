@@ -12,7 +12,7 @@ import { cn } from "cn";
 
 function Panel({ children }: { children: React.ReactNode }) {
   return (
-    <div className="panel-scroll max-h-[calc(100svh-7.5rem)] overflow-y-auto rounded-xl border border-white/10 bg-[#121a24]/88 p-6 shadow-[0_24px_80px_-40px_rgba(0,0,0,0.85)] backdrop-blur-xl sm:p-8 lg:p-10">
+    <div className="panel-scroll max-h-[calc(100svh-9.5rem)] overflow-y-auto rounded-xl border border-white/10 bg-[#121a24]/88 p-4 shadow-[0_24px_80px_-40px_rgba(0,0,0,0.85)] backdrop-blur-xl sm:max-h-[calc(100svh-8rem)] sm:p-6 md:p-8 lg:max-h-[calc(100svh-7.5rem)] lg:p-8 xl:p-10">
       {children}
     </div>
   );
@@ -204,13 +204,13 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
           <p className="mt-4 text-xs font-medium tracking-[0.16em] text-teal-300/90 uppercase">
             {stages[0].eyebrow}
           </p>
-          <h1 className="mt-4 font-display text-[clamp(2.6rem,8vw,4.75rem)] leading-[1.02] font-semibold tracking-[-0.04em] text-white">
+          <h1 className="mt-3 font-display text-[clamp(2.1rem,9vw,4.75rem)] leading-[1.02] font-semibold tracking-[-0.04em] text-white sm:mt-4">
             {profile.name}
           </h1>
-          <p className="mt-3 text-sm font-medium text-slate-300">
+          <p className="mt-2 text-sm font-medium text-slate-300 sm:mt-3">
             {profile.title} · {profile.location}
           </p>
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
+          <p className="mt-4 max-w-xl text-sm leading-relaxed text-slate-300 sm:mt-5 sm:text-base md:text-lg">
             {profile.tagline}
           </p>
           <div className="mt-4 flex flex-wrap gap-2">
@@ -223,29 +223,29 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
               </span>
             ))}
           </div>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-6 flex flex-col gap-2.5 sm:mt-8 sm:flex-row sm:flex-wrap sm:gap-3">
             <a
               href={profile.resumeHref}
               download
-              className="inline-flex rounded-md bg-teal-400 px-4 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-teal-300"
+              className="inline-flex items-center justify-center rounded-md bg-teal-400 px-4 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-teal-300"
             >
               Download resume
             </a>
             <button
               type="button"
               onClick={() => jumpTo(stageIndex.experience)}
-              className="inline-flex rounded-md border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-white/10"
+              className="inline-flex items-center justify-center rounded-md border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-white/10"
             >
               View roadmap
             </button>
             <a
               href={`mailto:${profile.email}`}
-              className="inline-flex rounded-md border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-white/10"
+              className="inline-flex items-center justify-center rounded-md border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-white/10"
             >
               Contact
             </a>
           </div>
-          <p className="mt-8 text-xs text-slate-500">
+          <p className="mt-5 text-xs text-slate-500 sm:mt-8">
             Scroll through the 3D profile journey
           </p>
         </Panel>
@@ -256,7 +256,7 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
           <p className="text-xs font-medium tracking-[0.16em] text-teal-300/90 uppercase">
             {stages[1].eyebrow}
           </p>
-          <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+          <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight text-white sm:text-3xl md:text-4xl">
             Full-stack Python delivery with a systems mindset.
           </h2>
           <div className="mt-5 space-y-4 text-base leading-relaxed text-slate-300">
@@ -310,7 +310,7 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
           <p className="text-xs font-medium tracking-[0.16em] text-teal-300/90 uppercase">
             Career roadmap
           </p>
-          <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+          <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight text-white sm:text-3xl md:text-4xl">
             Experience timeline
           </h2>
           <p className="mt-3 text-sm text-slate-400">
@@ -366,7 +366,7 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
           <p className="text-xs font-medium tracking-[0.16em] text-teal-300/90 uppercase">
             Project roadmap
           </p>
-          <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+          <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight text-white sm:text-3xl md:text-4xl">
             Selected builds
           </h2>
           <p className="mt-3 text-sm text-slate-400">
@@ -459,7 +459,7 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
           <p className="text-xs font-medium tracking-[0.16em] text-teal-300/90 uppercase">
             Skills map
           </p>
-          <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+          <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight text-white sm:text-3xl md:text-4xl">
             Technical skills
           </h2>
           <p className="mt-3 text-sm text-slate-400">
@@ -530,7 +530,7 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
           <p className="text-xs font-medium tracking-[0.16em] text-teal-300/90 uppercase">
             Learning roadmap
           </p>
-          <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+          <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight text-white sm:text-3xl md:text-4xl">
             Education & certifications
           </h2>
           <Roadmap>
@@ -567,7 +567,7 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
           <p className="text-xs font-medium tracking-[0.16em] text-teal-300/90 uppercase">
             {stages[6].eyebrow}
           </p>
-          <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+          <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight text-white sm:text-3xl md:text-4xl">
             What collaborators notice
           </h2>
           <p className="mt-3 text-sm text-slate-400">
@@ -597,7 +597,7 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
           <p className="text-xs font-medium tracking-[0.16em] text-teal-300/90 uppercase">
             {stages[7].eyebrow}
           </p>
-          <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+          <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight text-white sm:text-3xl md:text-4xl">
             Let&apos;s connect
           </h2>
           <div className="mt-4 rounded-lg border border-teal-400/20 bg-teal-400/[0.06] p-4">
@@ -612,23 +612,23 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
               {profile.availability.note}
             </p>
           </div>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <div className="mt-6 grid grid-cols-1 gap-2.5 sm:mt-8 sm:grid-cols-2 sm:gap-3 lg:flex lg:flex-wrap">
             <a
               href={`mailto:${profile.email}`}
-              className="inline-flex items-center justify-center rounded-md bg-teal-400 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-teal-300"
+              className="inline-flex items-center justify-center rounded-md bg-teal-400 px-4 py-3 text-sm font-semibold break-all text-slate-950 transition hover:bg-teal-300 sm:px-5"
             >
               {profile.email}
             </a>
             <a
               href={profile.resumeHref}
               download
-              className="inline-flex items-center justify-center rounded-md border border-white/15 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/5"
+              className="inline-flex items-center justify-center rounded-md border border-white/15 px-4 py-3 text-sm font-semibold text-white transition hover:bg-white/5 sm:px-5"
             >
               Download resume
             </a>
             <a
               href={`tel:${profile.phone.replace(/\s/g, "")}`}
-              className="inline-flex items-center justify-center rounded-md border border-white/15 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/5"
+              className="inline-flex items-center justify-center rounded-md border border-white/15 px-4 py-3 text-sm font-semibold text-white transition hover:bg-white/5 sm:px-5"
             >
               {profile.phone}
             </a>
@@ -636,7 +636,7 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
               href={profile.links.linkedin}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center justify-center rounded-md border border-white/15 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/5"
+              className="inline-flex items-center justify-center rounded-md border border-white/15 px-4 py-3 text-sm font-semibold text-white transition hover:bg-white/5 sm:px-5"
             >
               LinkedIn
             </a>
@@ -644,7 +644,7 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
               href={profile.links.github}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center justify-center rounded-md border border-white/15 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/5"
+              className="inline-flex items-center justify-center rounded-md border border-white/15 px-4 py-3 text-sm font-semibold text-white transition hover:bg-white/5 sm:col-span-2 sm:px-5 lg:col-span-1"
             >
               GitHub
             </a>
