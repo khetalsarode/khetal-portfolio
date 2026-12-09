@@ -1,5 +1,14 @@
+"use client";
+
+import dynamic from "next/dynamic";
 import { ArrowDownRight, MapPin } from "lucide-react";
 import { profile } from "@/data/profile";
+
+const HarborCanvas = dynamic(
+  () =>
+    import("@/components/harbor-canvas").then((mod) => mod.HarborCanvas),
+  { ssr: false }
+);
 
 export function Hero() {
   return (
@@ -15,13 +24,24 @@ export function Hero() {
           style={{ animation: "drift 14s ease-in-out infinite" }}
         />
         <div
-          className="absolute inset-0 bg-[linear-gradient(180deg,rgba(6,18,26,0.72)_0%,rgba(6,18,26,0.48)_38%,rgba(6,18,26,0.88)_100%)]"
+          className="absolute inset-0 bg-[linear-gradient(180deg,rgba(6,18,26,0.72)_0%,rgba(6,18,26,0.52)_38%,rgba(6,18,26,0.9)_100%)]"
           aria-hidden
         />
         <div
-          className="absolute inset-0 opacity-35 mix-blend-soft-light harbor-grid"
+          className="absolute inset-0 opacity-30 mix-blend-soft-light harbor-grid"
           aria-hidden
         />
+      </div>
+
+      <div
+        className="pointer-events-none absolute inset-y-0 right-0 hidden w-[48%] lg:block"
+        aria-hidden
+      >
+        <HarborCanvas
+          className="h-full w-full opacity-90"
+          accent="hero"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#06121a]/85 via-transparent to-transparent" />
       </div>
 
       <div className="section-shell relative z-10 w-full pb-16 pt-28 sm:pb-20 sm:pt-32">
@@ -40,16 +60,16 @@ export function Hero() {
         <div className="reveal reveal-delay-3 mt-9 flex flex-wrap items-center gap-3">
           <a
             href="#projects"
-            className="inline-flex items-center gap-2 rounded-md bg-signal px-5 py-3 text-sm font-medium text-primary-foreground transition hover:bg-[#086057]"
+            className="inline-flex items-center gap-2 rounded-md bg-signal px-5 py-3 text-sm font-medium text-primary-foreground transition hover:bg-[#086057] hover:shadow-[0_12px_30px_-12px_rgba(11,111,102,0.8)]"
           >
             View selected work
             <ArrowDownRight className="size-4" />
           </a>
           <a
-            href="#contact"
+            href="#signal"
             className="inline-flex items-center gap-2 rounded-md border border-white/25 bg-white/10 px-5 py-3 text-sm font-medium text-white backdrop-blur-sm transition hover:bg-white/18"
           >
-            Let&apos;s talk
+            Explore 3D signal
           </a>
         </div>
 
@@ -75,6 +95,9 @@ export function Hero() {
               className="transition hover:text-white"
             >
               GitHub
+            </a>
+            <a href="#contact" className="transition hover:text-white">
+              Contact
             </a>
           </div>
         </div>

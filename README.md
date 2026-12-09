@@ -9,7 +9,7 @@ Personal portfolio site for **Khetal Sarode**, Python Developer based in Mumbai.
 - Skills, education, and certifications
 - Contact links (email, phone, LinkedIn, GitHub)
 
-Theme direction: **Harbor Signal** — cool coastal light palette, Fraunces display type, Manrope body, teal accent.
+Theme direction: **Harbor Signal** — cool coastal light palette, Fraunces display type, Manrope body, teal accent, plus an interactive React Three Fiber “signal form” sculpture.
 
 ## Run locally
 

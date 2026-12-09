@@ -19,7 +19,7 @@ export function Projects() {
               href={project.href}
               target="_blank"
               rel="noreferrer"
-              className="group grid gap-5 py-10 transition hover:bg-foam/60 sm:grid-cols-[88px_1fr_auto] sm:items-start sm:gap-8"
+              className="group grid gap-5 py-10 transition duration-300 hover:bg-foam/60 hover:[transform:perspective(900px)_rotateX(1.5deg)_translateY(-2px)] sm:grid-cols-[88px_1fr_auto] sm:items-start sm:gap-8"
             >
               <span className="font-display text-3xl text-tide/50 transition group-hover:text-signal">
                 {String(index + 1).padStart(2, "0")}
