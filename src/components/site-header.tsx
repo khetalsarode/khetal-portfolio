@@ -15,9 +15,10 @@ const links = [
 export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const overHero = !scrolled && !open;
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 16);
+    const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -26,19 +27,22 @@ export function SiteHeader() {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-[background,border,backdrop-filter] duration-300",
+        "fixed inset-x-0 top-0 z-50 transition-[background,border,backdrop-filter,color] duration-300",
         scrolled || open
-          ? "border-b border-border/70 bg-foam/85 backdrop-blur-md"
-          : "border-b border-transparent bg-transparent"
+          ? "border-b border-border/70 bg-foam/90 text-ink backdrop-blur-md"
+          : "border-b border-transparent bg-gradient-to-b from-black/45 via-black/20 to-transparent text-white"
       )}
     >
       <div className="section-shell flex h-16 items-center justify-between gap-4">
         <a
           href="#top"
-          className="font-display text-lg tracking-tight text-ink transition-colors hover:text-signal"
+          className={cn(
+            "font-display text-lg tracking-tight transition-colors",
+            overHero ? "text-white hover:text-teal-100" : "text-ink hover:text-signal"
+          )}
         >
-          {profile.firstName}
-          <span className="text-signal">.</span>
+          {profile.name}
+          <span className={overHero ? "text-teal-200" : "text-signal"}>.</span>
         </a>
 
         <nav className="hidden items-center gap-7 md:flex" aria-label="Primary">
@@ -46,7 +50,12 @@ export function SiteHeader() {
             <a
               key={link.href}
               href={link.href}
-              className="text-sm text-muted-foreground transition-colors hover:text-ink"
+              className={cn(
+                "text-sm transition-colors",
+                overHero
+                  ? "text-white/78 hover:text-white"
+                  : "text-muted-foreground hover:text-ink"
+              )}
             >
               {link.label}
             </a>
@@ -61,7 +70,12 @@ export function SiteHeader() {
 
         <button
           type="button"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-border/80 bg-foam/70 text-ink md:hidden"
+          className={cn(
+            "inline-flex h-10 w-10 items-center justify-center rounded-md border md:hidden",
+            overHero
+              ? "border-white/35 bg-white/15 text-white backdrop-blur-sm"
+              : "border-border/80 bg-foam/70 text-ink"
+          )}
           aria-expanded={open}
           aria-controls="mobile-nav"
           aria-label={open ? "Close menu" : "Open menu"}
@@ -94,7 +108,7 @@ export function SiteHeader() {
       <div
         id="mobile-nav"
         className={cn(
-          "border-t border-border/70 bg-foam/95 md:hidden",
+          "border-t border-border/70 bg-foam/95 text-ink md:hidden",
           open ? "block" : "hidden"
         )}
       >

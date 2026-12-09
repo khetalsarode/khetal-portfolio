@@ -15,25 +15,25 @@ export function Hero() {
           style={{ animation: "drift 14s ease-in-out infinite" }}
         />
         <div
-          className="absolute inset-0 bg-[linear-gradient(180deg,rgba(8,22,30,0.55)_0%,rgba(8,22,30,0.35)_42%,rgba(8,22,30,0.82)_100%)]"
+          className="absolute inset-0 bg-[linear-gradient(180deg,rgba(6,18,26,0.72)_0%,rgba(6,18,26,0.48)_38%,rgba(6,18,26,0.88)_100%)]"
           aria-hidden
         />
         <div
-          className="absolute inset-0 opacity-40 mix-blend-soft-light harbor-grid"
+          className="absolute inset-0 opacity-35 mix-blend-soft-light harbor-grid"
           aria-hidden
         />
       </div>
 
       <div className="section-shell relative z-10 w-full pb-16 pt-28 sm:pb-20 sm:pt-32">
-        <p className="reveal text-sm font-medium tracking-[0.2em] text-teal-100/80 uppercase">
+        <p className="reveal text-sm font-medium tracking-[0.2em] text-teal-100 uppercase">
           {profile.title} · {profile.location}
         </p>
 
-        <h1 className="reveal reveal-delay-1 mt-5 max-w-4xl font-display text-[clamp(3.6rem,12vw,7rem)] leading-[0.9] tracking-[-0.035em] text-white">
+        <h1 className="reveal reveal-delay-1 mt-5 max-w-4xl font-display text-[clamp(3.6rem,12vw,7rem)] leading-[0.9] tracking-[-0.035em] text-white drop-shadow-[0_8px_30px_rgba(0,0,0,0.35)]">
           {profile.name}
         </h1>
 
-        <p className="reveal reveal-delay-2 mt-6 max-w-xl text-base leading-relaxed text-white/78 sm:text-lg">
+        <p className="reveal reveal-delay-2 mt-6 max-w-xl text-base leading-relaxed text-white/90 sm:text-lg">
           {profile.tagline}
         </p>
 
@@ -53,7 +53,7 @@ export function Hero() {
           </a>
         </div>
 
-        <div className="reveal reveal-delay-3 mt-8 flex flex-wrap items-center gap-5 text-sm text-white/65">
+        <div className="reveal reveal-delay-3 mt-8 flex flex-wrap items-center gap-5 text-sm text-white/80">
           <span className="inline-flex items-center gap-2">
             <MapPin className="size-4 text-teal-200" />
             Open to opportunities from Mumbai

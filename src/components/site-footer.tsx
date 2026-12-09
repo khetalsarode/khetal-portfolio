@@ -6,7 +6,7 @@ export function SiteFooter() {
       <div className="section-shell flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="font-display text-lg text-ink">
           {profile.name}
-          <span className="text-signal">.</span>
+          <span className="text-signal"> · Portfolio</span>
         </p>
         <p className="text-sm text-muted-foreground">
           Python Developer · Mumbai · Built for clarity in every release.
