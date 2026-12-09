@@ -12,7 +12,7 @@ import { cn } from "cn";
 
 function Panel({ children }: { children: React.ReactNode }) {
   return (
-    <div className="panel-scroll max-h-[calc(100svh-9.5rem)] overflow-y-auto rounded-xl border border-white/10 bg-[#121a24]/88 p-4 shadow-[0_24px_80px_-40px_rgba(0,0,0,0.85)] backdrop-blur-xl sm:max-h-[calc(100svh-8rem)] sm:p-6 md:p-8 lg:max-h-[calc(100svh-7.5rem)] lg:p-8 xl:p-10">
+    <div className="panel-scroll h-full max-h-[calc(100svh-9.5rem)] w-full overflow-y-auto rounded-xl border border-white/10 bg-[#121a24]/88 p-4 shadow-[0_24px_80px_-40px_rgba(0,0,0,0.85)] backdrop-blur-xl sm:max-h-[calc(100svh-8rem)] sm:p-6 md:p-8 lg:max-h-none lg:p-8 xl:p-10">
       {children}
     </div>
   );
@@ -28,7 +28,7 @@ function Stage({
   return (
     <section
       id={id}
-      className="flex min-h-full w-full snap-start items-center py-3 lg:py-4"
+      className="flex min-h-full w-full snap-start items-stretch py-2 sm:py-3 lg:items-center lg:py-4"
     >
       <div className="w-full">{children}</div>
     </section>

@@ -441,7 +441,7 @@ export function MobileAnalysisSheet({ activeIndex }: { activeIndex: number }) {
 
   return (
     <div className="pointer-events-none fixed inset-x-0 bottom-0 z-30 lg:hidden">
-      <div className="pointer-events-auto mx-auto flex w-full max-w-6xl justify-end px-4 pb-[calc(3.75rem+env(safe-area-inset-bottom))] sm:px-6">
+      <div className="pointer-events-auto flex w-full justify-end px-3 pb-[calc(3.75rem+env(safe-area-inset-bottom))] sm:px-5 lg:px-8">
         <button
           type="button"
           onClick={() => setOpen(true)}

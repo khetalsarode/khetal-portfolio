@@ -100,18 +100,18 @@ export function Portfolio3DExperience() {
         <div
           className={
             isDesktop
-              ? "mx-auto grid h-full max-w-7xl grid-cols-[minmax(0,1.2fr)_minmax(17rem,0.88fr)] gap-4 px-4 pt-[4.25rem] pb-12 sm:px-6 lg:gap-5 lg:px-6 xl:gap-6 xl:px-8"
-              : "mx-auto flex h-full max-w-3xl flex-col px-3 pt-[4.25rem] pb-[4.75rem] sm:px-5 sm:pb-16"
+              ? "grid h-full w-full grid-cols-[minmax(0,1.45fr)_minmax(20rem,0.7fr)] gap-4 px-4 pt-[4.25rem] pb-12 sm:gap-5 sm:px-6 lg:px-8 xl:gap-6 xl:px-10 2xl:grid-cols-[minmax(0,1.55fr)_minmax(22rem,0.65fr)] 2xl:px-12"
+              : "mx-auto flex h-full w-full max-w-3xl flex-col px-3 pt-[4.25rem] pb-[4.75rem] sm:px-5 sm:pb-16"
           }
         >
-          <div className="min-h-0 flex-1">
+          <div className="min-h-0 min-w-0 flex-1">
             <ContentScroller
               onProgress={onProgress}
               scrollerRef={scrollerRef}
             />
           </div>
           {isDesktop ? (
-            <div className="min-h-0">
+            <div className="min-h-0 min-w-0">
               <StageAside activeIndex={activeIndex} />
             </div>
           ) : null}
