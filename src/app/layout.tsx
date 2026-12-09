@@ -19,9 +19,9 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Khetal Sarode — Python Developer",
+  title: "Khetal Sarode — 3D Portfolio",
   description:
-    "Portfolio of Khetal Sarode, Python Developer in Mumbai specializing in Flask, Django, React, MySQL, and data automation.",
+    "Interactive 3D portfolio of Khetal Sarode, Python Developer in Mumbai — experience, projects, skills, and contact in an animated journey.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -30,7 +30,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${bricolage.variable} ${newsreader.variable} ${jetbrains.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full overflow-hidden bg-[#070b10] text-white">
+        {children}
+      </body>
     </html>
   );
 }

@@ -4,12 +4,12 @@ Personal portfolio site for **Khetal Sarode**, Python Developer based in Mumbai.
 
 ## What’s included
 
-- Hero introduction with contact CTAs
-- About, experience timeline, selected projects
-- Skills, education, and certifications
+- Full-viewport **3D portfolio journey** (React Three Fiber + scroll controls)
+- Animated travel through Intro, About, Experience, Projects, Skills, Education, Contact
+- Side-stage navigation dots and mobile section menu
 - Contact links (email, phone, LinkedIn, GitHub)
 
-Theme direction: **Atelier Signal** — bold editorial type (Bricolage Grotesque + Newsreader), teal + brass accents, grain atmosphere, dark project stage, and an interactive React Three Fiber sculpture.
+Theme direction: immersive dark atelier space with floating glass frames, a living 3D core, and HTML detail panels synced to scroll.
 
 ## Run locally
 

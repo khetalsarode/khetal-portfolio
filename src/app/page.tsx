@@ -1,29 +1,24 @@
-import { About } from "@/components/about";
-import { Contact } from "@/components/contact";
-import { Education } from "@/components/education";
-import { Experience } from "@/components/experience";
-import { Hero } from "@/components/hero";
-import { Projects } from "@/components/projects";
-import { SignalStudio } from "@/components/signal-studio";
-import { SiteFooter } from "@/components/site-footer";
-import { SiteHeader } from "@/components/site-header";
-import { Skills } from "@/components/skills";
+"use client";
+
+import dynamic from "next/dynamic";
+
+const Portfolio3DExperience = dynamic(
+  () =>
+    import("@/components/portfolio-3d/experience").then(
+      (mod) => mod.Portfolio3DExperience
+    ),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="flex min-h-svh items-center justify-center bg-[#070b10] text-white">
+        <p className="font-mono text-xs tracking-[0.2em] text-[#ffb454] uppercase">
+          Loading 3D portfolio…
+        </p>
+      </div>
+    ),
+  }
+);
 
 export default function Home() {
-  return (
-    <>
-      <SiteHeader />
-      <main className="flex-1">
-        <Hero />
-        <About />
-        <SignalStudio />
-        <Experience />
-        <Projects />
-        <Skills />
-        <Education />
-        <Contact />
-      </main>
-      <SiteFooter />
-    </>
-  );
+  return <Portfolio3DExperience />;
 }
