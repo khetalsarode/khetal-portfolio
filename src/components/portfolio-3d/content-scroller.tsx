@@ -30,7 +30,7 @@ function Stage({
       id={id}
       className="flex min-h-svh w-full snap-start items-center px-5 pt-24 pb-20 sm:px-8 sm:pt-28 lg:px-12"
     >
-      <div className="mx-auto w-full max-w-3xl lg:mr-auto lg:ml-6 lg:max-w-[42rem] xl:ml-12 xl:max-w-3xl">
+      <div className="mx-auto w-full max-w-3xl lg:mr-[min(42vw,28rem)] lg:ml-6 lg:max-w-xl xl:mr-[min(40vw,30rem)] xl:ml-10 xl:max-w-2xl">
         {children}
       </div>
     </section>

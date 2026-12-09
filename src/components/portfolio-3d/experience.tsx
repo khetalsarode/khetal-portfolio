@@ -4,6 +4,7 @@ import { Canvas } from "@react-three/fiber";
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { ContentScroller } from "@/components/portfolio-3d/content-scroller";
 import { Hud } from "@/components/portfolio-3d/hud";
+import { StageAside } from "@/components/portfolio-3d/stage-aside";
 import { World } from "@/components/portfolio-3d/world";
 import { profile, totalPages } from "@/components/portfolio-3d/sections-data";
 import { portfolioScroll } from "@/components/portfolio-3d/scroll-store";
@@ -79,6 +80,7 @@ export function Portfolio3DExperience() {
       </div>
 
       <Hud activeIndex={activeIndex} onJump={onJump} />
+      <StageAside activeIndex={activeIndex} />
       <ContentScroller onProgress={onProgress} scrollerRef={scrollerRef} />
     </div>
   );
