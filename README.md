@@ -9,7 +9,7 @@ Personal portfolio site for **Khetal Sarode**, Python Developer based in Mumbai.
 - Side-stage navigation dots and mobile section menu
 - Contact links (email, phone, LinkedIn, GitHub)
 
-Theme direction: immersive dark atelier space with floating glass frames, a living 3D core, and HTML detail panels synced to scroll.
+Theme direction: professional dark slate UI with restrained teal accents, Sora + IBM Plex Sans typography, quieter 3D atmosphere, and scroll-synced profile stages.
 
 ## Run locally
 

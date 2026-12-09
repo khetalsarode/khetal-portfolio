@@ -4,8 +4,8 @@ export const profile = {
   lastName: "Sarode",
   title: "Python Developer",
   tagline:
-    "I build reliable web applications and data workflows with Python, Django, Flask, and React — from API design to polished UI.",
-  location: "Mumbai, Maharashtra, India",
+    "Python developer with 5+ years building reliable web applications, REST APIs, and data workflows across Flask, Django, React, and MySQL.",
+  location: "Mumbai, India",
   experienceYears: "5+",
   email: "khetalsarode@gmail.com",
   phone: "+91 83907 40428",
@@ -14,14 +14,14 @@ export const profile = {
     github: "https://github.com/khetalsarode",
   },
   about: [
-    "I am a Python developer with 5+ years of experience delivering web applications, REST APIs, and data-processing automation for cross-functional teams.",
-    "At Shivaami Cloud Services I own full-stack workflows — schema design in MySQL, backend services in Flask and Django, and React interfaces that keep product teams moving.",
-    "Earlier at 3i Infotech I strengthened the same core: clean Python, relational databases, and APIs that stay maintainable under real production load. I also bring a C-DAC foundation in Big Data and analytics.",
+    "I design and deliver production web systems end to end — database schemas, backend services, REST APIs, and React interfaces — with a focus on clarity and maintainability.",
+    "Currently at Shivaami Cloud Services, I own full-stack delivery for Python applications. Previously at 3i Infotech I built Flask services and MySQL-backed features with cross-functional teams.",
+    "I also hold a C-DAC Post Graduate Diploma in Big Data and Analytics, which informs how I approach data processing, automation, and insight-driven product work.",
   ],
   highlights: [
-    { label: "Years building", value: "5+" },
-    { label: "Focus", value: "Python · APIs · React" },
-    { label: "Based in", value: "Mumbai" },
+    { label: "Experience", value: "5+ years" },
+    { label: "Core stack", value: "Python · APIs · React" },
+    { label: "Location", value: "Mumbai" },
   ],
   experience: [
     {
@@ -30,10 +30,10 @@ export const profile = {
       period: "Feb 2024 — Present",
       location: "Mumbai, India",
       bullets: [
-        "Develop and maintain web applications with Python, Flask, and Django.",
+        "Build and maintain web applications with Python, Flask, and Django.",
         "Design MySQL schemas and extend REST APIs for front-end and back-end communication.",
-        "Build React UI with modern NPM packages and define end-to-end application workflows.",
-        "Ship clean, reusable code aligned with team standards and production practices.",
+        "Deliver React UI with modern packages and define end-to-end application workflows.",
+        "Write clean, reusable code aligned with team standards and production practices.",
       ],
     },
     {
@@ -42,9 +42,9 @@ export const profile = {
       period: "Dec 2021 — Feb 2024",
       location: "Navi Mumbai, India",
       bullets: [
-        "Collaborated across teams to deliver Flask-based web applications.",
-        "Implemented MySQL database schemas and RESTful services for product features.",
-        "Improved code quality with reusable Python modules and practical engineering habits.",
+        "Delivered Flask-based web applications with cross-functional teams.",
+        "Implemented MySQL schemas and RESTful services for product features.",
+        "Improved maintainability through reusable Python modules and practical engineering habits.",
       ],
     },
     {
@@ -53,7 +53,7 @@ export const profile = {
       period: "Jul 2021 — Dec 2021",
       location: "Mumbai, India",
       bullets: [
-        "Built foundational delivery skills across software development and team collaboration.",
+        "Built foundational delivery skills across software development and collaboration.",
         "Supported application development and data workflows in a production environment.",
       ],
     },
@@ -71,21 +71,21 @@ export const profile = {
     {
       name: "Customer Analytics with Python",
       description:
-        "Machine-learning style customer insights for a US e-commerce electronics retailer — exploring behavior patterns from a customer database.",
+        "Customer behavior analysis for a US e-commerce electronics retailer using Python data workflows and machine-learning techniques.",
       stack: ["Python", "Pandas", "NumPy", "ML"],
       href: "https://github.com/khetalsarode/Customer-Analytics-using-Python",
     },
     {
       name: "Global Trade Analysis in Tableau",
       description:
-        "Interactive dashboards for commodities, countries, years, and trade volume to support a new global trade and logistics business unit.",
+        "Interactive dashboards covering commodities, countries, years, and trade volume to support a new global trade and logistics unit.",
       stack: ["Tableau", "Analytics", "Dashboards"],
       href: "https://github.com/khetalsarode/GlobalTradeAnalysis-in-Tableau",
     },
     {
       name: "Telecom Churn Prediction",
       description:
-        "Logistic regression model to understand customer loyalty drivers and reasons for churn in a competitive telecom market.",
+        "Logistic regression model identifying loyalty drivers and churn risk in a competitive telecom market.",
       stack: ["Python", "Logistic Regression", "SQL"],
       href: "https://github.com/khetalsarode/TelecomChurn-with-LogisticsRegression",
     },

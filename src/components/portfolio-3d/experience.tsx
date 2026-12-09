@@ -36,23 +36,18 @@ export function Portfolio3DExperience() {
   }, []);
 
   if (!ready) {
-    return <div className="min-h-svh bg-[#070b10]" />;
+    return <div className="min-h-svh bg-[#0a1017]" />;
   }
 
   if (reducedMotion) {
     return (
-      <div className="min-h-svh overflow-auto bg-[#070b10] px-5 py-16 text-white">
+      <div className="min-h-svh overflow-auto bg-[#0a1017] px-5 py-16 text-white">
         <div className="mx-auto max-w-3xl">
-          <p className="font-mono text-xs tracking-[0.2em] text-[#ffb454] uppercase">
-            Reduced motion
-          </p>
-          <h1 className="mt-4 font-display text-5xl font-semibold">
-            {profile.name}
-          </h1>
-          <p className="mt-4 text-white/75">{profile.tagline}</p>
+          <h1 className="font-display text-4xl font-semibold">{profile.name}</h1>
+          <p className="mt-3 text-slate-300">{profile.tagline}</p>
           <a
             href={`mailto:${profile.email}`}
-            className="mt-8 inline-flex rounded-sm bg-[#c9852d] px-4 py-3 font-display text-sm font-semibold text-[#101820]"
+            className="mt-8 inline-flex rounded-md bg-teal-400 px-4 py-3 text-sm font-semibold text-slate-950"
           >
             {profile.email}
           </a>
@@ -62,12 +57,12 @@ export function Portfolio3DExperience() {
   }
 
   return (
-    <div className="relative h-svh w-full overflow-hidden bg-[#070b10]">
+    <div className="relative h-svh w-full overflow-hidden bg-[#0a1017]">
       <div className="pointer-events-none absolute inset-0 z-0">
         <Canvas
           className="h-full w-full"
           dpr={[1, 1.5]}
-          camera={{ position: [0, 0.2, 5.5], fov: 45, near: 0.1, far: 60 }}
+          camera={{ position: [0, 0.15, 5.4], fov: 42, near: 0.1, far: 60 }}
           gl={{
             antialias: true,
             alpha: false,

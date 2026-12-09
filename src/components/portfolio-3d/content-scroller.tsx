@@ -6,7 +6,7 @@ import { portfolioScroll } from "@/components/portfolio-3d/scroll-store";
 
 function Panel({ children }: { children: React.ReactNode }) {
   return (
-    <div className="max-h-[calc(100svh-6.5rem)] overflow-y-auto rounded-sm border border-white/15 bg-[#0d141c]/80 p-5 shadow-[0_30px_80px_-40px_rgba(0,0,0,0.9)] backdrop-blur-md sm:p-8">
+    <div className="panel-scroll max-h-[calc(100svh-7.5rem)] overflow-y-auto rounded-xl border border-white/10 bg-[#121a24]/92 p-6 shadow-[0_24px_80px_-40px_rgba(0,0,0,0.85)] backdrop-blur-xl sm:p-8 lg:p-10">
       {children}
     </div>
   );
@@ -22,9 +22,11 @@ function Stage({
   return (
     <section
       id={id}
-      className="flex min-h-svh w-full snap-start items-center px-5 py-20 sm:px-8 lg:px-12"
+      className="flex min-h-svh w-full snap-start items-center px-5 pt-24 pb-20 sm:px-8 sm:pt-28 lg:px-12"
     >
-      <div className="mx-auto w-full max-w-5xl">{children}</div>
+      <div className="mx-auto w-full max-w-3xl lg:mr-auto lg:ml-8 lg:max-w-2xl xl:ml-16 xl:max-w-3xl">
+        {children}
+      </div>
     </section>
   );
 }
@@ -64,50 +66,78 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
         localRef.current = node;
         scrollerRef.current = node;
       }}
-      className="relative z-10 h-svh overflow-y-auto scroll-smooth overscroll-contain text-white [scrollbar-width:thin]"
+      className="portfolio-scroll relative z-10 h-svh overflow-y-auto scroll-smooth overscroll-contain text-slate-100"
       style={{ scrollSnapType: "y proximity" }}
     >
       <Stage id="intro">
         <Panel>
-          <p className="font-mono text-[0.72rem] tracking-[0.24em] text-[#ffb454] uppercase">
+          <p className="text-xs font-medium tracking-[0.16em] text-teal-300/90 uppercase">
             {stages[0].eyebrow}
           </p>
-          <h1 className="mt-4 font-display text-[clamp(2.8rem,9vw,6rem)] leading-[0.9] font-semibold tracking-[-0.05em]">
-            {profile.firstName}
-            <span className="block text-[#ffb454]">{profile.lastName}</span>
+          <h1 className="mt-4 font-display text-[clamp(2.6rem,8vw,4.75rem)] leading-[1.02] font-semibold tracking-[-0.04em] text-white">
+            {profile.name}
           </h1>
-          <p className="mt-3 font-mono text-xs tracking-[0.18em] text-white/60 uppercase">
+          <p className="mt-3 text-sm font-medium text-slate-300">
             {profile.title} · {profile.location}
           </p>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/80 sm:text-lg">
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
             {profile.tagline}
           </p>
-          <p className="mt-8 font-mono text-[0.7rem] tracking-[0.2em] text-[#9fe8db] uppercase">
-            Scroll to travel through my details in 3D
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a
+              href="#experience"
+              onClick={(event) => {
+                event.preventDefault();
+                scrollerRef.current?.scrollTo({
+                  top:
+                    ((2 / Math.max(1, totalPages - 1)) *
+                      (scrollerRef.current.scrollHeight -
+                        scrollerRef.current.clientHeight)),
+                  behavior: "smooth",
+                });
+              }}
+              className="inline-flex rounded-md bg-teal-400 px-4 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-teal-300"
+            >
+              View experience
+            </a>
+            <a
+              href={`mailto:${profile.email}`}
+              className="inline-flex rounded-md border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-white/10"
+            >
+              Contact
+            </a>
+          </div>
+          <p className="mt-8 text-xs text-slate-500">
+            Scroll to explore the full profile
           </p>
         </Panel>
       </Stage>
 
       <Stage id="about">
         <Panel>
-          <p className="font-mono text-[0.72rem] tracking-[0.24em] text-[#ffb454] uppercase">
+          <p className="text-xs font-medium tracking-[0.16em] text-teal-300/90 uppercase">
             {stages[1].eyebrow}
           </p>
-          <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight sm:text-5xl">
-            Built for products that need to ship.
+          <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+            Full-stack Python delivery with a systems mindset.
           </h2>
-          <div className="mt-5 space-y-4 text-base leading-relaxed text-white/75">
+          <div className="mt-5 space-y-4 text-base leading-relaxed text-slate-300">
             {profile.about.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
-          <div className="mt-6 grid gap-3 sm:grid-cols-3">
+          <div className="mt-8 grid gap-3 sm:grid-cols-3">
             {profile.highlights.map((item) => (
-              <div key={item.label} className="border border-white/10 bg-white/5 p-4">
-                <p className="font-mono text-[0.65rem] tracking-[0.16em] text-[#c9852d] uppercase">
+              <div
+                key={item.label}
+                className="rounded-lg border border-white/10 bg-white/[0.03] p-4"
+              >
+                <p className="text-[0.7rem] font-medium tracking-[0.14em] text-slate-400 uppercase">
                   {item.label}
                 </p>
-                <p className="mt-2 font-display text-2xl font-semibold">{item.value}</p>
+                <p className="mt-2 font-display text-lg font-semibold text-white">
+                  {item.value}
+                </p>
               </div>
             ))}
           </div>
@@ -116,27 +146,32 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
 
       <Stage id="experience">
         <Panel>
-          <p className="font-mono text-[0.72rem] tracking-[0.24em] text-[#ffb454] uppercase">
+          <p className="text-xs font-medium tracking-[0.16em] text-teal-300/90 uppercase">
             {stages[2].eyebrow}
           </p>
-          <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight sm:text-5xl">
-            Experience
+          <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+            Professional experience
           </h2>
           <div className="mt-6 space-y-6">
             {profile.experience.map((job) => (
-              <article key={`${job.company}-${job.role}`} className="border-t border-white/10 pt-5">
-                <p className="font-mono text-xs tracking-[0.14em] text-[#9fe8db] uppercase">
-                  {job.period}
+              <article
+                key={`${job.company}-${job.role}`}
+                className="border-t border-white/10 pt-5"
+              >
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 className="font-display text-xl font-semibold text-white">
+                    {job.role}
+                  </h3>
+                  <p className="text-xs font-medium text-slate-400">{job.period}</p>
+                </div>
+                <p className="mt-1 text-sm font-medium text-teal-300">
+                  {job.company}
                 </p>
-                <h3 className="mt-2 font-display text-xl font-semibold sm:text-2xl">
-                  {job.role}
-                </h3>
-                <p className="mt-1 text-[#ffb454]">{job.company}</p>
-                <p className="mt-1 text-sm text-white/50">{job.location}</p>
-                <ul className="mt-3 space-y-2 text-sm text-white/75 sm:text-base">
+                <p className="mt-1 text-sm text-slate-500">{job.location}</p>
+                <ul className="mt-3 space-y-2 text-sm leading-relaxed text-slate-300">
                   {job.bullets.map((bullet) => (
                     <li key={bullet} className="flex gap-3">
-                      <span className="mt-2 h-px w-4 shrink-0 bg-[#c9852d]" />
+                      <span className="mt-2 size-1 shrink-0 rounded-full bg-teal-400" />
                       <span>{bullet}</span>
                     </li>
                   ))}
@@ -149,45 +184,42 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
 
       <Stage id="projects">
         <Panel>
-          <p className="font-mono text-[0.72rem] tracking-[0.24em] text-[#ffb454] uppercase">
+          <p className="text-xs font-medium tracking-[0.16em] text-teal-300/90 uppercase">
             {stages[3].eyebrow}
           </p>
-          <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight sm:text-5xl">
-            Projects
+          <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+            Selected projects
           </h2>
           <div className="mt-6 space-y-5">
-            {profile.projects.map((project, index) => (
+            {profile.projects.map((project) => (
               <a
                 key={project.name}
                 href={project.href}
                 target="_blank"
                 rel="noreferrer"
-                className="block border-t border-white/10 pt-5 transition hover:border-[#c9852d]"
+                className="block rounded-lg border border-white/10 bg-white/[0.02] p-5 transition hover:border-teal-400/40 hover:bg-white/[0.04]"
               >
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <p className="font-display text-3xl font-semibold text-white/15">
-                      {String(index + 1).padStart(2, "0")}
-                    </p>
-                    <h3 className="mt-1 font-display text-xl font-semibold sm:text-3xl">
+                    <h3 className="font-display text-xl font-semibold text-white">
                       {project.name}
                     </h3>
-                    <p className="mt-2 max-w-2xl text-sm text-white/70 sm:text-base">
+                    <p className="mt-2 text-sm leading-relaxed text-slate-300">
                       {project.description}
                     </p>
                     <div className="mt-3 flex flex-wrap gap-2">
                       {project.stack.map((item) => (
                         <span
                           key={item}
-                          className="border border-white/15 px-2 py-1 font-mono text-[0.65rem] tracking-[0.12em] text-white/65 uppercase"
+                          className="rounded-md border border-white/10 px-2 py-1 text-[0.7rem] text-slate-400"
                         >
                           {item}
                         </span>
                       ))}
                     </div>
                   </div>
-                  <span className="shrink-0 font-mono text-xs tracking-[0.14em] text-[#ffb454] uppercase">
-                    GitHub →
+                  <span className="shrink-0 text-xs font-medium text-teal-300">
+                    GitHub
                   </span>
                 </div>
               </a>
@@ -198,23 +230,23 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
 
       <Stage id="skills">
         <Panel>
-          <p className="font-mono text-[0.72rem] tracking-[0.24em] text-[#ffb454] uppercase">
+          <p className="text-xs font-medium tracking-[0.16em] text-teal-300/90 uppercase">
             {stages[4].eyebrow}
           </p>
-          <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight sm:text-5xl">
-            Skills
+          <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+            Technical skills
           </h2>
-          <div className="mt-6 grid gap-5 md:grid-cols-3">
+          <div className="mt-6 grid gap-6 md:grid-cols-3">
             {profile.skillGroups.map((group) => (
               <div key={group.title}>
-                <h3 className="font-mono text-xs tracking-[0.16em] text-[#c9852d] uppercase">
+                <h3 className="text-xs font-medium tracking-[0.14em] text-slate-400 uppercase">
                   {group.title}
                 </h3>
                 <ul className="mt-3 space-y-2">
                   {group.items.map((item) => (
                     <li
                       key={item}
-                      className="border-b border-white/10 py-2 font-display text-base font-medium sm:text-lg"
+                      className="border-b border-white/10 py-2 text-sm font-medium text-white"
                     >
                       {item}
                     </li>
@@ -228,23 +260,21 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
 
       <Stage id="education">
         <Panel>
-          <p className="font-mono text-[0.72rem] tracking-[0.24em] text-[#ffb454] uppercase">
+          <p className="text-xs font-medium tracking-[0.16em] text-teal-300/90 uppercase">
             {stages[5].eyebrow}
           </p>
-          <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight sm:text-5xl">
+          <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl">
             Education & certifications
           </h2>
           <div className="mt-6 grid gap-8 lg:grid-cols-2">
             <div className="space-y-4">
               {profile.education.map((item) => (
                 <div key={item.school} className="border-t border-white/10 pt-4">
-                  <p className="font-mono text-xs tracking-[0.14em] text-[#9fe8db] uppercase">
-                    {item.period}
-                  </p>
-                  <h3 className="mt-2 font-display text-lg font-semibold sm:text-xl">
+                  <p className="text-xs font-medium text-slate-400">{item.period}</p>
+                  <h3 className="mt-2 font-display text-base font-semibold text-white sm:text-lg">
                     {item.credential}
                   </h3>
-                  <p className="mt-1 text-sm text-white/60">
+                  <p className="mt-1 text-sm text-slate-400">
                     {item.school} · {item.location}
                   </p>
                 </div>
@@ -253,10 +283,10 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
             <div className="space-y-3">
               {profile.certifications.map((cert) => (
                 <div key={cert.name} className="border-t border-white/10 pt-4">
-                  <h3 className="font-display text-base font-semibold sm:text-lg">
+                  <h3 className="font-display text-base font-semibold text-white">
                     {cert.name}
                   </h3>
-                  <p className="mt-1 text-sm text-white/60">
+                  <p className="mt-1 text-sm text-slate-400">
                     {cert.issuer} · {cert.year}
                   </p>
                 </div>
@@ -268,25 +298,26 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
 
       <Stage id="contact">
         <Panel>
-          <p className="font-mono text-[0.72rem] tracking-[0.24em] text-[#ffb454] uppercase">
+          <p className="text-xs font-medium tracking-[0.16em] text-teal-300/90 uppercase">
             {stages[6].eyebrow}
           </p>
-          <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight sm:text-5xl">
-            Let&apos;s build the next release.
+          <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+            Let&apos;s connect
           </h2>
-          <p className="mt-4 max-w-xl text-white/70">
-            Open to Python, full-stack, and data-engineering conversations.
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-300">
+            Open to Python, full-stack, and data-engineering opportunities.
+            Prefer email for first contact.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <a
               href={`mailto:${profile.email}`}
-              className="inline-flex items-center justify-center rounded-sm bg-[#c9852d] px-5 py-3 font-display text-sm font-semibold text-[#101820] transition hover:bg-[#ffb454]"
+              className="inline-flex items-center justify-center rounded-md bg-teal-400 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-teal-300"
             >
               {profile.email}
             </a>
             <a
               href={`tel:${profile.phone.replace(/\s/g, "")}`}
-              className="inline-flex items-center justify-center rounded-sm border border-white/20 px-5 py-3 font-display text-sm font-semibold text-white transition hover:border-[#c9852d]"
+              className="inline-flex items-center justify-center rounded-md border border-white/15 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/5"
             >
               {profile.phone}
             </a>
@@ -294,7 +325,7 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
               href={profile.links.linkedin}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center justify-center rounded-sm border border-white/20 px-5 py-3 font-display text-sm font-semibold text-white transition hover:border-[#c9852d]"
+              className="inline-flex items-center justify-center rounded-md border border-white/15 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/5"
             >
               LinkedIn
             </a>
@@ -302,7 +333,7 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
               href={profile.links.github}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center justify-center rounded-sm border border-white/20 px-5 py-3 font-display text-sm font-semibold text-white transition hover:border-[#c9852d]"
+              className="inline-flex items-center justify-center rounded-md border border-white/15 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/5"
             >
               GitHub
             </a>

@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, JetBrains_Mono, Newsreader } from "next/font/google";
+import { IBM_Plex_Sans, JetBrains_Mono, Sora } from "next/font/google";
 import "./globals.css";
 
-const bricolage = Bricolage_Grotesque({
-  variable: "--font-bricolage",
+const sora = Sora({
+  variable: "--font-sora",
   subsets: ["latin"],
 });
 
-const newsreader = Newsreader({
-  variable: "--font-newsreader",
+const plexSans = IBM_Plex_Sans({
+  variable: "--font-plex",
   subsets: ["latin"],
-  style: ["normal", "italic"],
+  weight: ["400", "500", "600"],
 });
 
 const jetbrains = JetBrains_Mono({
@@ -19,18 +19,18 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Khetal Sarode — 3D Portfolio",
+  title: "Khetal Sarode — Python Developer",
   description:
-    "Interactive 3D portfolio of Khetal Sarode, Python Developer in Mumbai — experience, projects, skills, and contact in an animated journey.",
+    "Professional portfolio of Khetal Sarode, Python Developer in Mumbai specializing in Flask, Django, React, MySQL, and data automation.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${bricolage.variable} ${newsreader.variable} ${jetbrains.variable} h-full antialiased`}
+      className={`${sora.variable} ${plexSans.variable} ${jetbrains.variable} h-full antialiased`}
     >
-      <body className="min-h-full overflow-hidden bg-[#070b10] text-white">
+      <body className="min-h-full overflow-hidden bg-[#0a1017] text-white">
         {children}
       </body>
     </html>
