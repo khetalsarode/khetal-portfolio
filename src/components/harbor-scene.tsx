@@ -26,61 +26,62 @@ function SignalCore({ accent }: { accent: "hero" | "studio" }) {
     }
   });
 
-  const teal = accent === "hero" ? "#7fd9cb" : "#0b6f66";
-  const tide = accent === "hero" ? "#9ec9df" : "#2f6f8f";
+  const coreColor = accent === "hero" ? "#8fe0d2" : "#14a396";
+  const tide = accent === "hero" ? "#a9d4e8" : "#3f86a5";
 
   return (
     <group>
       <Float speed={1.4} rotationIntensity={0.35} floatIntensity={0.55}>
-        <mesh ref={core} scale={accent === "hero" ? 1.05 : 1.35}>
+        <mesh ref={core} scale={accent === "hero" ? 1.05 : 1.3}>
           <icosahedronGeometry args={[1.1, 1]} />
           <MeshDistortMaterial
-            color={teal}
-            roughness={0.18}
-            metalness={0.35}
+            color={coreColor}
+            roughness={0.12}
+            metalness={0.15}
             transparent
-            opacity={accent === "hero" ? 0.62 : 0.88}
-            distort={0.28}
-            speed={1.6}
+            opacity={accent === "hero" ? 0.58 : 0.72}
+            distort={0.3}
+            speed={1.5}
           />
         </mesh>
       </Float>
 
-      <mesh ref={ring} scale={accent === "hero" ? 1.55 : 2}>
-        <torusGeometry args={[1.35, 0.045, 32, 120]} />
+      <mesh ref={ring} scale={accent === "hero" ? 1.55 : 1.95}>
+        <torusGeometry args={[1.35, 0.04, 32, 140]} />
         <meshStandardMaterial
           color={tide}
-          roughness={0.25}
-          metalness={0.55}
+          roughness={0.2}
+          metalness={0.6}
           transparent
-          opacity={accent === "hero" ? 0.55 : 0.85}
+          opacity={accent === "hero" ? 0.55 : 0.8}
         />
       </mesh>
 
       <Float speed={2} rotationIntensity={0.6} floatIntensity={0.8}>
-        <mesh position={[1.55, 0.55, 0.4]} scale={0.28}>
+        <mesh position={[1.55, 0.55, 0.4]} scale={0.26}>
           <octahedronGeometry args={[1, 0]} />
           <meshStandardMaterial
             color="#f4fffd"
-            roughness={0.2}
-            metalness={0.4}
+            roughness={0.15}
+            metalness={0.45}
             transparent
-            opacity={0.8}
+            opacity={0.85}
           />
         </mesh>
       </Float>
 
       <Float speed={1.7} rotationIntensity={0.45} floatIntensity={0.7}>
-        <mesh position={[-1.4, -0.35, 0.55]} scale={0.34}>
+        <mesh position={[-1.35, -0.3, 0.55]} scale={0.32}>
           <boxGeometry args={[1, 1, 1]} />
           <meshPhysicalMaterial
-            color={teal}
-            roughness={0.12}
-            metalness={0.2}
-            transmission={0.45}
-            thickness={0.55}
+            color={coreColor}
+            roughness={0.05}
+            metalness={0.05}
+            transmission={0.72}
+            thickness={0.85}
+            ior={1.4}
             transparent
-            opacity={0.92}
+            opacity={1}
           />
         </mesh>
       </Float>
@@ -88,7 +89,7 @@ function SignalCore({ accent }: { accent: "hero" | "studio" }) {
   );
 }
 
-function OrbitNodes({ accent }: { accent: "hero" | "studio" }) {
+function OrbitNodes() {
   const group = useRef<Group>(null);
   const nodes = useMemo(
     () =>
@@ -110,14 +111,14 @@ function OrbitNodes({ accent }: { accent: "hero" | "studio" }) {
   return (
     <group ref={group}>
       {nodes.map((position, index) => (
-        <mesh key={index} position={position} scale={0.12 + index * 0.02}>
+        <mesh key={index} position={position} scale={0.11 + index * 0.02}>
           <sphereGeometry args={[1, 24, 24]} />
           <meshStandardMaterial
             color={index % 2 === 0 ? "#0b6f66" : "#2f6f8f"}
-            emissive={accent === "studio" ? "#0b6f66" : "#10453f"}
-            emissiveIntensity={accent === "studio" ? 0.25 : 0.1}
-            roughness={0.3}
-            metalness={0.45}
+            emissive="#0b6f66"
+            emissiveIntensity={0.18}
+            roughness={0.28}
+            metalness={0.5}
           />
         </mesh>
       ))}
@@ -131,26 +132,22 @@ export function HarborScene({
 }: HarborSceneProps) {
   return (
     <>
-      {accent === "studio" ? <color attach="background" args={["#0a171f"]} /> : null}
-      <ambientLight intensity={accent === "hero" ? 0.6 : 0.75} />
-      <directionalLight position={[4, 5, 2]} intensity={1.25} color="#dff7f3" />
-      <pointLight position={[-3, -2, 2]} intensity={0.75} color="#2f6f8f" />
+      <ambientLight intensity={0.85} />
+      <directionalLight position={[4, 5, 3]} intensity={1.35} color="#e8fffb" />
+      <pointLight position={[-3, -1.5, 2.5]} intensity={0.9} color="#4fa0c2" />
+      <pointLight position={[2, 2, -2]} intensity={0.45} color="#9fe8db" />
       <SignalCore accent={accent} />
-      <OrbitNodes accent={accent} />
+      <OrbitNodes />
       {interactive ? (
         <OrbitControls
           enablePan={false}
           enableZoom={false}
           autoRotate
-          autoRotateSpeed={0.55}
+          autoRotateSpeed={0.5}
           maxPolarAngle={Math.PI / 1.55}
           minPolarAngle={Math.PI / 3.2}
         />
       ) : null}
-      <fog
-        attach="fog"
-        args={[accent === "hero" ? "#06121a" : "#0a171f", 6.5, 14]}
-      />
     </>
   );
 }

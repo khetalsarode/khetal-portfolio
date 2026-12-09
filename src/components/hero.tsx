@@ -34,14 +34,13 @@ export function Hero() {
       </div>
 
       <div
-        className="pointer-events-none absolute inset-y-0 right-0 hidden w-[48%] lg:block"
+        className="pointer-events-none absolute inset-0 hidden lg:block"
         aria-hidden
       >
         <HarborCanvas
-          className="h-full w-full opacity-90"
+          className="h-full w-full opacity-80 [mask-image:radial-gradient(ellipse_55%_70%_at_78%_48%,black_20%,transparent_72%)]"
           accent="hero"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#06121a]/85 via-transparent to-transparent" />
       </div>
 
       <div className="section-shell relative z-10 w-full pb-16 pt-28 sm:pb-20 sm:pt-32">

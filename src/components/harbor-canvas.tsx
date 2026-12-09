@@ -30,7 +30,7 @@ export function HarborCanvas({
     return (
       <div
         className={cn(
-          "relative overflow-hidden rounded-[1.5rem] bg-[radial-gradient(circle_at_30%_20%,rgba(127,217,203,0.35),transparent_55%),radial-gradient(circle_at_80%_70%,rgba(47,111,143,0.35),transparent_50%),#0a171f]",
+          "relative overflow-hidden bg-[radial-gradient(circle_at_30%_20%,rgba(127,217,203,0.35),transparent_55%),radial-gradient(circle_at_80%_70%,rgba(47,111,143,0.35),transparent_50%),#0a171f]",
           className
         )}
         aria-hidden
@@ -41,10 +41,17 @@ export function HarborCanvas({
   return (
     <div className={cn("relative", className)}>
       <Canvas
-        dpr={[1, 1.6]}
-        camera={{ position: [0, 0.4, 5.2], fov: 42 }}
-        gl={{ antialias: true, alpha: accent === "hero" }}
-        style={{ background: accent === "hero" ? "transparent" : "#0a171f" }}
+        dpr={[1, 1.75]}
+        camera={{
+          position: accent === "hero" ? [1.8, 0.35, 5.4] : [0, 0.35, 5.1],
+          fov: 40,
+        }}
+        gl={{
+          antialias: true,
+          alpha: true,
+          powerPreference: "high-performance",
+        }}
+        style={{ background: "transparent" }}
       >
         <Suspense fallback={null}>
           <HarborScene
