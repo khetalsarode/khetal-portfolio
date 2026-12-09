@@ -86,8 +86,8 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
                 <div className="relative overflow-hidden rounded-sm border border-white/20 bg-[#101820] shadow-[0_24px_60px_-30px_rgba(0,0,0,0.9)]">
                   <img
                     src={profile.sketchImage}
-                    alt={`Portrait of ${profile.name}`}
-                    className="aspect-[4/5] w-full object-cover object-[center_12%]"
+                    alt={`Sketch portrait of ${profile.name}`}
+                    className="aspect-square w-full object-cover object-top"
                     onError={() => setSketchReady(false)}
                   />
                 </div>
