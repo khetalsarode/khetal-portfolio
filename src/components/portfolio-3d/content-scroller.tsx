@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { profile, stages, totalPages } from "@/components/portfolio-3d/sections-data";
 import { portfolioScroll } from "@/components/portfolio-3d/scroll-store";
 
@@ -36,7 +36,6 @@ type ContentScrollerProps = {
 
 export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProps) {
   const localRef = useRef<HTMLDivElement | null>(null);
-  const [sketchReady, setSketchReady] = useState(true);
 
   useEffect(() => {
     const el = localRef.current;
@@ -70,53 +69,22 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
     >
       <Stage id="intro">
         <Panel>
-          <div
-            className={
-              sketchReady
-                ? "grid items-center gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]"
-                : "grid items-center gap-8"
-            }
-          >
-            {sketchReady ? (
-              <figure className="relative mx-auto w-full max-w-[260px] lg:mx-0 lg:max-w-[300px]">
-                <div
-                  className="absolute -inset-4 rounded-full bg-[radial-gradient(circle_at_50%_40%,rgba(201,133,45,0.22),transparent_65%)] blur-2xl"
-                  aria-hidden
-                />
-                <div className="relative overflow-hidden rounded-[1.25rem] border border-white/25 bg-[#f4efe6] p-2 shadow-[0_28px_70px_-36px_rgba(0,0,0,0.95)]">
-                  <div className="overflow-hidden rounded-[0.9rem] border border-[#d7cbb8] bg-[#f7f2ea]">
-                    <img
-                      src={profile.sketchImage}
-                      alt={`Professional sketch portrait of ${profile.name}`}
-                      className="aspect-[4/5] w-full object-cover object-[center_18%]"
-                      onError={() => setSketchReady(false)}
-                    />
-                  </div>
-                </div>
-                <figcaption className="mt-3 text-center font-mono text-[0.65rem] tracking-[0.18em] text-white/45 uppercase">
-                  Portrait sketch
-                </figcaption>
-              </figure>
-            ) : null}
-            <div>
-              <p className="font-mono text-[0.72rem] tracking-[0.24em] text-[#ffb454] uppercase">
-                {stages[0].eyebrow}
-              </p>
-              <h1 className="mt-4 font-display text-[clamp(2.8rem,9vw,6rem)] leading-[0.9] font-semibold tracking-[-0.05em]">
-                {profile.firstName}
-                <span className="block text-[#ffb454]">{profile.lastName}</span>
-              </h1>
-              <p className="mt-3 font-mono text-xs tracking-[0.18em] text-white/60 uppercase">
-                {profile.title} · {profile.location}
-              </p>
-              <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/80 sm:text-lg">
-                {profile.tagline}
-              </p>
-              <p className="mt-8 font-mono text-[0.7rem] tracking-[0.2em] text-[#9fe8db] uppercase">
-                Scroll to travel through my details in 3D
-              </p>
-            </div>
-          </div>
+          <p className="font-mono text-[0.72rem] tracking-[0.24em] text-[#ffb454] uppercase">
+            {stages[0].eyebrow}
+          </p>
+          <h1 className="mt-4 font-display text-[clamp(2.8rem,9vw,6rem)] leading-[0.9] font-semibold tracking-[-0.05em]">
+            {profile.firstName}
+            <span className="block text-[#ffb454]">{profile.lastName}</span>
+          </h1>
+          <p className="mt-3 font-mono text-xs tracking-[0.18em] text-white/60 uppercase">
+            {profile.title} · {profile.location}
+          </p>
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/80 sm:text-lg">
+            {profile.tagline}
+          </p>
+          <p className="mt-8 font-mono text-[0.7rem] tracking-[0.2em] text-[#9fe8db] uppercase">
+            Scroll to travel through my details in 3D
+          </p>
         </Panel>
       </Stage>
 
