@@ -4,12 +4,13 @@ Personal portfolio site for **Khetal Sarode**, Python Developer based in Mumbai.
 
 ## What’s included
 
-- Full-viewport **3D portfolio journey** (React Three Fiber + scroll controls)
-- Animated travel through Intro, About, Experience, Projects, Skills, Education, Contact
-- Side-stage navigation dots and mobile section menu
+- Full-viewport **3D portfolio journey** (React Three Fiber + scroll)
+- Stages: Intro, About, Experience, Projects, Skills, Education, Voice, Contact
+- Roadmap timelines, project case studies, work highlights, interactive skill filter
+- Recommendations, availability focus, and downloadable resume PDF
 - Contact links (email, phone, LinkedIn, GitHub)
 
-Theme direction: professional dark slate UI with teal accents, restored interactive 3D modeling, roadmap-style experience/project/education timelines, and scroll-synced profile stages.
+Theme direction: professional dark slate UI with teal accents, interactive 3D modeling, roadmap-style career stages, and scroll-synced navigation.
 
 ## Run locally
 

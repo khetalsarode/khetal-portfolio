@@ -1,8 +1,14 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { profile, stages, totalPages } from "@/components/portfolio-3d/sections-data";
+import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  profile,
+  stageIndex,
+  stages,
+  totalPages,
+} from "@/components/portfolio-3d/sections-data";
 import { portfolioScroll } from "@/components/portfolio-3d/scroll-store";
+import { cn } from "cn";
 
 function Panel({ children }: { children: React.ReactNode }) {
   return (
@@ -31,11 +37,7 @@ function Stage({
   );
 }
 
-function Roadmap({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+function Roadmap({ children }: { children: React.ReactNode }) {
   return <div className="relative mt-8 ml-2 sm:ml-3">{children}</div>;
 }
 
@@ -47,6 +49,7 @@ function RoadmapItem({
   detail,
   children,
   isLast = false,
+  highlighted = false,
 }: {
   index: number;
   title: string;
@@ -55,6 +58,7 @@ function RoadmapItem({
   detail?: string;
   children?: React.ReactNode;
   isLast?: boolean;
+  highlighted?: boolean;
 }) {
   return (
     <div className="relative grid grid-cols-[28px_1fr] gap-4 pb-8 last:pb-0 sm:grid-cols-[36px_1fr] sm:gap-5">
@@ -69,7 +73,14 @@ function RoadmapItem({
           {String(index + 1).padStart(2, "0")}
         </span>
       </div>
-      <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4 sm:p-5">
+      <div
+        className={cn(
+          "rounded-xl border p-4 transition sm:p-5",
+          highlighted
+            ? "border-teal-400/50 bg-teal-400/10 shadow-[0_0_0_1px_rgba(45,212,191,0.15)]"
+            : "border-white/10 bg-white/[0.03]"
+        )}
+      >
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h3 className="font-display text-lg font-semibold text-white sm:text-xl">
             {title}
@@ -90,6 +101,29 @@ function RoadmapItem({
   );
 }
 
+function skillMatches(selected: string | null, skills: readonly string[]) {
+  if (!selected) return true;
+  const needle = selected.toLowerCase();
+  return skills.some((skill) => {
+    const value = skill.toLowerCase();
+    return (
+      value === needle ||
+      value.includes(needle) ||
+      needle.includes(value) ||
+      (needle === "reactjs" && value.includes("react")) ||
+      (needle === "ml" && value.includes("logistic")) ||
+      (needle === "logistic regression" && value === "ml") ||
+      (needle === "analytics" &&
+        (value.includes("pandas") ||
+          value.includes("tableau") ||
+          value.includes("power bi"))) ||
+      (needle === "data automation" &&
+        (value.includes("python") || value.includes("sql"))) ||
+      (needle === "api design" && value.includes("rest"))
+    );
+  });
+}
+
 type ContentScrollerProps = {
   onProgress: (progress: number, index: number) => void;
   scrollerRef: React.MutableRefObject<HTMLDivElement | null>;
@@ -97,6 +131,23 @@ type ContentScrollerProps = {
 
 export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProps) {
   const localRef = useRef<HTMLDivElement | null>(null);
+  const [selectedSkill, setSelectedSkill] = useState<string | null>(null);
+
+  const filteredProjects = useMemo(
+    () =>
+      profile.projects.filter((project) =>
+        skillMatches(selectedSkill, project.stack)
+      ),
+    [selectedSkill]
+  );
+
+  const filteredExperience = useMemo(
+    () =>
+      profile.experience.filter((job) =>
+        skillMatches(selectedSkill, job.skills)
+      ),
+    [selectedSkill]
+  );
 
   useEffect(() => {
     const el = localRef.current;
@@ -119,6 +170,20 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
     return () => el.removeEventListener("scroll", handle);
   }, [onProgress]);
 
+  const jumpTo = (pageIndex: number) => {
+    const el = scrollerRef.current;
+    if (!el) return;
+    const max = el.scrollHeight - el.clientHeight;
+    const top = (pageIndex / Math.max(1, totalPages - 1)) * max;
+    el.scrollTo({ top, behavior: "smooth" });
+  };
+
+  const onSkillSelect = (skill: string) => {
+    const next = selectedSkill === skill ? null : skill;
+    setSelectedSkill(next);
+    if (next) jumpTo(stageIndex.projects);
+  };
+
   return (
     <div
       ref={(node) => {
@@ -130,7 +195,15 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
     >
       <Stage id="intro">
         <Panel>
-          <p className="text-xs font-medium tracking-[0.16em] text-teal-300/90 uppercase">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="rounded-md border border-teal-400/30 bg-teal-400/10 px-2.5 py-1 text-[0.7rem] font-medium tracking-wide text-teal-300">
+              {profile.availability.status}
+            </span>
+            <span className="text-xs text-slate-500">
+              {profile.availability.preference}
+            </span>
+          </div>
+          <p className="mt-4 text-xs font-medium tracking-[0.16em] text-teal-300/90 uppercase">
             {stages[0].eyebrow}
           </p>
           <h1 className="mt-4 font-display text-[clamp(2.6rem,8vw,4.75rem)] leading-[1.02] font-semibold tracking-[-0.04em] text-white">
@@ -142,23 +215,31 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
           <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
             {profile.tagline}
           </p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            {profile.availability.focus.map((item) => (
+              <span
+                key={item}
+                className="rounded-md border border-white/10 px-2.5 py-1 text-xs text-slate-300"
+              >
+                Focus: {item}
+              </span>
+            ))}
+          </div>
           <div className="mt-8 flex flex-wrap gap-3">
             <a
-              href="#experience"
-              onClick={(event) => {
-                event.preventDefault();
-                scrollerRef.current?.scrollTo({
-                  top:
-                    (2 / Math.max(1, totalPages - 1)) *
-                    (scrollerRef.current.scrollHeight -
-                      scrollerRef.current.clientHeight),
-                  behavior: "smooth",
-                });
-              }}
+              href={profile.resumeHref}
+              download
               className="inline-flex rounded-md bg-teal-400 px-4 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-teal-300"
             >
-              View roadmap
+              Download resume
             </a>
+            <button
+              type="button"
+              onClick={() => jumpTo(stageIndex.experience)}
+              className="inline-flex rounded-md border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-white/10"
+            >
+              View roadmap
+            </button>
             <a
               href={`mailto:${profile.email}`}
               className="inline-flex rounded-md border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-white/10"
@@ -200,6 +281,29 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
               </div>
             ))}
           </div>
+          <div className="mt-8">
+            <p className="text-xs font-medium tracking-[0.14em] text-slate-400 uppercase">
+              Work highlights
+            </p>
+            <div className="mt-3 grid gap-3 sm:grid-cols-2">
+              {profile.metrics.map((item) => (
+                <div
+                  key={item.label}
+                  className="rounded-lg border border-teal-400/15 bg-teal-400/[0.04] p-4"
+                >
+                  <p className="font-display text-2xl font-semibold text-teal-300">
+                    {item.value}
+                  </p>
+                  <p className="mt-1 text-sm font-medium text-white">
+                    {item.label}
+                  </p>
+                  <p className="mt-1 text-sm leading-relaxed text-slate-400">
+                    {item.detail}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
         </Panel>
       </Stage>
 
@@ -212,30 +316,50 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
             Experience timeline
           </h2>
           <p className="mt-3 text-sm text-slate-400">
-            A step-by-step path from internship to full-stack Python delivery.
+            {selectedSkill
+              ? `Showing roles related to ${selectedSkill}.`
+              : "A step-by-step path from internship to full-stack Python delivery."}
           </p>
+          {selectedSkill ? (
+            <button
+              type="button"
+              onClick={() => setSelectedSkill(null)}
+              className="mt-3 text-xs font-medium text-teal-300 hover:text-teal-200"
+            >
+              Clear skill filter
+            </button>
+          ) : null}
           <Roadmap>
-            {profile.experience.map((job, index) => (
-              <RoadmapItem
-                key={`${job.company}-${job.role}`}
-                index={index}
-                title={job.role}
-                meta={job.period}
-                subtitle={job.company}
-                detail={job.location}
-                isLast={index === profile.experience.length - 1}
-              >
-                <ul className="mt-3 space-y-2 text-sm leading-relaxed text-slate-300">
-                  {job.bullets.map((bullet) => (
-                    <li key={bullet} className="flex gap-3">
-                      <span className="mt-2 size-1 shrink-0 rounded-full bg-teal-400" />
-                      <span>{bullet}</span>
-                    </li>
-                  ))}
-                </ul>
-              </RoadmapItem>
-            ))}
+            {(selectedSkill ? filteredExperience : profile.experience).map(
+              (job, index, list) => (
+                <RoadmapItem
+                  key={`${job.company}-${job.role}`}
+                  index={index}
+                  title={job.role}
+                  meta={job.period}
+                  subtitle={job.company}
+                  detail={job.location}
+                  isLast={index === list.length - 1}
+                  highlighted={Boolean(selectedSkill)}
+                >
+                  <ul className="mt-3 space-y-2 text-sm leading-relaxed text-slate-300">
+                    {job.bullets.map((bullet) => (
+                      <li key={bullet} className="flex gap-3">
+                        <span className="mt-2 size-1 shrink-0 rounded-full bg-teal-400" />
+                        <span>{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </RoadmapItem>
+              )
+            )}
           </Roadmap>
+          {selectedSkill && filteredExperience.length === 0 ? (
+            <p className="mt-6 text-sm text-slate-400">
+              No experience entries matched this skill. Try another from the
+              skills map.
+            </p>
+          ) : null}
         </Panel>
       </Stage>
 
@@ -248,40 +372,87 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
             Selected builds
           </h2>
           <p className="mt-3 text-sm text-slate-400">
-            Milestone projects across analytics, dashboards, and prediction.
+            {selectedSkill
+              ? `Filtered by ${selectedSkill}. Case studies show problem, approach, and result.`
+              : "Milestone projects with problem → approach → result case studies."}
           </p>
+          {selectedSkill ? (
+            <button
+              type="button"
+              onClick={() => setSelectedSkill(null)}
+              className="mt-3 text-xs font-medium text-teal-300 hover:text-teal-200"
+            >
+              Show all projects
+            </button>
+          ) : null}
           <Roadmap>
-            {profile.projects.map((project, index) => (
-              <RoadmapItem
-                key={project.name}
-                index={index}
-                title={project.name}
-                isLast={index === profile.projects.length - 1}
-              >
-                <p className="mt-2 text-sm leading-relaxed text-slate-300">
-                  {project.description}
-                </p>
-                <div className="mt-3 flex flex-wrap items-center gap-2">
-                  {project.stack.map((item) => (
-                    <span
-                      key={item}
-                      className="rounded-md border border-white/10 px-2 py-1 text-[0.7rem] text-slate-400"
+            {(selectedSkill ? filteredProjects : profile.projects).map(
+              (project, index, list) => (
+                <RoadmapItem
+                  key={project.name}
+                  index={index}
+                  title={project.name}
+                  isLast={index === list.length - 1}
+                  highlighted={Boolean(selectedSkill)}
+                >
+                  <p className="mt-2 text-sm leading-relaxed text-slate-300">
+                    {project.description}
+                  </p>
+                  {"caseStudy" in project && project.caseStudy ? (
+                    <div className="mt-4 space-y-3 border-t border-white/10 pt-4">
+                      {(
+                        [
+                          ["Problem", project.caseStudy.problem],
+                          ["Approach", project.caseStudy.approach],
+                          ["Result", project.caseStudy.result],
+                        ] as const
+                      ).map(([label, text]) => (
+                        <div key={label}>
+                          <p className="text-[0.7rem] font-medium tracking-[0.14em] text-teal-300/90 uppercase">
+                            {label}
+                          </p>
+                          <p className="mt-1 text-sm leading-relaxed text-slate-300">
+                            {text}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  ) : null}
+                  <div className="mt-3 flex flex-wrap items-center gap-2">
+                    {project.stack.map((item) => (
+                      <button
+                        key={item}
+                        type="button"
+                        onClick={() => onSkillSelect(item)}
+                        className={cn(
+                          "rounded-md border px-2 py-1 text-[0.7rem] transition",
+                          selectedSkill === item
+                            ? "border-teal-400/50 bg-teal-400/15 text-teal-200"
+                            : "border-white/10 text-slate-400 hover:border-teal-400/30 hover:text-slate-200"
+                        )}
+                      >
+                        {item}
+                      </button>
+                    ))}
+                    <a
+                      href={project.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="ml-auto text-xs font-medium text-teal-300 hover:text-teal-200"
                     >
-                      {item}
-                    </span>
-                  ))}
-                  <a
-                    href={project.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="ml-auto text-xs font-medium text-teal-300 hover:text-teal-200"
-                  >
-                    Open on GitHub
-                  </a>
-                </div>
-              </RoadmapItem>
-            ))}
+                      Open on GitHub
+                    </a>
+                  </div>
+                </RoadmapItem>
+              )
+            )}
           </Roadmap>
+          {selectedSkill && filteredProjects.length === 0 ? (
+            <p className="mt-6 text-sm text-slate-400">
+              No projects matched this skill. Clear the filter or pick another
+              skill.
+            </p>
+          ) : null}
         </Panel>
       </Stage>
 
@@ -293,6 +464,38 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
           <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl">
             Technical skills
           </h2>
+          <p className="mt-3 text-sm text-slate-400">
+            Click a skill to filter related projects and experience on the
+            roadmap.
+          </p>
+          {selectedSkill ? (
+            <div className="mt-4 flex flex-wrap items-center gap-3">
+              <span className="rounded-md border border-teal-400/40 bg-teal-400/10 px-3 py-1.5 text-sm text-teal-200">
+                Active: {selectedSkill}
+              </span>
+              <button
+                type="button"
+                onClick={() => setSelectedSkill(null)}
+                className="text-xs font-medium text-slate-400 hover:text-white"
+              >
+                Clear
+              </button>
+              <button
+                type="button"
+                onClick={() => jumpTo(stageIndex.projects)}
+                className="text-xs font-medium text-teal-300 hover:text-teal-200"
+              >
+                Jump to projects
+              </button>
+              <button
+                type="button"
+                onClick={() => jumpTo(stageIndex.experience)}
+                className="text-xs font-medium text-teal-300 hover:text-teal-200"
+              >
+                Jump to experience
+              </button>
+            </div>
+          ) : null}
           <Roadmap>
             {profile.skillGroups.map((group, index) => (
               <RoadmapItem
@@ -303,12 +506,19 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
               >
                 <div className="mt-3 flex flex-wrap gap-2">
                   {group.items.map((item) => (
-                    <span
+                    <button
                       key={item}
-                      className="rounded-md border border-teal-400/20 bg-teal-400/5 px-2.5 py-1 text-sm text-slate-200"
+                      type="button"
+                      onClick={() => onSkillSelect(item)}
+                      className={cn(
+                        "rounded-md border px-2.5 py-1 text-sm transition",
+                        selectedSkill === item
+                          ? "border-teal-400/50 bg-teal-400/15 text-teal-100"
+                          : "border-teal-400/20 bg-teal-400/5 text-slate-200 hover:border-teal-400/40 hover:bg-teal-400/10"
+                      )}
                     >
                       {item}
-                    </span>
+                    </button>
                   ))}
                 </div>
               </RoadmapItem>
@@ -354,24 +564,69 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
         </Panel>
       </Stage>
 
-      <Stage id="contact">
+      <Stage id="voice">
         <Panel>
           <p className="text-xs font-medium tracking-[0.16em] text-teal-300/90 uppercase">
             {stages[6].eyebrow}
           </p>
           <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+            What collaborators notice
+          </h2>
+          <p className="mt-3 text-sm text-slate-400">
+            Short notes reflecting delivery style from software and analytics
+            collaboration.
+          </p>
+          <Roadmap>
+            {profile.recommendations.map((item, index) => (
+              <RoadmapItem
+                key={item.name}
+                index={index}
+                title={item.name}
+                subtitle={item.role}
+                isLast={index === profile.recommendations.length - 1}
+              >
+                <blockquote className="mt-3 text-sm leading-relaxed text-slate-300 italic">
+                  “{item.quote}”
+                </blockquote>
+              </RoadmapItem>
+            ))}
+          </Roadmap>
+        </Panel>
+      </Stage>
+
+      <Stage id="contact">
+        <Panel>
+          <p className="text-xs font-medium tracking-[0.16em] text-teal-300/90 uppercase">
+            {stages[7].eyebrow}
+          </p>
+          <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl">
             Let&apos;s connect
           </h2>
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-300">
-            Open to Python, full-stack, and data-engineering opportunities.
-            Prefer email for first contact.
-          </p>
+          <div className="mt-4 rounded-lg border border-teal-400/20 bg-teal-400/[0.06] p-4">
+            <p className="text-sm font-medium text-teal-200">
+              {profile.availability.status}
+            </p>
+            <p className="mt-1 text-sm text-slate-300">
+              Focus: {profile.availability.focus.join(" · ")} ·{" "}
+              {profile.availability.preference}
+            </p>
+            <p className="mt-2 text-sm leading-relaxed text-slate-400">
+              {profile.availability.note}
+            </p>
+          </div>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <a
               href={`mailto:${profile.email}`}
               className="inline-flex items-center justify-center rounded-md bg-teal-400 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-teal-300"
             >
               {profile.email}
+            </a>
+            <a
+              href={profile.resumeHref}
+              download
+              className="inline-flex items-center justify-center rounded-md border border-white/15 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/5"
+            >
+              Download resume
             </a>
             <a
               href={`tel:${profile.phone.replace(/\s/g, "")}`}

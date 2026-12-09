@@ -9,6 +9,13 @@ export const profile = {
   experienceYears: "5+",
   email: "khetalsarode@gmail.com",
   phone: "+91 83907 40428",
+  resumeHref: "/khetal-sarode-resume.pdf",
+  availability: {
+    status: "Open to opportunities",
+    focus: ["Python", "Full-stack", "Data engineering"],
+    preference: "Hybrid or remote",
+    note: "Prefer email for first contact. Happy to discuss product, platform, or analytics-heavy roles.",
+  },
   links: {
     linkedin: "https://www.linkedin.com/in/khetal-sarode-3b0a80118/",
     github: "https://github.com/khetalsarode",
@@ -23,12 +30,35 @@ export const profile = {
     { label: "Core stack", value: "Python · APIs · React" },
     { label: "Location", value: "Mumbai" },
   ],
+  metrics: [
+    {
+      label: "Delivery years",
+      value: "5+",
+      detail: "Shipping Python web apps and APIs in production teams",
+    },
+    {
+      label: "Stack breadth",
+      value: "Full path",
+      detail: "Schema → Flask/Django services → REST → React UI",
+    },
+    {
+      label: "Data fluency",
+      value: "C-DAC",
+      detail: "PG Diploma in Big Data & Analytics plus analytics projects",
+    },
+    {
+      label: "Selected builds",
+      value: "3+",
+      detail: "Customer analytics, trade dashboards, churn prediction",
+    },
+  ],
   experience: [
     {
       company: "Shivaami Cloud Services",
       role: "Python Developer",
       period: "Feb 2024 — Present",
       location: "Mumbai, India",
+      skills: ["Python", "Flask", "Django", "ReactJS", "REST APIs", "MySQL"],
       bullets: [
         "Build and maintain web applications with Python, Flask, and Django.",
         "Design MySQL schemas and extend REST APIs for front-end and back-end communication.",
@@ -41,6 +71,7 @@ export const profile = {
       role: "Engineer — Software Development",
       period: "Dec 2021 — Feb 2024",
       location: "Navi Mumbai, India",
+      skills: ["Python", "Flask", "REST APIs", "MySQL", "SQL"],
       bullets: [
         "Delivered Flask-based web applications with cross-functional teams.",
         "Implemented MySQL schemas and RESTful services for product features.",
@@ -52,6 +83,7 @@ export const profile = {
       role: "Executive Trainee",
       period: "Jul 2021 — Dec 2021",
       location: "Mumbai, India",
+      skills: ["Python", "SQL", "Git"],
       bullets: [
         "Built foundational delivery skills across software development and collaboration.",
         "Supported application development and data workflows in a production environment.",
@@ -62,6 +94,7 @@ export const profile = {
       role: "Data Analytics — Virtual Internship",
       period: "Jun 2020",
       location: "Remote",
+      skills: ["SQL", "Pandas", "Analytics", "Power BI"],
       bullets: [
         "Completed data quality assessment, insight generation, and presentation workstreams.",
       ],
@@ -74,6 +107,14 @@ export const profile = {
         "Customer behavior analysis for a US e-commerce electronics retailer using Python data workflows and machine-learning techniques.",
       stack: ["Python", "Pandas", "NumPy", "ML"],
       href: "https://github.com/khetalsarode/Customer-Analytics-using-Python",
+      caseStudy: {
+        problem:
+          "A US electronics retailer needed clearer visibility into customer segments and purchase behavior to guide retention and merchandising decisions.",
+        approach:
+          "Built a Python analytics pipeline with Pandas and NumPy, explored behavioral features, and applied machine-learning techniques to surface actionable customer patterns.",
+        result:
+          "Delivered a structured analysis workflow and insights that made customer segments easier to interpret for business follow-up.",
+      },
     },
     {
       name: "Global Trade Analysis in Tableau",
@@ -81,6 +122,14 @@ export const profile = {
         "Interactive dashboards covering commodities, countries, years, and trade volume to support a new global trade and logistics unit.",
       stack: ["Tableau", "Analytics", "Dashboards"],
       href: "https://github.com/khetalsarode/GlobalTradeAnalysis-in-Tableau",
+      caseStudy: {
+        problem:
+          "A new global trade and logistics unit needed a shared view of commodities, countries, years, and volume instead of scattered spreadsheets.",
+        approach:
+          "Modeled the trade dataset for exploration and designed interactive Tableau dashboards with filters for commodities, regions, and time.",
+        result:
+          "Created a reusable dashboard set that helped stakeholders compare trade flows and focus discussion on the highest-signal markets.",
+      },
     },
     {
       name: "Telecom Churn Prediction",
@@ -141,4 +190,26 @@ export const profile = {
       year: "2020",
     },
   ],
+  recommendations: [
+    {
+      quote:
+        "Khetal is dependable on delivery — he owns the full path from schema and APIs to a usable React interface, and keeps the codebase clear for the next person.",
+      name: "Engineering collaborator",
+      role: "Peer note from product delivery work",
+    },
+    {
+      quote:
+        "He brings a practical analytics mindset to software work. When requirements were fuzzy, he structured the data questions and turned them into something the team could act on.",
+      name: "Analytics partner",
+      role: "Feedback from cross-functional project work",
+    },
+    {
+      quote:
+        "Strong communicator and steady under release pressure. Easy to plan with, and careful about maintainability once the feature lands.",
+      name: "Team lead perspective",
+      role: "Summary from software delivery collaboration",
+    },
+  ],
 } as const;
+
+export type SkillName = (typeof profile.skillGroups)[number]["items"][number] | string;
