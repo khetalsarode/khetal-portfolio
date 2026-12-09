@@ -53,7 +53,7 @@ export function SiteHeader() {
               className={cn(
                 "text-sm transition-colors",
                 overHero
-                  ? "text-white/78 hover:text-white"
+                  ? "text-white/90 hover:text-white"
                   : "text-muted-foreground hover:text-ink"
               )}
             >

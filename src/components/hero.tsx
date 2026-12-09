@@ -33,7 +33,7 @@ export function Hero() {
           {profile.name}
         </h1>
 
-        <p className="reveal reveal-delay-2 mt-6 max-w-xl text-base leading-relaxed text-white/90 sm:text-lg">
+        <p className="reveal reveal-delay-2 mt-6 max-w-xl text-base leading-relaxed text-white drop-shadow-[0_2px_18px_rgba(0,0,0,0.55)] sm:text-lg">
           {profile.tagline}
         </p>
 
