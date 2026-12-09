@@ -2,33 +2,36 @@ import { profile } from "@/data/profile";
 
 export function About() {
   return (
-    <section id="about" className="relative scroll-mt-24 py-20 sm:py-28">
-      <div className="section-shell grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
-        <div>
-          <p className="text-sm font-medium tracking-[0.18em] text-tide uppercase">
-            About
-          </p>
-          <h2 className="mt-3 font-display text-4xl tracking-tight text-ink sm:text-5xl">
-            Steady engineering for products that need to ship.
-          </h2>
+    <section id="about" className="relative scroll-mt-24 py-24 sm:py-32">
+      <div className="section-shell">
+        <div className="grid gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16">
+          <div>
+            <p className="eyebrow text-tide">01 — About</p>
+            <h2 className="mt-4 font-display text-4xl leading-[1.05] font-semibold tracking-[-0.04em] text-ink sm:text-5xl lg:text-6xl">
+              Built for products
+              <span className="mt-2 block text-signal">that need to ship.</span>
+            </h2>
+          </div>
+
+          <div className="space-y-6 text-lg leading-relaxed text-muted-foreground sm:text-xl">
+            {profile.about.map((paragraph, index) => (
+              <p key={paragraph} className={index === 0 ? "text-ink" : undefined}>
+                {paragraph}
+              </p>
+            ))}
+          </div>
         </div>
 
-        <div className="space-y-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
-          {profile.about.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
+        <div className="mt-16 grid gap-px overflow-hidden rounded-sm border border-border bg-border sm:grid-cols-3">
+          {profile.highlights.map((item) => (
+            <div key={item.label} className="bg-foam px-6 py-8">
+              <p className="eyebrow text-brass">{item.label}</p>
+              <p className="mt-4 font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+                {item.value}
+              </p>
+            </div>
           ))}
         </div>
-      </div>
-
-      <div className="section-shell mt-14 grid gap-8 border-y border-border/80 py-8 sm:grid-cols-3">
-        {profile.highlights.map((item) => (
-          <div key={item.label}>
-            <p className="text-sm tracking-wide text-tide uppercase">{item.label}</p>
-            <p className="mt-2 font-display text-2xl text-ink sm:text-3xl">
-              {item.value}
-            </p>
-          </div>
-        ))}
       </div>
     </section>
   );

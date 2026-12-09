@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { ArrowDownRight, MapPin } from "lucide-react";
+import { ArrowDownRight } from "lucide-react";
 import { profile } from "@/data/profile";
 
 const HarborCanvas = dynamic(
@@ -20,84 +20,86 @@ export function Hero() {
         <img
           src="/hero-harbor.jpg"
           alt=""
-          className="h-full w-full scale-105 object-cover"
-          style={{ animation: "drift 14s ease-in-out infinite" }}
+          className="h-full w-full object-cover"
+          style={{ animation: "drift 16s ease-in-out infinite" }}
         />
         <div
-          className="absolute inset-0 bg-[linear-gradient(180deg,rgba(6,18,26,0.72)_0%,rgba(6,18,26,0.52)_38%,rgba(6,18,26,0.9)_100%)]"
+          className="absolute inset-0 bg-[linear-gradient(115deg,rgba(8,12,18,0.92)_0%,rgba(8,12,18,0.72)_42%,rgba(8,12,18,0.55)_68%,rgba(8,12,18,0.82)_100%)]"
           aria-hidden
         />
-        <div
-          className="absolute inset-0 opacity-30 mix-blend-soft-light harbor-grid"
-          aria-hidden
-        />
+        <div className="absolute inset-0 opacity-25 atelier-grid mix-blend-soft-light" aria-hidden />
       </div>
 
-      <div
-        className="pointer-events-none absolute inset-0 hidden lg:block"
-        aria-hidden
-      >
+      <div className="pointer-events-none absolute inset-0 hidden lg:block" aria-hidden>
         <HarborCanvas
-          className="h-full w-full opacity-80 [mask-image:radial-gradient(ellipse_55%_70%_at_78%_48%,black_20%,transparent_72%)]"
+          className="h-full w-full opacity-90 [mask-image:radial-gradient(ellipse_50%_65%_at_82%_45%,black_18%,transparent_70%)]"
           accent="hero"
         />
       </div>
 
-      <div className="section-shell relative z-10 w-full pb-16 pt-28 sm:pb-20 sm:pt-32">
-        <p className="reveal text-sm font-medium tracking-[0.2em] text-teal-100 uppercase">
-          {profile.title} · {profile.location}
-        </p>
+      <div className="section-shell relative z-10 w-full pb-14 pt-28 sm:pb-20 sm:pt-32">
+        <div className="reveal flex flex-wrap items-center gap-3">
+          <span className="rounded-sm bg-brass px-2.5 py-1 font-mono text-[0.68rem] font-semibold tracking-[0.18em] text-ink uppercase">
+            Available for roles
+          </span>
+          <span className="eyebrow text-white/70">
+            {profile.title} · Mumbai
+          </span>
+        </div>
 
-        <h1 className="reveal reveal-delay-1 mt-5 max-w-4xl font-display text-[clamp(3.6rem,12vw,7rem)] leading-[0.9] tracking-[-0.035em] text-white drop-shadow-[0_8px_30px_rgba(0,0,0,0.35)]">
-          {profile.name}
+        <h1 className="reveal reveal-delay-1 mt-6 max-w-5xl font-display text-[clamp(3.8rem,13vw,8.2rem)] leading-[0.86] font-semibold tracking-[-0.05em] text-white">
+          {profile.firstName}
+          <span className="block text-ember">{profile.lastName}</span>
         </h1>
 
-        <p className="reveal reveal-delay-2 mt-6 max-w-xl text-base leading-relaxed text-white drop-shadow-[0_2px_18px_rgba(0,0,0,0.55)] sm:text-lg">
+        <p className="reveal reveal-delay-2 mt-8 max-w-xl text-lg leading-relaxed text-white/88 sm:text-xl">
           {profile.tagline}
         </p>
 
-        <div className="reveal reveal-delay-3 mt-9 flex flex-wrap items-center gap-3">
+        <div className="reveal reveal-delay-2 mt-8 flex flex-wrap gap-3">
           <a
             href="#projects"
-            className="inline-flex items-center gap-2 rounded-md bg-signal px-5 py-3 text-sm font-medium text-primary-foreground transition hover:bg-[#086057] hover:shadow-[0_12px_30px_-12px_rgba(11,111,102,0.8)]"
+            className="inline-flex items-center justify-center gap-2 rounded-sm bg-signal px-5 py-3.5 font-display text-sm font-semibold text-white transition hover:bg-signal-deep"
           >
-            View selected work
+            See the work
             <ArrowDownRight className="size-4" />
           </a>
           <a
             href="#signal"
-            className="inline-flex items-center gap-2 rounded-md border border-white/25 bg-white/10 px-5 py-3 text-sm font-medium text-white backdrop-blur-sm transition hover:bg-white/18"
+            className="inline-flex items-center justify-center gap-2 rounded-sm border border-white/30 bg-white/10 px-5 py-3.5 font-display text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-white/18"
           >
-            Explore 3D signal
+            Play with 3D
           </a>
         </div>
 
-        <div className="reveal reveal-delay-3 mt-8 flex flex-wrap items-center gap-5 text-sm text-white/80">
-          <span className="inline-flex items-center gap-2">
-            <MapPin className="size-4 text-teal-200" />
-            Open to opportunities from Mumbai
-          </span>
-          <span className="hidden h-4 w-px bg-white/25 sm:block" />
-          <div className="flex items-center gap-4">
-            <a
-              href={profile.links.linkedin}
-              target="_blank"
-              rel="noreferrer"
-              className="transition hover:text-white"
-            >
-              LinkedIn
-            </a>
-            <a
-              href={profile.links.github}
-              target="_blank"
-              rel="noreferrer"
-              className="transition hover:text-white"
-            >
-              GitHub
-            </a>
-            <a href="#contact" className="transition hover:text-white">
-              Contact
-            </a>
+        <div className="reveal reveal-delay-3 mt-12 overflow-hidden border-y border-white/15 py-4 [mask-image:linear-gradient(90deg,transparent,black_8%,black_92%,transparent)]">
+          <div
+            className="flex w-max gap-10 whitespace-nowrap font-mono text-xs tracking-[0.22em] text-white/55 uppercase"
+            style={{ animation: "marquee 28s linear infinite" }}
+          >
+            {[
+              "Python",
+              "Django",
+              "Flask",
+              "React",
+              "MySQL",
+              "REST APIs",
+              "Pandas",
+              "Automation",
+              "Python",
+              "Django",
+              "Flask",
+              "React",
+              "MySQL",
+              "REST APIs",
+              "Pandas",
+              "Automation",
+            ].map((item, index) => (
+              <span key={`${item}-${index}`} className="inline-flex items-center gap-10">
+                {item}
+                <span className="text-brass">✦</span>
+              </span>
+            ))}
           </div>
         </div>
       </div>

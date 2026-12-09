@@ -17,68 +17,68 @@ function SignalCore({ accent }: { accent: "hero" | "studio" }) {
   useFrame((state) => {
     const t = state.clock.elapsedTime;
     if (core.current) {
-      core.current.rotation.x = t * 0.18;
-      core.current.rotation.y = t * 0.28;
+      core.current.rotation.x = t * 0.2;
+      core.current.rotation.y = t * 0.32;
     }
     if (ring.current) {
-      ring.current.rotation.z = t * 0.35;
-      ring.current.rotation.x = Math.sin(t * 0.4) * 0.25;
+      ring.current.rotation.z = t * 0.4;
+      ring.current.rotation.x = Math.sin(t * 0.45) * 0.28;
     }
   });
 
-  const coreColor = accent === "hero" ? "#8fe0d2" : "#14a396";
-  const tide = accent === "hero" ? "#a9d4e8" : "#3f86a5";
+  const coreColor = accent === "hero" ? "#ffb454" : "#14a396";
+  const ringColor = accent === "hero" ? "#8fe0d2" : "#c9852d";
 
   return (
     <group>
-      <Float speed={1.4} rotationIntensity={0.35} floatIntensity={0.55}>
-        <mesh ref={core} scale={accent === "hero" ? 1.05 : 1.3}>
+      <Float speed={1.5} rotationIntensity={0.4} floatIntensity={0.6}>
+        <mesh ref={core} scale={accent === "hero" ? 1.08 : 1.32}>
           <icosahedronGeometry args={[1.1, 1]} />
           <MeshDistortMaterial
             color={coreColor}
             roughness={0.12}
-            metalness={0.15}
+            metalness={0.2}
             transparent
-            opacity={accent === "hero" ? 0.58 : 0.72}
-            distort={0.3}
-            speed={1.5}
+            opacity={accent === "hero" ? 0.62 : 0.78}
+            distort={0.32}
+            speed={1.6}
           />
         </mesh>
       </Float>
 
-      <mesh ref={ring} scale={accent === "hero" ? 1.55 : 1.95}>
+      <mesh ref={ring} scale={accent === "hero" ? 1.6 : 2}>
         <torusGeometry args={[1.35, 0.04, 32, 140]} />
         <meshStandardMaterial
-          color={tide}
-          roughness={0.2}
-          metalness={0.6}
+          color={ringColor}
+          roughness={0.18}
+          metalness={0.65}
           transparent
-          opacity={accent === "hero" ? 0.55 : 0.8}
+          opacity={0.8}
         />
       </mesh>
 
-      <Float speed={2} rotationIntensity={0.6} floatIntensity={0.8}>
-        <mesh position={[1.55, 0.55, 0.4]} scale={0.26}>
+      <Float speed={2.1} rotationIntensity={0.65} floatIntensity={0.85}>
+        <mesh position={[1.6, 0.55, 0.4]} scale={0.28}>
           <octahedronGeometry args={[1, 0]} />
           <meshStandardMaterial
-            color="#f4fffd"
-            roughness={0.15}
-            metalness={0.45}
+            color="#fff6e8"
+            roughness={0.12}
+            metalness={0.5}
             transparent
-            opacity={0.85}
+            opacity={0.9}
           />
         </mesh>
       </Float>
 
-      <Float speed={1.7} rotationIntensity={0.45} floatIntensity={0.7}>
-        <mesh position={[-1.35, -0.3, 0.55]} scale={0.32}>
+      <Float speed={1.8} rotationIntensity={0.5} floatIntensity={0.75}>
+        <mesh position={[-1.4, -0.3, 0.55]} scale={0.34}>
           <boxGeometry args={[1, 1, 1]} />
           <meshPhysicalMaterial
-            color={coreColor}
-            roughness={0.05}
-            metalness={0.05}
-            transmission={0.72}
-            thickness={0.85}
+            color={ringColor}
+            roughness={0.04}
+            metalness={0.08}
+            transmission={0.75}
+            thickness={0.9}
             ior={1.4}
             transparent
             opacity={1}
@@ -94,17 +94,17 @@ function OrbitNodes() {
   const nodes = useMemo(
     () =>
       [
-        [1.9, 0.2, 0],
-        [-1.7, 0.7, 0.4],
-        [0.3, -1.5, 0.6],
-        [-0.6, 1.5, -0.3],
+        [1.95, 0.2, 0],
+        [-1.75, 0.7, 0.4],
+        [0.3, -1.55, 0.6],
+        [-0.6, 1.55, -0.3],
       ] as const,
     []
   );
 
   useFrame((state) => {
     if (group.current) {
-      group.current.rotation.y = state.clock.elapsedTime * 0.22;
+      group.current.rotation.y = state.clock.elapsedTime * 0.24;
     }
   });
 
@@ -114,11 +114,11 @@ function OrbitNodes() {
         <mesh key={index} position={position} scale={0.11 + index * 0.02}>
           <sphereGeometry args={[1, 24, 24]} />
           <meshStandardMaterial
-            color={index % 2 === 0 ? "#0b6f66" : "#2f6f8f"}
-            emissive="#0b6f66"
-            emissiveIntensity={0.18}
+            color={index % 2 === 0 ? "#0f766e" : "#c9852d"}
+            emissive={index % 2 === 0 ? "#0f766e" : "#c9852d"}
+            emissiveIntensity={0.22}
             roughness={0.28}
-            metalness={0.5}
+            metalness={0.55}
           />
         </mesh>
       ))}
@@ -132,10 +132,10 @@ export function HarborScene({
 }: HarborSceneProps) {
   return (
     <>
-      <ambientLight intensity={0.85} />
-      <directionalLight position={[4, 5, 3]} intensity={1.35} color="#e8fffb" />
-      <pointLight position={[-3, -1.5, 2.5]} intensity={0.9} color="#4fa0c2" />
-      <pointLight position={[2, 2, -2]} intensity={0.45} color="#9fe8db" />
+      <ambientLight intensity={0.9} />
+      <directionalLight position={[4, 5, 3]} intensity={1.4} color="#fff4e5" />
+      <pointLight position={[-3, -1.5, 2.5]} intensity={1} color="#ffb454" />
+      <pointLight position={[2, 2, -2]} intensity={0.55} color="#8fe0d2" />
       <SignalCore accent={accent} />
       <OrbitNodes />
       {interactive ? (
@@ -143,7 +143,7 @@ export function HarborScene({
           enablePan={false}
           enableZoom={false}
           autoRotate
-          autoRotateSpeed={0.5}
+          autoRotateSpeed={0.55}
           maxPolarAngle={Math.PI / 1.55}
           minPolarAngle={Math.PI / 3.2}
         />

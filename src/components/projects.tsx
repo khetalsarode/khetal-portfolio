@@ -3,47 +3,45 @@ import { profile } from "@/data/profile";
 
 export function Projects() {
   return (
-    <section id="projects" className="scroll-mt-24 py-20 sm:py-28">
+    <section id="projects" className="scroll-mt-24 bg-ink py-24 text-foam sm:py-32">
       <div className="section-shell">
-        <p className="text-sm font-medium tracking-[0.18em] text-tide uppercase">
-          Projects
-        </p>
-        <h2 className="mt-3 max-w-2xl font-display text-4xl tracking-tight text-ink sm:text-5xl">
-          Selected work across analytics and prediction.
+        <p className="eyebrow text-brass">04 — Projects</p>
+        <h2 className="mt-4 max-w-3xl font-display text-4xl leading-[1.05] font-semibold tracking-[-0.04em] text-white sm:text-5xl lg:text-6xl">
+          Selected builds across analytics and prediction.
         </h2>
 
-        <div className="mt-14 divide-y divide-border/80 border-y border-border/80">
+        <div className="mt-16 space-y-0">
           {profile.projects.map((project, index) => (
             <a
               key={project.name}
               href={project.href}
               target="_blank"
               rel="noreferrer"
-              className="group grid gap-5 py-10 transition duration-300 hover:bg-foam/60 hover:[transform:perspective(900px)_rotateX(1.5deg)_translateY(-2px)] sm:grid-cols-[88px_1fr_auto] sm:items-start sm:gap-8"
+              className="group grid gap-6 border-t border-white/15 py-10 transition hover:border-brass sm:grid-cols-[100px_1fr_auto] sm:items-start"
             >
-              <span className="font-display text-3xl text-tide/50 transition group-hover:text-signal">
+              <span className="font-display text-5xl font-semibold text-white/15 transition group-hover:text-brass">
                 {String(index + 1).padStart(2, "0")}
               </span>
               <div>
-                <h3 className="font-display text-2xl tracking-tight text-ink sm:text-3xl">
+                <h3 className="font-display text-3xl font-semibold tracking-tight text-white transition group-hover:text-ember sm:text-4xl">
                   {project.name}
                 </h3>
-                <p className="mt-3 max-w-2xl text-muted-foreground">
+                <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/65 sm:text-lg">
                   {project.description}
                 </p>
-                <div className="mt-4 flex flex-wrap gap-2">
+                <div className="mt-5 flex flex-wrap gap-2">
                   {project.stack.map((item) => (
                     <span
                       key={item}
-                      className="rounded-md bg-secondary px-2.5 py-1 text-xs font-medium text-secondary-foreground"
+                      className="rounded-sm border border-white/15 px-2.5 py-1 font-mono text-[0.68rem] tracking-[0.12em] text-white/70 uppercase"
                     >
                       {item}
                     </span>
                   ))}
                 </div>
               </div>
-              <span className="inline-flex items-center gap-1 text-sm font-medium text-signal transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-                GitHub
+              <span className="inline-flex items-center gap-2 font-display text-sm font-semibold text-brass transition group-hover:translate-x-1 group-hover:-translate-y-1">
+                Open repo
                 <ArrowUpRight className="size-4" />
               </span>
             </a>

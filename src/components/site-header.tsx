@@ -7,7 +7,7 @@ import { cn } from "cn";
 const links = [
   { href: "#about", label: "About" },
   { href: "#signal", label: "3D" },
-  { href: "#experience", label: "Experience" },
+  { href: "#experience", label: "Work" },
   { href: "#projects", label: "Projects" },
   { href: "#skills", label: "Skills" },
   { href: "#contact", label: "Contact" },
@@ -28,33 +28,36 @@ export function SiteHeader() {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-[background,border,backdrop-filter,color] duration-300",
+        "fixed inset-x-0 top-0 z-50 transition-all duration-300",
         scrolled || open
-          ? "border-b border-border/70 bg-foam/90 text-ink backdrop-blur-md"
-          : "border-b border-transparent bg-gradient-to-b from-black/45 via-black/20 to-transparent text-white"
+          ? "border-b border-border/80 bg-foam/92 text-ink backdrop-blur-xl"
+          : "border-b border-transparent bg-gradient-to-b from-black/55 via-black/25 to-transparent text-white"
       )}
     >
-      <div className="section-shell flex h-16 items-center justify-between gap-4">
+      <div className="section-shell flex h-[4.25rem] items-center justify-between gap-4">
         <a
           href="#top"
           className={cn(
-            "font-display text-lg tracking-tight transition-colors",
-            overHero ? "text-white hover:text-teal-100" : "text-ink hover:text-signal"
+            "font-display text-base font-semibold tracking-tight sm:text-lg",
+            overHero ? "text-white" : "text-ink"
           )}
         >
-          {profile.name}
-          <span className={overHero ? "text-teal-200" : "text-signal"}>.</span>
+          {profile.firstName}
+          <span className="text-brass"> / </span>
+          <span className={overHero ? "text-ember" : "text-signal"}>
+            {profile.lastName}
+          </span>
         </a>
 
-        <nav className="hidden items-center gap-7 md:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-6 lg:flex" aria-label="Primary">
           {links.map((link) => (
             <a
               key={link.href}
               href={link.href}
               className={cn(
-                "text-sm transition-colors",
+                "eyebrow transition-colors",
                 overHero
-                  ? "text-white/90 hover:text-white"
+                  ? "text-white/80 hover:text-white"
                   : "text-muted-foreground hover:text-ink"
               )}
             >
@@ -63,19 +66,19 @@ export function SiteHeader() {
           ))}
           <a
             href={`mailto:${profile.email}`}
-            className="rounded-md bg-signal px-3.5 py-2 text-sm font-medium text-primary-foreground transition hover:bg-signal-deep"
+            className="rounded-sm bg-brass px-3.5 py-2 font-display text-sm font-semibold text-ink transition hover:bg-ember"
           >
-            Email me
+            Hire me
           </a>
         </nav>
 
         <button
           type="button"
           className={cn(
-            "inline-flex h-10 w-10 items-center justify-center rounded-md border md:hidden",
+            "inline-flex h-10 w-10 items-center justify-center rounded-sm border lg:hidden",
             overHero
-              ? "border-white/35 bg-white/15 text-white backdrop-blur-sm"
-              : "border-border/80 bg-foam/70 text-ink"
+              ? "border-white/35 bg-white/10 text-white"
+              : "border-border bg-foam text-ink"
           )}
           aria-expanded={open}
           aria-controls="mobile-nav"
@@ -84,41 +87,23 @@ export function SiteHeader() {
         >
           <span className="sr-only">Menu</span>
           <span className="flex w-4 flex-col gap-1.5">
-            <span
-              className={cn(
-                "h-0.5 w-full bg-current transition",
-                open && "translate-y-2 rotate-45"
-              )}
-            />
-            <span
-              className={cn(
-                "h-0.5 w-full bg-current transition",
-                open && "opacity-0"
-              )}
-            />
-            <span
-              className={cn(
-                "h-0.5 w-full bg-current transition",
-                open && "-translate-y-2 -rotate-45"
-              )}
-            />
+            <span className={cn("h-0.5 w-full bg-current transition", open && "translate-y-2 rotate-45")} />
+            <span className={cn("h-0.5 w-full bg-current transition", open && "opacity-0")} />
+            <span className={cn("h-0.5 w-full bg-current transition", open && "-translate-y-2 -rotate-45")} />
           </span>
         </button>
       </div>
 
       <div
         id="mobile-nav"
-        className={cn(
-          "border-t border-border/70 bg-foam/95 text-ink md:hidden",
-          open ? "block" : "hidden"
-        )}
+        className={cn("border-t border-border/70 bg-foam text-ink lg:hidden", open ? "block" : "hidden")}
       >
         <nav className="section-shell flex flex-col gap-1 py-3" aria-label="Mobile">
           {links.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="rounded-md px-2 py-2.5 text-sm text-ink hover:bg-muted"
+              className="rounded-sm px-2 py-2.5 font-display text-base text-ink hover:bg-muted"
               onClick={() => setOpen(false)}
             >
               {link.label}
@@ -126,10 +111,10 @@ export function SiteHeader() {
           ))}
           <a
             href={`mailto:${profile.email}`}
-            className="mt-1 rounded-md bg-signal px-3 py-2.5 text-center text-sm font-medium text-primary-foreground"
+            className="mt-1 rounded-sm bg-brass px-3 py-2.5 text-center font-display text-sm font-semibold text-ink"
             onClick={() => setOpen(false)}
           >
-            Email me
+            Hire me
           </a>
         </nav>
       </div>
