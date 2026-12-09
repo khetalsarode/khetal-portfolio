@@ -7,7 +7,9 @@ const HarborCanvas = dynamic(
     import("@/components/harbor-canvas").then((mod) => mod.HarborCanvas),
   {
     ssr: false,
-    loading: () => <div className="absolute inset-0 bg-[#07131a]" aria-hidden />,
+    loading: () => (
+      <div className="h-full min-h-[320px] w-full bg-[#07131a]" aria-hidden />
+    ),
   }
 );
 
@@ -27,16 +29,16 @@ export function SignalStudio() {
         aria-hidden
       />
 
-      <div className="absolute inset-y-0 right-0 z-0 w-full lg:w-[58%]">
+      <div className="absolute inset-y-0 right-0 z-0 hidden w-[58%] lg:block">
         <HarborCanvas
-          className="h-full min-h-[420px] w-full opacity-95 [mask-image:radial-gradient(ellipse_70%_75%_at_55%_50%,black_35%,transparent_78%)] lg:min-h-full"
+          className="h-full w-full opacity-95 [mask-image:radial-gradient(ellipse_70%_75%_at_55%_50%,black_35%,transparent_78%)]"
           interactive
           accent="studio"
         />
       </div>
 
       <div className="section-shell relative z-10 grid items-center gap-10 lg:grid-cols-[0.95fr_1.05fr]">
-        <div className="pointer-events-none max-w-xl lg:pointer-events-auto">
+        <div className="max-w-xl">
           <p className="text-sm font-medium tracking-[0.18em] text-teal-200/80 uppercase">
             Signal form
           </p>
@@ -53,11 +55,15 @@ export function SignalStudio() {
           </p>
         </div>
 
-        {/* Spacer keeps layout balance while the canvas paints behind */}
-        <div
-          className="pointer-events-none relative h-[360px] sm:h-[440px] lg:h-[500px]"
-          aria-hidden
-        />
+        <div className="relative h-[340px] sm:h-[420px] lg:h-[500px]">
+          <div className="absolute inset-0 lg:hidden">
+            <HarborCanvas
+              className="h-full w-full [mask-image:radial-gradient(ellipse_75%_75%_at_50%_50%,black_40%,transparent_80%)]"
+              interactive
+              accent="studio"
+            />
+          </div>
+        </div>
       </div>
     </section>
   );
