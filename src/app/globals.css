@@ -206,6 +206,50 @@
   animation: stage-aside-in 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+.stage-panel-shell {
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.project-visual {
+  animation: stage-aside-in 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes logo-reveal-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.82);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes logo-reveal-exit {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-18vh) scale(0.42);
+  }
+}
+
+.logo-reveal-enter {
+  animation: logo-reveal-enter 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.logo-reveal-hold {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.logo-reveal-exit {
+  animation: logo-reveal-exit 520ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
 .stage-aside-item {
   animation: stage-aside-item-in 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -248,7 +292,10 @@
   .tech-orbit,
   .tech-orbit-counter,
   .loader-ring,
-  .loader-ring-delayed {
+  .loader-ring-delayed,
+  .logo-reveal-enter,
+  .logo-reveal-exit,
+  .project-visual {
     animation: none !important;
   }
 

@@ -4,10 +4,12 @@ import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ContentScroller } from "@/components/portfolio-3d/content-scroller";
 import { Hud } from "@/components/portfolio-3d/hud";
+import { LogoReveal } from "@/components/portfolio-3d/logo-reveal";
 import {
   MobileAnalysisSheet,
   StageAside,
 } from "@/components/portfolio-3d/stage-aside";
+import { StageSpine } from "@/components/portfolio-3d/stage-spine";
 import { profile, totalPages } from "@/components/portfolio-3d/sections-data";
 
 const SceneCanvas = dynamic(
@@ -24,6 +26,7 @@ export function Portfolio3DExperience() {
   const [isDesktop, setIsDesktop] = useState(false);
   const [ready, setReady] = useState(false);
   const [mountScene, setMountScene] = useState(false);
+  const [brandReady, setBrandReady] = useState(false);
   const scrollerRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -43,7 +46,11 @@ export function Portfolio3DExperience() {
   }, []);
 
   useEffect(() => {
-    if (!ready || reducedMotion) return;
+    if (!ready) return;
+    if (reducedMotion) {
+      setBrandReady(true);
+      return;
+    }
 
     let cancelled = false;
     const timeoutId = window.setTimeout(() => {
@@ -66,6 +73,10 @@ export function Portfolio3DExperience() {
     const max = el.scrollHeight - el.clientHeight;
     const top = (pageIndex / Math.max(1, totalPages - 1)) * max;
     el.scrollTo({ top, behavior: "smooth" });
+  }, []);
+
+  const onBrandComplete = useCallback(() => {
+    setBrandReady(true);
   }, []);
 
   if (!ready) {
@@ -105,7 +116,14 @@ export function Portfolio3DExperience() {
         {mountScene ? <SceneCanvas isDesktop={isDesktop} /> : null}
       </div>
 
-      <Hud activeIndex={activeIndex} onJump={onJump} />
+      {!brandReady ? <LogoReveal onComplete={onBrandComplete} /> : null}
+
+      <Hud
+        activeIndex={activeIndex}
+        onJump={onJump}
+        brandReady={brandReady}
+      />
+      <StageSpine activeIndex={activeIndex} onJump={onJump} />
 
       <div className="absolute inset-0 z-10">
         <div
@@ -115,14 +133,14 @@ export function Portfolio3DExperience() {
               : "mx-auto flex h-full w-full max-w-3xl flex-col px-3 pt-[4.25rem] pb-[4.75rem] sm:px-5 sm:pb-16"
           }
         >
-          <div className="min-h-0 min-w-0 flex-1">
+          <div className="min-h-0 min-w-0 flex-1 md:pl-8 lg:pl-10">
             <ContentScroller
               onProgress={onProgress}
               scrollerRef={scrollerRef}
             />
           </div>
           {isDesktop ? (
-            <div className="min-h-0 min-w-0">
+            <div className="stage-panel-shell min-h-0 min-w-0">
               <StageAside activeIndex={activeIndex} />
             </div>
           ) : null}

@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
+import { ProjectVisual } from "@/components/portfolio-3d/project-visual";
 import { profile, stages } from "@/components/portfolio-3d/sections-data";
 import { TechMark } from "@/components/portfolio-3d/tech-mark";
 import { cn } from "cn";
@@ -62,43 +63,6 @@ function MetricBars({
           </div>
         </div>
       ))}
-    </div>
-  );
-}
-
-function OrbitTechs({ names }: { names: string[] }) {
-  return (
-    <div className="tech-orbit-frame relative mx-auto aspect-square w-full max-w-[14rem] sm:max-w-[18rem] xl:max-w-[22rem]">
-      <div className="absolute inset-[18%] rounded-full border border-teal-400/20" />
-      <div className="absolute inset-[32%] rounded-full border border-sky-400/15" />
-      <div className="tech-orbit absolute inset-0">
-        {names.map((name, index) => {
-          const angle = (360 / names.length) * index;
-          return (
-            <div
-              key={name}
-              className="tech-orbit-slot absolute top-1/2 left-1/2"
-              style={{
-                ["--orbit-angle" as string]: `${angle}deg`,
-              }}
-            >
-              <div className="tech-orbit-counter">
-                <TechMark name={name} size="sm" />
-              </div>
-            </div>
-          );
-        })}
-      </div>
-      <div className="absolute inset-0 flex items-center justify-center">
-        <div className="rounded-2xl border border-white/10 bg-[#121a24]/80 px-3 py-2 text-center backdrop-blur-md sm:px-4 sm:py-3">
-          <p className="font-display text-xs font-semibold text-white sm:text-sm">
-            Stack focus
-          </p>
-          <p className="mt-1 text-[0.65rem] text-slate-400 sm:text-xs">
-            Live project signals
-          </p>
-        </div>
-      </div>
     </div>
   );
 }
@@ -210,11 +174,6 @@ function ExperienceAside() {
 
 function ProjectsAside({ cycle }: { cycle: number }) {
   const project = profile.projects[cycle % profile.projects.length];
-  const allTech = useMemo(() => {
-    const set = new Set<string>();
-    profile.projects.forEach((item) => item.stack.forEach((tech) => set.add(tech)));
-    return Array.from(set);
-  }, []);
 
   return (
     <AsideShell
@@ -223,9 +182,11 @@ function ProjectsAside({ cycle }: { cycle: number }) {
       title={project.name}
     >
       <p className="mb-4 text-sm leading-relaxed text-slate-400 sm:mb-5">
-        Technologies in focus for this build, with a rotating analysis view across
-        selected projects.
+        A visual signature for this build, plus the stack in focus.
       </p>
+      <div className="stage-aside-item mb-5 aspect-[280/180] w-full">
+        <ProjectVisual name={project.name} className="h-full" />
+      </div>
       <div className="mb-5 grid grid-cols-3 gap-2 sm:mb-6 sm:grid-cols-4 sm:gap-3">
         {project.stack.map((tech, index) => (
           <div
@@ -237,18 +198,31 @@ function ProjectsAside({ cycle }: { cycle: number }) {
           </div>
         ))}
       </div>
-      <OrbitTechs names={allTech.slice(0, 8)} />
-      <div className="mt-5 rounded-xl border border-white/10 bg-white/[0.03] p-3 sm:mt-6 sm:p-4">
+      <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3 sm:p-4">
         <p className="text-[0.65rem] tracking-[0.14em] text-slate-400 uppercase sm:text-[0.7rem]">
-          Stack mix across selected builds
+          Build emphasis
         </p>
         <div className="mt-3">
           <MetricBars
-            items={[
-              { label: "Python / ML", value: 86 },
-              { label: "SQL / data prep", value: 80 },
-              { label: "Dashboards", value: 72 },
-            ]}
+            items={
+              project.name.includes("Trade")
+                ? [
+                    { label: "Dashboard clarity", value: 88 },
+                    { label: "Geo / commodity filters", value: 84 },
+                    { label: "Stakeholder scan speed", value: 79 },
+                  ]
+                : project.name.includes("Churn")
+                  ? [
+                      { label: "Risk separation", value: 86 },
+                      { label: "Feature signal", value: 81 },
+                      { label: "Actionability", value: 77 },
+                    ]
+                  : [
+                      { label: "Segment insight", value: 90 },
+                      { label: "Python / ML workflow", value: 87 },
+                      { label: "Business readability", value: 82 },
+                    ]
+            }
           />
         </div>
       </div>

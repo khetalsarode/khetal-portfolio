@@ -8,9 +8,10 @@ import { cn } from "cn";
 type HudProps = {
   onJump: (pageIndex: number) => void;
   activeIndex: number;
+  brandReady?: boolean;
 };
 
-export function Hud({ onJump, activeIndex }: HudProps) {
+export function Hud({ onJump, activeIndex, brandReady = true }: HudProps) {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -21,7 +22,12 @@ export function Hud({ onJump, activeIndex }: HudProps) {
     <>
       <header className="pointer-events-none fixed inset-x-0 top-0 z-40 border-b border-white/5 bg-[#0a1017]/55 pt-[env(safe-area-inset-top)] backdrop-blur-md">
         <div className="flex h-14 w-full items-center justify-between gap-3 px-3 sm:px-6 lg:px-8 xl:px-10 2xl:px-12">
-          <div className="pointer-events-auto flex min-w-0 items-center gap-2.5">
+          <div
+            className={cn(
+              "pointer-events-auto flex min-w-0 items-center gap-2.5 transition duration-500",
+              brandReady ? "translate-y-0 opacity-100" : "-translate-y-1 opacity-0"
+            )}
+          >
             <KsLogo className="size-8" />
             <p className="truncate font-display text-sm font-semibold tracking-tight text-white">
               {profile.name}
