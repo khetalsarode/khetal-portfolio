@@ -22,6 +22,10 @@ export const metadata: Metadata = {
   title: "Khetal Sarode — Python Developer",
   description:
     "Professional portfolio of Khetal Sarode, Python Developer in Mumbai specializing in Flask, Django, React, MySQL, and data automation.",
+  icons: {
+    icon: [{ url: "/ks-logo.svg", type: "image/svg+xml" }],
+    apple: [{ url: "/ks-logo.svg" }],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { KsLogo } from "@/components/ks-logo";
 
 const STATUS_STEPS = [
   "Booting interface",
@@ -40,9 +41,7 @@ export function ProfileLoader() {
         <div className="mx-auto flex size-16 items-center justify-center sm:size-20">
           <span className="loader-ring absolute size-16 rounded-full border border-teal-400/25 sm:size-20" />
           <span className="loader-ring-delayed absolute size-14 rounded-full border border-sky-400/20 sm:size-[4.75rem]" />
-          <span className="relative flex size-12 items-center justify-center rounded-2xl border border-white/10 bg-[#121a24]/90 font-display text-base font-semibold tracking-tight text-teal-300 sm:size-14 sm:text-lg">
-            KS
-          </span>
+          <KsLogo className="relative size-12 drop-shadow-[0_18px_40px_rgba(45,212,191,0.28)] sm:size-14" />
         </div>
 
         <p className="mt-7 text-center font-display text-lg font-semibold tracking-tight text-white sm:mt-8 sm:text-xl">

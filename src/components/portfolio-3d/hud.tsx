@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { KsLogo } from "@/components/ks-logo";
 import { profile, stages, totalPages } from "@/components/portfolio-3d/sections-data";
 import { cn } from "cn";
 
@@ -20,9 +21,12 @@ export function Hud({ onJump, activeIndex }: HudProps) {
     <>
       <header className="pointer-events-none fixed inset-x-0 top-0 z-40 border-b border-white/5 bg-[#0a1017]/55 pt-[env(safe-area-inset-top)] backdrop-blur-md">
         <div className="flex h-14 w-full items-center justify-between gap-3 px-3 sm:px-6 lg:px-8 xl:px-10 2xl:px-12">
-          <p className="pointer-events-auto truncate font-display text-sm font-semibold tracking-tight text-white">
-            {profile.name}
-          </p>
+          <div className="pointer-events-auto flex min-w-0 items-center gap-2.5">
+            <KsLogo className="size-8" />
+            <p className="truncate font-display text-sm font-semibold tracking-tight text-white">
+              {profile.name}
+            </p>
+          </div>
           <nav
             className="pointer-events-auto hidden items-center gap-3 xl:flex xl:gap-4"
             aria-label="Primary"
