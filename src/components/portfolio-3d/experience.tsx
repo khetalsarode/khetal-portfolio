@@ -109,7 +109,7 @@ export function Portfolio3DExperience() {
     <div className="relative h-svh w-full overflow-hidden bg-[#05010d]">
       <div className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_60%_35%,rgba(168,85,247,0.18),transparent_55%),radial-gradient(ellipse_at_25%_75%,rgba(34,211,238,0.08),transparent_50%),#05010d]">
         {mountScene ? <SceneCanvas isDesktop={isDesktop} /> : null}
-        {brandReady && activeIndex === 0 ? <CodeKeywords /> : null}
+        {brandReady ? <CodeKeywords /> : null}
       </div>
 
       {!brandReady ? <ProfileLoader onComplete={onBrandComplete} /> : null}
