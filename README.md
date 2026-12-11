@@ -12,7 +12,7 @@ Personal portfolio site for **Khetal Sarode**, Python Developer based in Mumbai.
 - Recommendations, availability focus, and downloadable resume PDF
 - Contact links (email, phone, LinkedIn, GitHub)
 
-Theme direction: professional dark slate UI with teal accents, interactive 3D modeling, roadmap-style career stages, and scroll-synced navigation.
+Theme direction: cyberpunk developer aesthetic — purple/cyan neon, terminal boot loader, pill nav, HELLO WORLD hero with orbiting tech marks, floating code windows, perspective grid, and scroll-synced 3D journey. Profile content stays in `src/data/profile.ts`.
 
 ## Run locally
 

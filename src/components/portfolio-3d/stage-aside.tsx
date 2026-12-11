@@ -27,7 +27,7 @@ function AsideShell({
       key={stageKey}
       className="stage-aside-panel pointer-events-auto flex h-full flex-col justify-start sm:justify-center"
     >
-      <p className="text-[0.65rem] font-medium tracking-[0.18em] text-teal-300/90 uppercase sm:text-[0.7rem]">
+      <p className="font-mono text-[0.65rem] text-purple-200/70 sm:text-[0.7rem]">
         {eyebrow}
       </p>
       <h3 className="mt-2 font-display text-xl font-semibold tracking-tight text-white sm:text-2xl xl:text-3xl">
@@ -53,11 +53,11 @@ function MetricBars({
         >
           <div className="mb-1.5 flex items-center justify-between gap-3 text-xs">
             <span className="text-slate-300">{item.label}</span>
-            <span className="font-medium text-teal-300">{item.value}%</span>
+            <span className="font-medium text-fuchsia-300">{item.value}%</span>
           </div>
           <div className="h-2 overflow-hidden rounded-full bg-white/10">
             <div
-              className="metric-bar h-full rounded-full bg-gradient-to-r from-teal-500 to-sky-400"
+              className="metric-bar h-full rounded-full bg-gradient-to-r from-fuchsia-500 to-cyan-300"
               style={{ ["--bar-width" as string]: `${item.value}%` }}
             />
           </div>
@@ -72,7 +72,7 @@ function IntroAside() {
   return (
     <AsideShell
       stageKey="intro"
-      eyebrow="Profile signal"
+      eyebrow="// PROFILE SIGNAL"
       title="What you will scroll through"
     >
       <div className="space-y-4">
@@ -83,7 +83,7 @@ function IntroAside() {
               className="stage-aside-item rounded-xl border border-white/10 bg-white/[0.03] p-3"
               style={{ animationDelay: `${index * 70}ms` }}
             >
-              <p className="font-display text-base font-semibold text-teal-300 sm:text-lg">
+              <p className="font-display text-base font-semibold text-fuchsia-300 sm:text-lg">
                 {item.value}
               </p>
               <p className="mt-1 text-[0.65rem] text-slate-400 sm:text-[0.7rem]">
@@ -115,7 +115,7 @@ function IntroAside() {
 
 function AboutAside() {
   return (
-    <AsideShell stageKey="about" eyebrow="Profile analysis" title="Work highlights">
+    <AsideShell stageKey="about" eyebrow="// PROFILE ANALYSIS" title="Work highlights">
       <MetricBars
         items={[
           { label: "Full-stack ownership", value: 92 },
@@ -148,21 +148,21 @@ function ExperienceAside() {
   return (
     <AsideShell
       stageKey="experience"
-      eyebrow="Career pulse"
+      eyebrow="// CAREER PULSE"
       title="Role progression"
     >
       <div className="relative space-y-3 pl-1 sm:pl-2">
-        <span className="absolute top-2 bottom-2 left-[1.05rem] w-px bg-gradient-to-b from-teal-400 via-teal-400/40 to-transparent sm:left-[1.15rem]" />
+        <span className="absolute top-2 bottom-2 left-[1.05rem] w-px bg-gradient-to-b from-fuchsia-400 via-fuchsia-400/40 to-transparent sm:left-[1.15rem]" />
         {profile.experience.map((job, index) => (
           <div
             key={`${job.company}-${job.role}`}
             className="stage-aside-item relative grid grid-cols-[24px_1fr] gap-2.5 sm:grid-cols-[28px_1fr] sm:gap-3"
             style={{ animationDelay: `${index * 90}ms` }}
           >
-            <span className="mt-2 size-2.5 justify-self-center rounded-full border border-teal-300 bg-[#0a1017] shadow-[0_0_0_4px_rgba(45,212,191,0.12)] sm:size-3" />
+            <span className="mt-2 size-2.5 justify-self-center rounded-full border border-fuchsia-300 bg-[#05010d] shadow-[0_0_0_4px_rgba(168,85,247,0.16)] sm:size-3" />
             <div className="rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2.5">
               <p className="text-sm font-medium text-white">{job.role}</p>
-              <p className="text-xs text-teal-300/90">{job.company}</p>
+              <p className="text-xs text-fuchsia-300/90">{job.company}</p>
               <p className="mt-1 text-[0.7rem] text-slate-500">{job.period}</p>
             </div>
           </div>
@@ -178,7 +178,7 @@ function ProjectsAside({ cycle }: { cycle: number }) {
   return (
     <AsideShell
       stageKey={`projects-${project.name}`}
-      eyebrow="Project stack"
+      eyebrow="// PROJECT STACK"
       title={project.name}
     >
       <p className="mb-4 text-sm leading-relaxed text-slate-400 sm:mb-5">
@@ -233,7 +233,7 @@ function ProjectsAside({ cycle }: { cycle: number }) {
 function SkillsAside() {
   const skills = profile.skillGroups.flatMap((group) => group.items).slice(0, 12);
   return (
-    <AsideShell stageKey="skills" eyebrow="Capability map" title="Tech constellation">
+    <AsideShell stageKey="skills" eyebrow="// CAPABILITY MAP" title="Tech constellation">
       <div className="grid grid-cols-3 gap-x-2 gap-y-4 sm:grid-cols-4 sm:gap-y-5">
         {skills.map((skill, index) => (
           <div
@@ -253,7 +253,7 @@ function EducationAside() {
   return (
     <AsideShell
       stageKey="education"
-      eyebrow="Learning path"
+      eyebrow="// LEARNING PATH"
       title="Credentials in motion"
     >
       <div className="space-y-3">
@@ -264,7 +264,7 @@ function EducationAside() {
             style={{ animationDelay: `${index * 80}ms` }}
           >
             <p className="text-sm font-medium text-white">{item.credential}</p>
-            <p className="mt-1 text-xs text-teal-300">{item.school}</p>
+            <p className="mt-1 text-xs text-fuchsia-300">{item.school}</p>
             <p className="mt-1 text-[0.7rem] text-slate-500">{item.period}</p>
           </div>
         ))}
@@ -286,10 +286,10 @@ function VoiceAside() {
   return (
     <AsideShell
       stageKey={`voice-${index}`}
-      eyebrow="Collaborator signal"
+      eyebrow="// COLLABORATOR SIGNAL"
       title="In their words"
     >
-      <blockquote className="rounded-2xl border border-teal-400/20 bg-teal-400/[0.06] p-4 text-sm leading-relaxed text-slate-200 italic sm:p-5 sm:text-base">
+      <blockquote className="rounded-2xl border border-fuchsia-400/20 bg-fuchsia-400/[0.06] p-4 text-sm leading-relaxed text-slate-200 italic sm:p-5 sm:text-base">
         “{item.quote}”
       </blockquote>
       <p className="mt-4 text-sm font-medium text-white">{item.name}</p>
@@ -300,7 +300,7 @@ function VoiceAside() {
             key={dot}
             className={cn(
               "h-1.5 w-6 rounded-full transition",
-              dot === index ? "bg-teal-400" : "bg-white/15"
+              dot === index ? "bg-fuchsia-400" : "bg-white/15"
             )}
           />
         ))}
@@ -311,7 +311,7 @@ function VoiceAside() {
 
 function ContactAside() {
   return (
-    <AsideShell stageKey="contact" eyebrow="Next step" title="Ready to connect">
+    <AsideShell stageKey="contact" eyebrow="// NEXT STEP" title="Ready to connect">
       <div className="space-y-4">
         <div className="stage-aside-item rounded-2xl border border-white/10 bg-white/[0.04] p-4 sm:p-5">
           <p className="text-sm text-slate-300">{profile.availability.note}</p>
@@ -319,7 +319,7 @@ function ContactAside() {
             {profile.availability.focus.map((item) => (
               <span
                 key={item}
-                className="rounded-md border border-teal-400/25 bg-teal-400/10 px-2.5 py-1 text-xs text-teal-200"
+                className="rounded-md border border-fuchsia-400/25 bg-fuchsia-400/10 px-2.5 py-1 text-xs text-fuchsia-200"
               >
                 {item}
               </span>
@@ -336,7 +336,7 @@ function ContactAside() {
           </div>
           <div className="rounded-xl border border-white/10 bg-[#121a24]/70 p-4">
             <p className="text-[0.7rem] text-slate-400 uppercase">Resume</p>
-            <p className="mt-2 text-sm text-teal-300">PDF ready</p>
+            <p className="mt-2 text-sm text-fuchsia-300">PDF ready</p>
           </div>
         </div>
       </div>
@@ -385,7 +385,7 @@ export function StageAside({ activeIndex, className }: StageAsideProps) {
       className={cn("flex h-full min-h-0 flex-col", className)}
     >
       <div className="relative flex h-full min-h-0 flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0d1520]/78 p-4 shadow-[0_30px_100px_-50px_rgba(0,0,0,0.9)] backdrop-blur-xl sm:p-5 xl:p-6">
-        <div className="pointer-events-none absolute -top-16 -right-10 size-44 rounded-full bg-teal-400/10 blur-3xl" />
+        <div className="pointer-events-none absolute -top-16 -right-10 size-44 rounded-full bg-fuchsia-400/10 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-20 -left-10 size-48 rounded-full bg-sky-400/10 blur-3xl" />
         <div className="relative min-h-0 flex-1 overflow-y-auto panel-scroll">
           {body}
@@ -419,14 +419,14 @@ export function MobileAnalysisSheet({ activeIndex }: { activeIndex: number }) {
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="rounded-md border border-teal-400/30 bg-[#0d1520]/90 px-3 py-2 text-xs font-semibold text-teal-200 shadow-lg backdrop-blur-md"
+          className="rounded-md border border-fuchsia-400/30 bg-[#12081f]/90 px-3 py-2 text-xs font-semibold text-fuchsia-200 shadow-lg backdrop-blur-md"
         >
           Stage analysis · {stage.label}
         </button>
       </div>
 
       {open ? (
-        <div className="pointer-events-auto fixed inset-0 z-50 flex flex-col justify-end bg-[#0a1017]/70 backdrop-blur-sm">
+        <div className="pointer-events-auto fixed inset-0 z-50 flex flex-col justify-end bg-[#05010d]/70 backdrop-blur-sm">
           <button
             type="button"
             className="absolute inset-0 cursor-default"
@@ -436,7 +436,7 @@ export function MobileAnalysisSheet({ activeIndex }: { activeIndex: number }) {
           <div className="relative max-h-[78svh] overflow-hidden rounded-t-2xl border border-white/10 bg-[#0d1520] shadow-[0_-24px_80px_-40px_rgba(0,0,0,0.85)]">
             <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
               <div>
-                <p className="text-[0.65rem] tracking-[0.16em] text-teal-300/90 uppercase">
+                <p className="text-[0.65rem] tracking-[0.16em] text-fuchsia-300/90 uppercase">
                   Stage analysis
                 </p>
                 <p className="font-display text-sm font-semibold text-white">

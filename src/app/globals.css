@@ -48,38 +48,38 @@
 }
 
 :root {
-  --background: #0a1017;
-  --foreground: #eef3f7;
-  --card: #121a24;
-  --card-foreground: #eef3f7;
-  --popover: #121a24;
-  --popover-foreground: #eef3f7;
-  --primary: #2dd4bf;
-  --primary-foreground: #042f2e;
-  --secondary: #1a2430;
-  --secondary-foreground: #eef3f7;
-  --muted: #1a2430;
-  --muted-foreground: #93a4b5;
-  --accent: #16353a;
-  --accent-foreground: #99f6e4;
+  --background: #05010d;
+  --foreground: #f5f3ff;
+  --card: #12081f;
+  --card-foreground: #f5f3ff;
+  --popover: #12081f;
+  --popover-foreground: #f5f3ff;
+  --primary: #a855f7;
+  --primary-foreground: #faf5ff;
+  --secondary: #1a0f2e;
+  --secondary-foreground: #f5f3ff;
+  --muted: #1a0f2e;
+  --muted-foreground: #c4b5d8;
+  --accent: #2a1548;
+  --accent-foreground: #e9d5ff;
   --destructive: oklch(0.577 0.245 27.325);
-  --border: #2a3746;
-  --input: #2a3746;
-  --ring: #2dd4bf;
-  --chart-1: #2dd4bf;
-  --chart-2: #7dd3fc;
-  --chart-3: #93a4b5;
-  --chart-4: #334155;
-  --chart-5: #eef3f7;
-  --radius: 0.5rem;
-  --sidebar: #121a24;
-  --sidebar-foreground: #eef3f7;
-  --sidebar-primary: #2dd4bf;
-  --sidebar-primary-foreground: #042f2e;
-  --sidebar-accent: #16353a;
-  --sidebar-accent-foreground: #99f6e4;
-  --sidebar-border: #2a3746;
-  --sidebar-ring: #2dd4bf;
+  --border: #3b2460;
+  --input: #3b2460;
+  --ring: #c084fc;
+  --chart-1: #a855f7;
+  --chart-2: #22d3ee;
+  --chart-3: #c4b5d8;
+  --chart-4: #4c1d95;
+  --chart-5: #f5f3ff;
+  --radius: 0.75rem;
+  --sidebar: #12081f;
+  --sidebar-foreground: #f5f3ff;
+  --sidebar-primary: #a855f7;
+  --sidebar-primary-foreground: #faf5ff;
+  --sidebar-accent: #2a1548;
+  --sidebar-accent-foreground: #e9d5ff;
+  --sidebar-border: #3b2460;
+  --sidebar-ring: #c084fc;
 }
 
 @layer base {
@@ -97,8 +97,8 @@
   }
 
   ::selection {
-    background: color-mix(in oklab, #2dd4bf 35%, transparent);
-    color: #eef3f7;
+    background: color-mix(in oklab, #a855f7 40%, transparent);
+    color: #f5f3ff;
   }
 }
 
@@ -107,9 +107,13 @@
     font-family: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
   }
 
+  .font-mono {
+    font-family: var(--font-jetbrains), ui-monospace, monospace;
+  }
+
   .portfolio-scroll {
     scrollbar-width: thin;
-    scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
+    scrollbar-color: rgba(168, 85, 247, 0.45) transparent;
   }
 
   .portfolio-scroll::-webkit-scrollbar {
@@ -117,13 +121,13 @@
   }
 
   .portfolio-scroll::-webkit-scrollbar-thumb {
-    background: rgba(148, 163, 184, 0.35);
+    background: rgba(168, 85, 247, 0.45);
     border-radius: 999px;
   }
 
   .panel-scroll {
     scrollbar-width: thin;
-    scrollbar-color: rgba(148, 163, 184, 0.28) transparent;
+    scrollbar-color: rgba(168, 85, 247, 0.35) transparent;
   }
 
   .panel-scroll::-webkit-scrollbar {
@@ -131,8 +135,18 @@
   }
 
   .panel-scroll::-webkit-scrollbar-thumb {
-    background: rgba(148, 163, 184, 0.28);
+    background: rgba(168, 85, 247, 0.35);
     border-radius: 999px;
+  }
+
+  .text-chromatic {
+    text-shadow:
+      1px 0 0 rgba(34, 211, 238, 0.35),
+      -1px 0 0 rgba(168, 85, 247, 0.35);
+  }
+
+  .neon-purple {
+    box-shadow: 0 0 24px rgba(168, 85, 247, 0.45);
   }
 }
 
@@ -167,29 +181,6 @@
   }
 }
 
-@keyframes loader-ring-pulse {
-  0% {
-    transform: scale(0.86);
-    opacity: 0.55;
-  }
-  70% {
-    transform: scale(1.18);
-    opacity: 0;
-  }
-  100% {
-    transform: scale(1.18);
-    opacity: 0;
-  }
-}
-
-.loader-ring {
-  animation: loader-ring-pulse 1.8s ease-out infinite;
-}
-
-.loader-ring-delayed {
-  animation: loader-ring-pulse 1.8s ease-out 0.55s infinite;
-}
-
 @keyframes tech-orbit-spin {
   to {
     transform: rotate(360deg);
@@ -202,52 +193,30 @@
   }
 }
 
+@keyframes terminal-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes role-fade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .stage-aside-panel {
   animation: stage-aside-in 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.stage-panel-shell {
-  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 420ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.project-visual {
-  animation: stage-aside-in 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@keyframes logo-reveal-enter {
-  from {
-    opacity: 0;
-    transform: scale(0.82);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@keyframes logo-reveal-exit {
-  from {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-  to {
-    opacity: 0;
-    transform: translateY(-18vh) scale(0.42);
-  }
-}
-
-.logo-reveal-enter {
-  animation: logo-reveal-enter 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.logo-reveal-hold {
-  transform: scale(1);
-  opacity: 1;
-}
-
-.logo-reveal-exit {
-  animation: logo-reveal-exit 520ms cubic-bezier(0.4, 0, 0.2, 1) both;
 }
 
 .stage-aside-item {
@@ -260,28 +229,40 @@
 }
 
 .tech-orbit {
-  animation: tech-orbit-spin 28s linear infinite;
+  animation: tech-orbit-spin 22s linear infinite;
 }
 
 .tech-orbit-counter {
-  animation: tech-orbit-spin-reverse 28s linear infinite;
+  animation: tech-orbit-spin-reverse 22s linear infinite;
 }
 
 .tech-orbit-slot {
-  --orbit-radius: 5.4rem;
+  --orbit-radius: 5.8rem;
   transform: rotate(var(--orbit-angle)) translateY(calc(var(--orbit-radius) * -1))
     rotate(calc(var(--orbit-angle) * -1));
 }
 
+.role-cycle-item {
+  animation: role-fade 380ms ease both;
+}
+
+.terminal-cursor {
+  animation: terminal-blink 1s step-end infinite;
+}
+
+.project-visual {
+  animation: stage-aside-in 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 @media (min-width: 640px) {
   .tech-orbit-slot {
-    --orbit-radius: 6.8rem;
+    --orbit-radius: 7.2rem;
   }
 }
 
 @media (min-width: 1280px) {
   .tech-orbit-slot {
-    --orbit-radius: 8.5rem;
+    --orbit-radius: 8.6rem;
   }
 }
 
@@ -291,10 +272,8 @@
   .metric-bar,
   .tech-orbit,
   .tech-orbit-counter,
-  .loader-ring,
-  .loader-ring-delayed,
-  .logo-reveal-enter,
-  .logo-reveal-exit,
+  .role-cycle-item,
+  .terminal-cursor,
   .project-visual {
     animation: none !important;
   }

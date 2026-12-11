@@ -16,11 +16,11 @@ export function StageSpine({ activeIndex, onJump }: StageSpineProps) {
     >
       <div className="pointer-events-auto relative flex flex-col items-center gap-0 py-2">
         <span
-          className="absolute top-3 bottom-3 w-px bg-gradient-to-b from-teal-400/70 via-white/15 to-white/5"
+          className="absolute top-3 bottom-3 w-px bg-gradient-to-b from-fuchsia-400/70 via-white/15 to-white/5"
           aria-hidden
         />
         <span
-          className="absolute top-3 w-px bg-teal-300/90 transition-[height] duration-500 ease-out"
+          className="absolute top-3 w-px bg-fuchsia-300/90 transition-[height] duration-500 ease-out"
           style={{
             height: `calc(${(activeIndex / Math.max(stages.length - 1, 1)) * 100}% - 0.5rem)`,
           }}
@@ -43,18 +43,18 @@ export function StageSpine({ activeIndex, onJump }: StageSpineProps) {
                 className={cn(
                   "size-2.5 rounded-full border transition duration-300",
                   current
-                    ? "scale-125 border-teal-200 bg-teal-300 shadow-[0_0_0_4px_rgba(45,212,191,0.18)]"
+                    ? "scale-125 border-fuchsia-200 bg-fuchsia-300 shadow-[0_0_0_4px_rgba(168,85,247,0.22)]"
                     : reached
-                      ? "border-teal-400/70 bg-teal-400/80"
-                      : "border-white/25 bg-[#0a1017] group-hover:border-teal-300/60"
+                      ? "border-fuchsia-400/70 bg-fuchsia-400/80"
+                      : "border-white/25 bg-[#05010d] group-hover:border-fuchsia-300/60"
                 )}
               />
               <span
                 className={cn(
                   "pointer-events-none absolute left-10 whitespace-nowrap rounded-md border px-2 py-1 text-[0.65rem] font-medium opacity-0 transition group-hover:opacity-100",
                   current
-                    ? "border-teal-400/30 bg-[#121a24]/95 text-teal-200"
-                    : "border-white/10 bg-[#121a24]/95 text-slate-300"
+                    ? "border-fuchsia-400/30 bg-[#12081f]/95 text-fuchsia-200"
+                    : "border-white/10 bg-[#12081f]/95 text-purple-200/70"
                 )}
               >
                 {stage.label}

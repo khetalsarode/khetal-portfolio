@@ -3,7 +3,12 @@
 import { useFrame } from "@react-three/fiber";
 import { useMemo, useRef } from "react";
 import type { Group, Mesh, Points } from "three";
-import { MathUtils, BufferAttribute, BufferGeometry, DoubleSide } from "three";
+import {
+  MathUtils,
+  BufferAttribute,
+  BufferGeometry,
+  DoubleSide,
+} from "three";
 import { totalPages } from "@/components/portfolio-3d/sections-data";
 import { portfolioScroll } from "@/components/portfolio-3d/scroll-store";
 
@@ -40,33 +45,35 @@ function FloatingCore() {
       <mesh ref={mesh}>
         <icosahedronGeometry args={[1.15, 0]} />
         <meshStandardMaterial
-          color="#2dd4bf"
+          color="#a855f7"
           roughness={0.22}
-          metalness={0.35}
+          metalness={0.4}
           transparent
-          opacity={0.88}
-          emissive="#0f766e"
-          emissiveIntensity={0.18}
+          opacity={0.9}
+          emissive="#6b21a8"
+          emissiveIntensity={0.35}
         />
       </mesh>
       <mesh ref={ring} scale={1.7}>
         <torusGeometry args={[1.28, 0.035, 12, 64]} />
         <meshStandardMaterial
-          color="#5eead4"
+          color="#e879f9"
           metalness={0.55}
           roughness={0.25}
-          emissive="#0f766e"
-          emissiveIntensity={0.2}
+          emissive="#a21caf"
+          emissiveIntensity={0.35}
         />
       </mesh>
       <mesh ref={ringB} scale={1.95}>
         <torusGeometry args={[1.35, 0.018, 10, 48]} />
         <meshStandardMaterial
-          color="#7dd3fc"
+          color="#22d3ee"
           metalness={0.4}
           roughness={0.3}
           transparent
-          opacity={0.65}
+          opacity={0.7}
+          emissive="#0891b2"
+          emissiveIntensity={0.25}
         />
       </mesh>
     </group>
@@ -82,6 +89,8 @@ function OrbitNodes() {
         [-1.5, 0.8, 0.5],
         [0.4, -1.4, 0.7],
         [-0.8, 1.45, -0.2],
+        [1.2, -0.9, -0.4],
+        [-1.8, -0.3, 0.3],
       ] as const,
     []
   );
@@ -97,18 +106,48 @@ function OrbitNodes() {
   return (
     <group ref={group}>
       {nodes.map((position, index) => (
-        <mesh key={index} position={position} scale={0.12 + index * 0.015}>
-          <sphereGeometry args={[1, 12, 12]} />
+        <mesh key={index} position={position} scale={0.12 + index * 0.012}>
+          <sphereGeometry args={[1, 16, 16]} />
           <meshStandardMaterial
-            color={index % 2 === 0 ? "#2dd4bf" : "#38bdf8"}
-            emissive={index % 2 === 0 ? "#0f766e" : "#0369a1"}
-            emissiveIntensity={0.25}
-            roughness={0.3}
-            metalness={0.4}
+            color={index % 2 === 0 ? "#c084fc" : "#22d3ee"}
+            emissive={index % 2 === 0 ? "#7e22ce" : "#0e7490"}
+            emissiveIntensity={0.4}
+            roughness={0.25}
+            metalness={0.45}
           />
         </mesh>
       ))}
     </group>
+  );
+}
+
+function NeonGrid() {
+  const mesh = useRef<Mesh>(null);
+
+  useFrame((state) => {
+    if (!mesh.current) return;
+    const offset = portfolioScroll.progress;
+    mesh.current.position.z = MathUtils.lerp(0, 6, offset * 0.4);
+    mesh.current.material &&
+      ((mesh.current.material as { opacity: number }).opacity =
+        0.55 - offset * 0.25);
+  });
+
+  return (
+    <mesh
+      ref={mesh}
+      rotation={[-Math.PI / 2, 0, 0]}
+      position={[0, -2.4, -4]}
+    >
+      <planeGeometry args={[28, 28, 28, 28]} />
+      <meshBasicMaterial
+        color="#a855f7"
+        wireframe
+        transparent
+        opacity={0.35}
+        side={DoubleSide}
+      />
+    </mesh>
   );
 }
 
@@ -150,17 +189,17 @@ function StageFrames() {
           <mesh>
             <planeGeometry args={[3.1, 4.1]} />
             <meshStandardMaterial
-              color="#163042"
+              color="#2a1548"
               roughness={0.4}
-              metalness={0.15}
+              metalness={0.2}
               transparent
-              opacity={0.26}
+              opacity={0.28}
               side={DoubleSide}
             />
           </mesh>
           <mesh position={[0, 0, 0.03]}>
             <ringGeometry args={[1.75, 1.9, 32]} />
-            <meshBasicMaterial color="#2dd4bf" transparent opacity={0.24} />
+            <meshBasicMaterial color="#e879f9" transparent opacity={0.28} />
           </mesh>
         </group>
       ))}
@@ -168,34 +207,79 @@ function StageFrames() {
   );
 }
 
-function OrbitDust() {
+function CodeDust() {
   const points = useRef<Points>(null);
   const geometry = useMemo(() => {
     const geo = new BufferGeometry();
-    const count = 140;
+    const count = 220;
     const arr = new Float32Array(count * 3);
     for (let i = 0; i < count; i += 1) {
-      arr[i * 3] = (Math.random() - 0.5) * 16;
-      arr[i * 3 + 1] = (Math.random() - 0.5) * 9;
-      arr[i * 3 + 2] = -Math.random() * 30;
+      arr[i * 3] = (Math.random() - 0.5) * 18;
+      arr[i * 3 + 1] = (Math.random() - 0.5) * 10;
+      arr[i * 3 + 2] = -Math.random() * 34;
     }
     geo.setAttribute("position", new BufferAttribute(arr, 3));
     return geo;
   }, []);
 
   useFrame((state) => {
-    if (points.current) {
-      points.current.rotation.y = state.clock.elapsedTime * 0.018;
-    }
+    if (!points.current) return;
+    const offset = portfolioScroll.progress;
+    points.current.rotation.y = state.clock.elapsedTime * 0.02;
+    points.current.position.z = offset * 4;
   });
 
   return (
     <points ref={points} geometry={geometry}>
       <pointsMaterial
-        size={0.028}
-        color="#99f6e4"
+        size={0.032}
+        color="#c084fc"
         transparent
-        opacity={0.4}
+        opacity={0.55}
+        depthWrite={false}
+      />
+    </points>
+  );
+}
+
+function WarpBurst() {
+  const points = useRef<Points>(null);
+  const geometry = useMemo(() => {
+    const geo = new BufferGeometry();
+    const count = 90;
+    const arr = new Float32Array(count * 3);
+    for (let i = 0; i < count; i += 1) {
+      const angle = Math.random() * Math.PI * 2;
+      const radius = 0.2 + Math.random() * 6;
+      arr[i * 3] = Math.cos(angle) * radius;
+      arr[i * 3 + 1] = (Math.random() - 0.5) * 4;
+      arr[i * 3 + 2] = -Math.random() * 12 - 1;
+    }
+    geo.setAttribute("position", new BufferAttribute(arr, 3));
+    return geo;
+  }, []);
+
+  useFrame((state) => {
+    if (!points.current) return;
+    const offset = portfolioScroll.progress;
+    const intensity = Math.sin(Math.min(offset, 1) * Math.PI);
+    points.current.position.z = offset * 10;
+    points.current.rotation.z = state.clock.elapsedTime * 0.08;
+    const mat = points.current.material as unknown as {
+      opacity: number;
+      size: number;
+    };
+    mat.opacity = 0.15 + intensity * 0.55;
+    mat.size = 0.04 + intensity * 0.06;
+  });
+
+  return (
+    <points ref={points} geometry={geometry}>
+      <pointsMaterial
+        size={0.05}
+        color="#22d3ee"
+        transparent
+        opacity={0.35}
         depthWrite={false}
       />
     </points>
@@ -241,7 +325,7 @@ function RoadmapSpine() {
       if (mat?.emissiveIntensity !== undefined) {
         mat.emissiveIntensity = MathUtils.damp(
           mat.emissiveIntensity,
-          active ? 0.55 : 0.12,
+          active ? 0.65 : 0.15,
           6,
           delta
         );
@@ -257,13 +341,13 @@ function RoadmapSpine() {
       >
         <cylinderGeometry args={[0.018, 0.018, (totalPages - 1) * 4.2, 8]} />
         <meshStandardMaterial
-          color="#2dd4bf"
-          emissive="#0f766e"
-          emissiveIntensity={0.25}
-          metalness={0.35}
-          roughness={0.35}
+          color="#c084fc"
+          emissive="#7e22ce"
+          emissiveIntensity={0.35}
+          metalness={0.4}
+          roughness={0.3}
           transparent
-          opacity={0.7}
+          opacity={0.75}
         />
       </mesh>
       <group ref={nodesRef}>
@@ -271,9 +355,9 @@ function RoadmapSpine() {
           <mesh key={node.index} position={[0, 0, node.z]}>
             <octahedronGeometry args={[0.16, 0]} />
             <meshStandardMaterial
-              color="#5eead4"
-              emissive="#14b8a6"
-              emissiveIntensity={0.12}
+              color="#e879f9"
+              emissive="#a21caf"
+              emissiveIntensity={0.18}
               metalness={0.5}
               roughness={0.25}
             />
@@ -309,17 +393,20 @@ function CameraRig() {
 export function World() {
   return (
     <>
-      <color attach="background" args={["#0a1017"]} />
-      <fog attach="fog" args={["#0a1017", 7, 24]} />
-      <ambientLight intensity={0.6} />
-      <directionalLight position={[4, 6, 2]} intensity={1} color="#e2e8f0" />
-      <pointLight position={[-3, 2, 2]} intensity={0.75} color="#2dd4bf" />
+      <color attach="background" args={["#05010d"]} />
+      <fog attach="fog" args={["#05010d", 7, 26]} />
+      <ambientLight intensity={0.45} />
+      <directionalLight position={[4, 6, 2]} intensity={0.85} color="#f5f3ff" />
+      <pointLight position={[-3, 2, 2]} intensity={1.1} color="#a855f7" />
+      <pointLight position={[3, -1, -2]} intensity={0.7} color="#22d3ee" />
       <CameraRig />
+      <NeonGrid />
       <FloatingCore />
       <OrbitNodes />
       <RoadmapSpine />
       <StageFrames />
-      <OrbitDust />
+      <CodeDust />
+      <WarpBurst />
     </>
   );
 }

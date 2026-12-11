@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ContentScroller } from "@/components/portfolio-3d/content-scroller";
 import { Hud } from "@/components/portfolio-3d/hud";
-import { LogoReveal } from "@/components/portfolio-3d/logo-reveal";
+import { ProfileLoader } from "@/components/portfolio-3d/profile-loader";
 import {
   MobileAnalysisSheet,
   StageAside,
@@ -80,28 +80,22 @@ export function Portfolio3DExperience() {
   }, []);
 
   if (!ready) {
-    return (
-      <div className="flex min-h-svh items-center justify-center bg-[#0a1017]">
-        <div className="h-1 w-40 overflow-hidden rounded-full bg-white/10">
-          <div className="h-full w-1/2 animate-pulse rounded-full bg-teal-400/80" />
-        </div>
-      </div>
-    );
+    return <ProfileLoader autoFinish={false} />;
   }
 
   if (reducedMotion) {
     return (
-      <div className="min-h-svh overflow-auto bg-[#0a1017] px-4 py-14 text-white sm:px-6 sm:py-16">
+      <div className="min-h-svh overflow-auto bg-[#05010d] px-4 py-14 text-white sm:px-6 sm:py-16">
         <div className="mx-auto max-w-3xl">
           <h1 className="font-display text-3xl font-semibold sm:text-4xl">
             {profile.name}
           </h1>
-          <p className="mt-3 text-sm text-slate-300 sm:text-base">
+          <p className="mt-3 text-sm text-purple-100/70 sm:text-base">
             {profile.tagline}
           </p>
           <a
             href={`mailto:${profile.email}`}
-            className="mt-8 inline-flex rounded-md bg-teal-400 px-4 py-3 text-sm font-semibold text-slate-950"
+            className="mt-8 inline-flex rounded-full bg-purple-600 px-4 py-3 text-sm font-semibold text-white"
           >
             {profile.email}
           </a>
@@ -111,12 +105,12 @@ export function Portfolio3DExperience() {
   }
 
   return (
-    <div className="relative h-svh w-full overflow-hidden bg-[#0a1017]">
-      <div className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_60%_40%,rgba(45,212,191,0.12),transparent_55%),radial-gradient(ellipse_at_30%_70%,rgba(56,189,248,0.08),transparent_50%),#0a1017]">
+    <div className="relative h-svh w-full overflow-hidden bg-[#05010d]">
+      <div className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_60%_35%,rgba(168,85,247,0.18),transparent_55%),radial-gradient(ellipse_at_25%_75%,rgba(34,211,238,0.08),transparent_50%),#05010d]">
         {mountScene ? <SceneCanvas isDesktop={isDesktop} /> : null}
       </div>
 
-      {!brandReady ? <LogoReveal onComplete={onBrandComplete} /> : null}
+      {!brandReady ? <ProfileLoader onComplete={onBrandComplete} /> : null}
 
       <Hud
         activeIndex={activeIndex}
@@ -125,7 +119,11 @@ export function Portfolio3DExperience() {
       />
       <StageSpine activeIndex={activeIndex} onJump={onJump} />
 
-      <div className="absolute inset-0 z-10">
+      <div
+        className={`absolute inset-0 z-10 transition-opacity duration-700 ${
+          brandReady ? "opacity-100" : "opacity-0"
+        }`}
+      >
         <div
           className={
             isDesktop

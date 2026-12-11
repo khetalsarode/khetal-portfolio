@@ -1,69 +1,72 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { KsLogo } from "@/components/ks-logo";
 
-const STATUS_STEPS = [
-  "Booting interface",
-  "Preparing stages",
-  "Almost ready",
+const LOGS = [
+  "> initializing web universe...",
+  "> loading dimensions...",
+  "> compiling portfolio modules...",
+  "> hydrating developer profile...",
+  "> ready.",
 ] as const;
 
-export function ProfileLoader() {
-  const [progress, setProgress] = useState(18);
-  const [statusIndex, setStatusIndex] = useState(0);
+type ProfileLoaderProps = {
+  onComplete?: () => void;
+  autoFinish?: boolean;
+};
+
+export function ProfileLoader({
+  onComplete,
+  autoFinish = true,
+}: ProfileLoaderProps) {
+  const [progress, setProgress] = useState(0);
+  const [logCount, setLogCount] = useState(1);
 
   useEffect(() => {
     const progressTimer = window.setInterval(() => {
       setProgress((value) => {
-        if (value >= 94) return value;
-        return Math.min(value + 10 + Math.random() * 8, 94);
+        if (value >= 100) return 100;
+        return Math.min(value + 5 + Math.floor(Math.random() * 7), 100);
       });
-    }, 140);
+    }, 55);
 
-    const statusTimer = window.setInterval(() => {
-      setStatusIndex((value) => (value + 1) % STATUS_STEPS.length);
-    }, 420);
+    const logTimer = window.setInterval(() => {
+      setLogCount((value) => Math.min(value + 1, LOGS.length));
+    }, 240);
 
     return () => {
       window.clearInterval(progressTimer);
-      window.clearInterval(statusTimer);
+      window.clearInterval(logTimer);
     };
   }, []);
 
-  return (
-    <div className="relative flex min-h-svh items-center justify-center overflow-hidden bg-[#0a1017] px-6 text-white">
-      <div className="pointer-events-none absolute inset-0">
-        <div className="absolute top-1/2 left-1/2 size-[22rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-teal-400/5 blur-3xl" />
-      </div>
+  useEffect(() => {
+    if (!autoFinish || progress < 100 || !onComplete) return;
+    const id = window.setTimeout(() => onComplete(), 280);
+    return () => window.clearTimeout(id);
+  }, [autoFinish, onComplete, progress]);
 
-      <div className="relative w-full max-w-sm">
-        <div className="mx-auto flex size-16 items-center justify-center sm:size-20">
-          <span className="loader-ring absolute size-16 rounded-full border border-teal-400/25 sm:size-20" />
-          <span className="loader-ring-delayed absolute size-14 rounded-full border border-sky-400/20 sm:size-[4.75rem]" />
-          <KsLogo className="relative size-12 drop-shadow-[0_18px_40px_rgba(45,212,191,0.28)] sm:size-14" />
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-[#05010d] px-5 text-white">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(168,85,247,0.16),transparent_55%)]" />
+      <div className="relative w-full max-w-md text-left">
+        <div className="mb-6 space-y-1.5 font-mono text-[0.7rem] text-white/55 sm:text-xs">
+          {LOGS.slice(0, logCount).map((line) => (
+            <p key={line}>
+              <span className="text-purple-300/80">task </span>
+              {line}
+            </p>
+          ))}
         </div>
 
-        <p className="mt-7 text-center font-display text-lg font-semibold tracking-tight text-white sm:mt-8 sm:text-xl">
-          Loading profile
+        <p className="font-display text-6xl font-semibold tracking-tight text-white tabular-nums sm:text-7xl">
+          {String(progress).padStart(3, "0")}
         </p>
-        <p className="mt-2 text-center text-sm text-slate-400">
-          {STATUS_STEPS[statusIndex]}
-        </p>
-
-        <div className="mt-7 sm:mt-8">
-          <div className="mb-2 flex items-center justify-between text-[0.7rem] tracking-wide text-slate-400">
-            <span>Progress</span>
-            <span className="font-medium text-teal-300">
-              {Math.round(progress)}%
-            </span>
-          </div>
-          <div className="h-1.5 overflow-hidden rounded-full bg-white/10">
-            <div
-              className="h-full rounded-full bg-gradient-to-r from-teal-500 via-teal-300 to-sky-400 transition-[width] duration-200 ease-out"
-              style={{ width: `${progress}%` }}
-            />
-          </div>
+        <div className="mt-5 h-px overflow-hidden bg-white/15">
+          <div
+            className="h-full bg-white transition-[width] duration-150"
+            style={{ width: `${progress}%` }}
+          />
         </div>
       </div>
     </div>

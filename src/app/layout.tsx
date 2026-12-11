@@ -34,7 +34,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${sora.variable} ${plexSans.variable} ${jetbrains.variable} h-full antialiased`}
     >
-      <body className="min-h-full overflow-hidden bg-[#0a1017] text-white">
+      <body className="min-h-full overflow-hidden bg-[#05010d] text-white">
         {children}
       </body>
     </html>
