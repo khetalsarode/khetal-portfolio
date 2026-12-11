@@ -177,7 +177,10 @@ function StageFrames() {
 
   useFrame((state, delta) => {
     if (!group.current) return;
-    const targetZ = portfolioScroll.progress * (totalPages - 1) * 4.2;
+    const offset = portfolioScroll.progress;
+    const intro = MathUtils.smoothstep(offset, 0.05, 0.2);
+    group.current.visible = intro > 0.08;
+    const targetZ = offset * (totalPages - 1) * 4.2;
     group.current.position.z = MathUtils.damp(
       group.current.position.z,
       targetZ,
@@ -312,6 +315,8 @@ function RoadmapSpine() {
   useFrame((_, delta) => {
     if (!group.current || !nodesRef.current) return;
     const offset = portfolioScroll.progress;
+    const intro = MathUtils.smoothstep(offset, 0.05, 0.2);
+    group.current.visible = intro > 0.08;
     const targetZ = offset * (totalPages - 1) * 4.2;
     group.current.position.z = MathUtils.damp(
       group.current.position.z,
