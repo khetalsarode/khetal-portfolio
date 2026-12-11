@@ -192,10 +192,12 @@
 
 @keyframes tech-orbit-spin-reverse {
   from {
-    transform: translate(-50%, -50%) rotate(0deg);
+    transform: translate(-50%, -50%)
+      rotate(calc(var(--orbit-angle) * -1));
   }
   to {
-    transform: translate(-50%, -50%) rotate(-360deg);
+    transform: translate(-50%, -50%)
+      rotate(calc(var(--orbit-angle) * -1 - 360deg));
   }
 }
 
