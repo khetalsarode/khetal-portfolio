@@ -29,10 +29,12 @@ export function TechMark({
   name,
   size = "md",
   className = "",
+  showLabel = true,
 }: {
   name: string;
   size?: "sm" | "md" | "lg";
   className?: string;
+  showLabel?: boolean;
 }) {
   const tone = palette[name] ?? {
     bg: "#163042",
@@ -40,20 +42,29 @@ export function TechMark({
     label: name.slice(0, 2).toUpperCase(),
   };
   const dim =
-    size === "lg" ? "size-16 text-base" : size === "sm" ? "size-10 text-[0.65rem]" : "size-12 text-xs";
+    size === "lg"
+      ? "size-16 text-base"
+      : size === "sm"
+        ? "size-9 text-[0.6rem] sm:size-10 sm:text-[0.65rem]"
+        : "size-12 text-xs";
 
   return (
-    <div className={`flex flex-col items-center gap-2 ${className}`}>
+    <div
+      className={`flex flex-col items-center ${showLabel ? "gap-2" : "gap-0"} ${className}`}
+      title={name}
+    >
       <div
-        className={`flex ${dim} items-center justify-center rounded-2xl border border-white/10 shadow-[0_12px_40px_-20px_rgba(0,0,0,0.8)]`}
+        className={`flex ${dim} items-center justify-center rounded-2xl border border-white/15 shadow-[0_12px_40px_-20px_rgba(0,0,0,0.8)]`}
         style={{ background: tone.bg, color: tone.fg }}
         aria-hidden
       >
         <span className="font-display font-semibold tracking-tight">{tone.label}</span>
       </div>
-      <span className="max-w-20 text-center text-[0.7rem] leading-tight text-slate-300">
-        {name}
-      </span>
+      {showLabel ? (
+        <span className="max-w-20 text-center text-[0.7rem] leading-tight text-slate-300">
+          {name}
+        </span>
+      ) : null}
     </div>
   );
 }

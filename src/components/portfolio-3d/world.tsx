@@ -22,24 +22,31 @@ function FloatingCore() {
     const offset = portfolioScroll.progress;
     if (!mesh.current || !ring.current || !ringB.current) return;
 
+    // Keep the 3D core clear of the intro hero orbit
+    const intro = MathUtils.smoothstep(offset, 0.04, 0.18);
     mesh.current.rotation.x = t * 0.22 + offset * Math.PI * 0.6;
     mesh.current.rotation.y = t * 0.32;
     mesh.current.position.y = Math.sin(t * 0.55) * 0.22;
-    mesh.current.position.x = MathUtils.lerp(2.4, -0.2, offset * 0.55);
-    mesh.current.position.z = MathUtils.lerp(-1.2, -8.5, offset);
+    mesh.current.position.x = MathUtils.lerp(5.2, -0.2, Math.max(intro, offset * 0.55));
+    mesh.current.position.z = MathUtils.lerp(-5.5, -8.5, offset);
     mesh.current.scale.setScalar(
-      MathUtils.lerp(0.95, 0.85, Math.min(offset * 1.15, 1))
+      MathUtils.lerp(0.55, 0.85, intro)
     );
     const mat = mesh.current.material as unknown as { opacity: number };
-    mat.opacity = MathUtils.lerp(0.55, 0.9, Math.min(offset * 2, 1));
+    mat.opacity = 0.12 + intro * 0.78;
+    mesh.current.visible = mat.opacity > 0.14;
 
+    ring.current.visible = mesh.current.visible;
     ring.current.position.copy(mesh.current.position);
     ring.current.rotation.z = t * 0.4;
     ring.current.rotation.x = 0.35 + Math.sin(t * 0.45) * 0.2;
+    ring.current.scale.setScalar(1.7 * MathUtils.lerp(0.6, 1, intro));
 
+    ringB.current.visible = mesh.current.visible;
     ringB.current.position.copy(mesh.current.position);
     ringB.current.rotation.y = t * 0.28;
     ringB.current.rotation.x = 1.1 + Math.cos(t * 0.35) * 0.15;
+    ringB.current.scale.setScalar(1.95 * MathUtils.lerp(0.6, 1, intro));
   });
 
   return (
@@ -100,9 +107,11 @@ function OrbitNodes() {
   useFrame((state) => {
     if (!group.current) return;
     const offset = portfolioScroll.progress;
+    const intro = MathUtils.smoothstep(offset, 0.04, 0.18);
     group.current.rotation.y = state.clock.elapsedTime * 0.25;
-    group.current.position.x = MathUtils.lerp(1.5, 0.2, offset * 0.5);
-    group.current.position.z = MathUtils.lerp(0, -7.5, offset);
+    group.current.position.x = MathUtils.lerp(4.8, 0.2, Math.max(intro, offset * 0.5));
+    group.current.position.z = MathUtils.lerp(-4.5, -7.5, offset);
+    group.current.visible = intro > 0.12;
   });
 
   return (

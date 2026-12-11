@@ -182,14 +182,56 @@
 }
 
 @keyframes tech-orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
   to {
     transform: rotate(360deg);
   }
 }
 
 @keyframes tech-orbit-spin-reverse {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
   to {
-    transform: rotate(-360deg);
+    transform: translate(-50%, -50%) rotate(-360deg);
+  }
+}
+
+@keyframes code-keyword-drift-a {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.22;
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+    opacity: 0.38;
+  }
+}
+
+@keyframes code-keyword-drift-b {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.18;
+  }
+  50% {
+    transform: translate3d(8px, -6px, 0);
+    opacity: 0.34;
+  }
+}
+
+@keyframes code-keyword-drift-c {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.2;
+  }
+  50% {
+    transform: translate3d(-6px, -12px, 0);
+    opacity: 0.36;
   }
 }
 
@@ -228,18 +270,52 @@
   animation: metric-bar-fill 900ms cubic-bezier(0.22, 1, 0.36, 1) 160ms forwards;
 }
 
-.tech-orbit {
-  animation: tech-orbit-spin 22s linear infinite;
+.hero-orbit-stage {
+  isolation: isolate;
 }
 
-.tech-orbit-counter {
-  animation: tech-orbit-spin-reverse 22s linear infinite;
+.tech-orbit {
+  transform-origin: 50% 50%;
+  animation: tech-orbit-spin 24s linear infinite;
+  will-change: transform;
 }
 
 .tech-orbit-slot {
-  --orbit-radius: 5.8rem;
-  transform: rotate(var(--orbit-angle)) translateY(calc(var(--orbit-radius) * -1))
-    rotate(calc(var(--orbit-angle) * -1));
+  --orbit-radius: 40%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  transform-origin: 0 0;
+  transform: rotate(var(--orbit-angle)) translateY(calc(var(--orbit-radius) * -1));
+}
+
+.tech-orbit-counter {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: center;
+  animation: tech-orbit-spin-reverse 24s linear infinite;
+  will-change: transform;
+}
+
+.code-keyword {
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.code-keyword-a {
+  animation: code-keyword-drift-a 7s ease-in-out infinite;
+}
+
+.code-keyword-b {
+  animation: code-keyword-drift-b 9s ease-in-out infinite;
+}
+
+.code-keyword-c {
+  animation: code-keyword-drift-c 8s ease-in-out infinite;
 }
 
 .role-cycle-item {
@@ -256,13 +332,13 @@
 
 @media (min-width: 640px) {
   .tech-orbit-slot {
-    --orbit-radius: 7.2rem;
+    --orbit-radius: 41%;
   }
 }
 
 @media (min-width: 1280px) {
   .tech-orbit-slot {
-    --orbit-radius: 8.6rem;
+    --orbit-radius: 42%;
   }
 }
 
@@ -274,11 +350,18 @@
   .tech-orbit-counter,
   .role-cycle-item,
   .terminal-cursor,
-  .project-visual {
+  .project-visual,
+  .code-keyword-a,
+  .code-keyword-b,
+  .code-keyword-c {
     animation: none !important;
   }
 
   .metric-bar {
     width: var(--bar-width);
+  }
+
+  .code-keyword {
+    opacity: 0.22;
   }
 }

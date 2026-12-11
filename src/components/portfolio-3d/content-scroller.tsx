@@ -259,7 +259,7 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
             </p>
           </div>
 
-          <div className="mx-auto mt-4 min-h-[18rem] w-full max-w-sm sm:min-h-[20rem] sm:max-w-md lg:mt-0 lg:min-h-[24rem] xl:max-w-lg">
+          <div className="relative z-20 mx-auto mt-4 w-full max-w-sm sm:max-w-md lg:mt-0 xl:max-w-lg">
             <HeroOrbit />
           </div>
         </div>
