@@ -274,7 +274,7 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
           </p>
           <h2 className="mt-3 font-display text-2xl font-semibold theme-text tracking-tight sm:text-3xl md:text-4xl">
             The Human{" "}
-            <span className="bg-gradient-to-r from-fuchsia-300 to-cyan-300 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-fuchsia-700 to-cyan-700 bg-clip-text text-transparent dark:from-fuchsia-300 dark:to-cyan-300">
               Behind The Code
             </span>
           </h2>

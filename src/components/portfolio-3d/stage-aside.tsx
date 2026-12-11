@@ -30,7 +30,7 @@ function AsideShell({
       <p className="font-mono text-[0.65rem] theme-soft sm:text-[0.7rem]">
         {eyebrow}
       </p>
-      <h3 className="mt-2 font-display text-xl font-semibold tracking-tight text-white sm:text-2xl xl:text-3xl">
+      <h3 className="mt-2 font-display text-xl font-semibold tracking-tight theme-text sm:text-2xl xl:text-3xl">
         {title}
       </h3>
       <div className="mt-4 sm:mt-6">{children}</div>
@@ -55,7 +55,7 @@ function MetricBars({
             <span className="theme-muted">{item.label}</span>
             <span className="font-medium text-fuchsia-700 dark:text-fuchsia-300">{item.value}%</span>
           </div>
-          <div className="h-2 overflow-hidden rounded-full bg-white/10">
+          <div className="h-2 overflow-hidden rounded-full bg-purple-500/15">
             <div
               className="metric-bar h-full rounded-full bg-gradient-to-r from-fuchsia-500 to-cyan-300"
               style={{ ["--bar-width" as string]: `${item.value}%` }}
@@ -80,7 +80,7 @@ function IntroAside() {
           {profile.metrics.slice(0, 4).map((item, index) => (
             <div
               key={item.label}
-              className="stage-aside-item rounded-xl border border-[var(--pf-border)] bg-white/[0.03] p-3"
+              className="stage-aside-item rounded-xl border border-[var(--pf-border)] bg-purple-500/[0.04] p-3"
               style={{ animationDelay: `${index * 70}ms` }}
             >
               <p className="font-display text-base font-semibold text-fuchsia-700 dark:text-fuchsia-300 sm:text-lg">
@@ -92,7 +92,7 @@ function IntroAside() {
             </div>
           ))}
         </div>
-        <div className="stage-aside-item rounded-2xl border border-[var(--pf-border)] bg-white/[0.04] p-3 sm:p-4">
+        <div className="stage-aside-item rounded-2xl border border-[var(--pf-border)] bg-purple-500/[0.05] p-3 sm:p-4">
           <p className="text-[0.65rem] tracking-[0.14em] theme-soft uppercase sm:text-[0.7rem]">
             Core stack preview
           </p>
@@ -128,10 +128,10 @@ function AboutAside() {
         {profile.metrics.slice(0, 4).map((item, index) => (
           <div
             key={item.label}
-            className="stage-aside-item rounded-xl border border-[var(--pf-border)] bg-white/[0.03] p-3"
+            className="stage-aside-item rounded-xl border border-[var(--pf-border)] bg-purple-500/[0.04] p-3"
             style={{ animationDelay: `${index * 80}ms` }}
           >
-            <p className="font-display text-base font-semibold text-white sm:text-lg">
+            <p className="font-display text-base font-semibold theme-text sm:text-lg">
               {item.value}
             </p>
             <p className="mt-1 text-[0.65rem] theme-soft sm:text-[0.7rem]">
@@ -160,8 +160,8 @@ function ExperienceAside() {
             style={{ animationDelay: `${index * 90}ms` }}
           >
             <span className="mt-2 size-2.5 justify-self-center rounded-full border border-fuchsia-300 theme-surface-solid shadow-[0_0_0_4px_rgba(168,85,247,0.16)] sm:size-3" />
-            <div className="rounded-xl border border-[var(--pf-border)] bg-white/[0.03] px-3 py-2.5">
-              <p className="text-sm font-medium text-white">{job.role}</p>
+            <div className="rounded-xl border border-[var(--pf-border)] bg-purple-500/[0.04] px-3 py-2.5">
+              <p className="text-sm font-medium theme-text">{job.role}</p>
               <p className="text-xs text-fuchsia-700 dark:text-fuchsia-700/90 dark:text-fuchsia-300/90">{job.company}</p>
               <p className="mt-1 text-[0.7rem] text-slate-500">{job.period}</p>
             </div>
@@ -198,7 +198,7 @@ function ProjectsAside({ cycle }: { cycle: number }) {
           </div>
         ))}
       </div>
-      <div className="rounded-xl border border-[var(--pf-border)] bg-white/[0.03] p-3 sm:p-4">
+      <div className="rounded-xl border border-[var(--pf-border)] bg-purple-500/[0.04] p-3 sm:p-4">
         <p className="text-[0.65rem] tracking-[0.14em] theme-soft uppercase sm:text-[0.7rem]">
           Build emphasis
         </p>
@@ -260,10 +260,10 @@ function EducationAside() {
         {profile.education.map((item, index) => (
           <div
             key={item.credential}
-            className="stage-aside-item rounded-xl border border-[var(--pf-border)] bg-white/[0.03] p-3 sm:p-4"
+            className="stage-aside-item rounded-xl border border-[var(--pf-border)] bg-purple-500/[0.04] p-3 sm:p-4"
             style={{ animationDelay: `${index * 80}ms` }}
           >
-            <p className="text-sm font-medium text-white">{item.credential}</p>
+            <p className="text-sm font-medium theme-text">{item.credential}</p>
             <p className="mt-1 text-xs text-fuchsia-700 dark:text-fuchsia-300">{item.school}</p>
             <p className="mt-1 text-[0.7rem] text-slate-500">{item.period}</p>
           </div>
@@ -292,7 +292,7 @@ function VoiceAside() {
       <blockquote className="rounded-2xl border border-fuchsia-400/20 bg-fuchsia-400/[0.06] p-4 text-sm leading-relaxed theme-muted italic sm:p-5 sm:text-base">
         “{item.quote}”
       </blockquote>
-      <p className="mt-4 text-sm font-medium text-white">{item.name}</p>
+      <p className="mt-4 text-sm font-medium theme-text">{item.name}</p>
       <p className="text-xs theme-soft">{item.role}</p>
       <div className="mt-5 flex gap-2">
         {profile.recommendations.map((_, dot) => (
@@ -313,7 +313,7 @@ function ContactAside() {
   return (
     <AsideShell stageKey="contact" eyebrow="// NEXT STEP" title="Ready to connect">
       <div className="space-y-4">
-        <div className="stage-aside-item rounded-2xl border border-[var(--pf-border)] bg-white/[0.04] p-4 sm:p-5">
+        <div className="stage-aside-item rounded-2xl border border-[var(--pf-border)] bg-purple-500/[0.05] p-4 sm:p-5">
           <p className="text-sm theme-muted">{profile.availability.note}</p>
           <div className="mt-4 flex flex-wrap gap-2">
             {profile.availability.focus.map((item) => (
@@ -332,7 +332,7 @@ function ContactAside() {
         >
           <div className="rounded-xl border border-[var(--pf-border)] theme-chip p-4">
             <p className="text-[0.7rem] theme-soft uppercase">Email</p>
-            <p className="mt-2 break-all text-sm text-white">{profile.email}</p>
+            <p className="mt-2 break-all text-sm theme-text">{profile.email}</p>
           </div>
           <div className="rounded-xl border border-[var(--pf-border)] theme-chip p-4">
             <p className="text-[0.7rem] theme-soft uppercase">Resume</p>
@@ -439,14 +439,14 @@ export function MobileAnalysisSheet({ activeIndex }: { activeIndex: number }) {
                 <p className="text-[0.65rem] tracking-[0.16em] text-fuchsia-700 dark:text-fuchsia-700/90 dark:text-fuchsia-300/90 uppercase">
                   Stage analysis
                 </p>
-                <p className="font-display text-sm font-semibold text-white">
+                <p className="font-display text-sm font-semibold theme-text">
                   {stage.label}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                className="rounded-md border border-white/15 px-3 py-1.5 text-xs text-white"
+                className="rounded-md border border-[var(--pf-border)] px-3 py-1.5 text-xs theme-text"
               >
                 Close
               </button>

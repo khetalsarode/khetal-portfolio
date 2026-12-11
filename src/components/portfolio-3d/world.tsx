@@ -186,10 +186,14 @@ function NeonGrid({ color }: { color: string }) {
   useFrame(() => {
     if (!mesh.current) return;
     const offset = portfolioScroll.progress;
+    const light =
+      typeof document !== "undefined" &&
+      document.documentElement.classList.contains("light");
+    const base = light ? 0.22 : 0.55;
     mesh.current.position.z = MathUtils.lerp(0, 6, offset * 0.4);
     mesh.current.material &&
       ((mesh.current.material as { opacity: number }).opacity =
-        0.55 - offset * 0.25);
+        base - offset * (light ? 0.1 : 0.25));
   });
 
   return (
@@ -251,11 +255,11 @@ function StageFrames({ accent }: { accent: string }) {
           <mesh>
             <planeGeometry args={[3.1, 4.1]} />
             <meshStandardMaterial
-              color="#2a1548"
+              color={accent}
               roughness={0.4}
               metalness={0.2}
               transparent
-              opacity={0.28}
+              opacity={0.12}
               side={DoubleSide}
             />
           </mesh>
