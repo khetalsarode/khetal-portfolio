@@ -84,16 +84,17 @@ html.dark {
 
   --pf-bg: #05010d;
   --pf-text: #f5f3ff;
-  --pf-muted: rgba(233, 213, 255, 0.72);
-  --pf-soft: rgba(233, 213, 255, 0.55);
-  --pf-faint: rgba(233, 213, 255, 0.42);
-  --pf-panel: rgba(18, 8, 31, 0.82);
+  --pf-muted: rgba(245, 243, 255, 0.88);
+  --pf-soft: rgba(245, 243, 255, 0.72);
+  --pf-faint: rgba(245, 243, 255, 0.58);
+  --pf-accent-label: #f5d0fe;
+  --pf-panel: rgba(18, 8, 31, 0.88);
   --pf-panel-solid: #12081f;
-  --pf-chip: rgba(26, 15, 46, 0.85);
-  --pf-hud: rgba(18, 8, 31, 0.78);
-  --pf-code: rgba(11, 6, 20, 0.95);
-  --pf-border: rgba(216, 180, 254, 0.22);
-  --pf-border-strong: rgba(216, 180, 254, 0.35);
+  --pf-chip: rgba(26, 15, 46, 0.95);
+  --pf-hud: rgba(18, 8, 31, 0.82);
+  --pf-code: rgba(11, 6, 20, 0.96);
+  --pf-border: rgba(216, 180, 254, 0.28);
+  --pf-border-strong: rgba(216, 180, 254, 0.42);
   --pf-veil: radial-gradient(
       ellipse at 60% 35%,
       rgba(168, 85, 247, 0.18),
@@ -103,7 +104,7 @@ html.dark {
     #05010d;
   --pf-panel-shadow: 0 24px 80px -30px rgba(88, 28, 135, 0.85);
   --pf-hud-shadow: 0 10px 50px rgba(88, 28, 135, 0.35);
-  --pf-keyword: rgba(233, 213, 255, 0.22);
+  --pf-keyword: rgba(233, 213, 255, 0.42);
   --pf-scene: #05010d;
   --pf-grid: #a855f7;
   --pf-core: #a855f7;
@@ -150,12 +151,13 @@ html.light {
 
   --pf-bg: #f3f0ff;
   --pf-text: #1a1030;
-  --pf-muted: rgba(45, 27, 78, 0.72);
-  --pf-soft: rgba(45, 27, 78, 0.58);
-  --pf-faint: rgba(45, 27, 78, 0.45);
-  --pf-panel: rgba(255, 255, 255, 0.86);
+  --pf-muted: rgba(45, 27, 78, 0.82);
+  --pf-soft: rgba(45, 27, 78, 0.7);
+  --pf-faint: rgba(45, 27, 78, 0.55);
+  --pf-accent-label: #6b21a8;
+  --pf-panel: rgba(255, 255, 255, 0.9);
   --pf-panel-solid: #ffffff;
-  --pf-chip: rgba(237, 233, 254, 0.95);
+  --pf-chip: rgba(237, 233, 254, 0.98);
   --pf-hud: rgba(255, 255, 255, 0.82);
   --pf-code: rgba(255, 255, 255, 0.94);
   --pf-border: rgba(124, 58, 237, 0.22);
@@ -169,7 +171,7 @@ html.light {
     #f3f0ff;
   --pf-panel-shadow: 0 24px 80px -36px rgba(76, 29, 149, 0.28);
   --pf-hud-shadow: 0 10px 40px rgba(76, 29, 149, 0.14);
-  --pf-keyword: rgba(91, 33, 182, 0.28);
+  --pf-keyword: rgba(91, 33, 182, 0.38);
   --pf-scene: #e9e4ff;
   --pf-grid: #7c3aed;
   --pf-core: #7c3aed;
@@ -235,7 +237,13 @@ html.light {
 
   .theme-chip {
     background: var(--pf-chip);
-    border-color: var(--pf-border);
+    border-color: var(--pf-border-strong);
+    color: var(--pf-accent-label);
+    backdrop-filter: blur(10px);
+  }
+
+  .theme-accent-label {
+    color: var(--pf-accent-label);
   }
 
   .theme-code {
@@ -357,11 +365,11 @@ html.light {
   0%,
   100% {
     transform: translate3d(0, 0, 0);
-    opacity: 0.22;
+    opacity: 0.55;
   }
   50% {
     transform: translate3d(0, -10px, 0);
-    opacity: 0.38;
+    opacity: 0.85;
   }
 }
 
@@ -369,11 +377,11 @@ html.light {
   0%,
   100% {
     transform: translate3d(0, 0, 0);
-    opacity: 0.18;
+    opacity: 0.5;
   }
   50% {
     transform: translate3d(8px, -6px, 0);
-    opacity: 0.34;
+    opacity: 0.8;
   }
 }
 
@@ -381,11 +389,11 @@ html.light {
   0%,
   100% {
     transform: translate3d(0, 0, 0);
-    opacity: 0.2;
+    opacity: 0.52;
   }
   50% {
     transform: translate3d(-6px, -12px, 0);
-    opacity: 0.36;
+    opacity: 0.82;
   }
 }
 
@@ -503,6 +511,6 @@ html.light {
   }
 
   .code-keyword {
-    opacity: 0.22;
+    opacity: 0.55;
   }
 }

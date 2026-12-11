@@ -216,7 +216,7 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
     >
       <Stage id="intro">
         <div className="grid h-full items-center gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,0.95fr)] lg:gap-10 xl:gap-14">
-          <div className="max-w-2xl">
+          <div className="relative z-20 max-w-2xl rounded-2xl bg-[color-mix(in_oklab,var(--pf-bg)_72%,transparent)] p-1 sm:p-0 sm:bg-transparent">
             <p className="theme-soft font-mono text-xs">
               {`< ${profile.firstName.toLowerCase()}_dev >`}
             </p>
@@ -234,7 +234,7 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
               <span className="size-2 rounded-full bg-fuchsia-500 shadow-[0_0_12px_rgba(232,121,249,0.8)]" />
               <span
                 key={ROLES[roleIndex]}
-                className="role-cycle-item font-mono text-xs text-fuchsia-800 dark:text-fuchsia-800 dark:text-fuchsia-100 sm:text-sm"
+                className="theme-accent-label role-cycle-item font-mono text-xs sm:text-sm"
               >
                 {`< ${ROLES[roleIndex]} >`}
               </span>
@@ -244,7 +244,7 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
               <button
                 type="button"
                 onClick={() => jumpTo(stageIndex.experience)}
-                className="neon-purple inline-flex items-center justify-center rounded-full bg-purple-600 px-5 py-3 text-sm theme-text font-semibold transition hover:bg-purple-500"
+                className="neon-purple inline-flex items-center justify-center rounded-full bg-purple-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-purple-500"
               >
                 Explore my Universe
               </button>
@@ -413,7 +413,7 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
                         className={cn(
                           "rounded-md border px-2 py-1 text-[0.7rem] transition",
                           selectedSkill === item
-                            ? "border-fuchsia-400/50 bg-fuchsia-500/15 text-fuchsia-800 dark:text-fuchsia-100"
+                            ? "border-fuchsia-400/50 bg-fuchsia-500/15 theme-accent-label"
                             : "border-purple-300/20 theme-soft hover:border-fuchsia-400/40"
                         )}
                       >
@@ -449,7 +449,7 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
           </p>
           {selectedSkill ? (
             <div className="mt-4 flex flex-wrap items-center gap-3">
-              <span className="rounded-full border border-fuchsia-400/40 bg-fuchsia-500/10 px-3 py-1.5 text-sm text-fuchsia-800 dark:text-fuchsia-100">
+              <span className="rounded-full border border-fuchsia-400/40 bg-fuchsia-500/10 px-3 py-1.5 text-sm theme-accent-label">
                 Active: {selectedSkill}
               </span>
               <button
@@ -478,7 +478,7 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
                       className={cn(
                         "rounded-md border px-2.5 py-1 text-sm transition",
                         selectedSkill === item
-                          ? "border-fuchsia-400/50 bg-fuchsia-500/15 text-fuchsia-800 dark:text-fuchsia-100"
+                          ? "border-fuchsia-400/50 bg-fuchsia-500/15 theme-accent-label"
                           : "border-purple-400/25 bg-purple-500/5 theme-text hover:border-fuchsia-400/40"
                       )}
                     >
@@ -564,7 +564,7 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
             Let&apos;s connect
           </h2>
           <div className="mt-4 rounded-xl border border-fuchsia-400/25 bg-fuchsia-500/10 p-4">
-            <p className="text-sm font-medium text-fuchsia-800 dark:text-fuchsia-100">
+            <p className="text-sm font-medium theme-accent-label">
               {profile.availability.status}
             </p>
             <p className="mt-1 theme-muted text-sm">

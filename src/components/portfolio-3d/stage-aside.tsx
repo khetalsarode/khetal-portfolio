@@ -319,7 +319,7 @@ function ContactAside() {
             {profile.availability.focus.map((item) => (
               <span
                 key={item}
-                className="rounded-md border border-fuchsia-400/25 bg-fuchsia-400/10 px-2.5 py-1 text-xs text-fuchsia-800 dark:text-fuchsia-200"
+                className="theme-accent-label rounded-md border border-fuchsia-400/25 bg-fuchsia-400/10 px-2.5 py-1 text-xs"
               >
                 {item}
               </span>
@@ -419,7 +419,7 @@ export function MobileAnalysisSheet({ activeIndex }: { activeIndex: number }) {
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="rounded-md border border-fuchsia-400/30 theme-hud px-3 py-2 text-xs font-semibold text-fuchsia-800 dark:text-fuchsia-200 shadow-lg backdrop-blur-md"
+          className="theme-accent-label theme-hud rounded-md border border-fuchsia-400/30 px-3 py-2 text-xs font-semibold shadow-lg backdrop-blur-md"
         >
           Stage analysis · {stage.label}
         </button>
