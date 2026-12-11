@@ -72,8 +72,8 @@ function IntroAside() {
   return (
     <AsideShell
       stageKey="intro"
-      eyebrow="// PROLOGUE"
-      title="How this story unfolds"
+      eyebrow="// PROFILE SIGNAL"
+      title="What you will scroll through"
     >
       <div className="space-y-4">
         <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
@@ -115,7 +115,7 @@ function IntroAside() {
 
 function AboutAside() {
   return (
-    <AsideShell stageKey="about" eyebrow="// CHAPTER 01" title="Story so far — signals">
+    <AsideShell stageKey="about" eyebrow="// PROFILE ANALYSIS" title="Work highlights">
       <MetricBars
         items={[
           { label: "Full-stack ownership", value: 92 },
@@ -148,7 +148,7 @@ function ExperienceAside() {
   return (
     <AsideShell
       stageKey="experience"
-      eyebrow="// CHAPTER 02"
+      eyebrow="// CAREER PULSE"
       title="Role progression"
     >
       <div className="relative space-y-3 pl-1 sm:pl-2">
@@ -178,7 +178,7 @@ function ProjectsAside({ cycle }: { cycle: number }) {
   return (
     <AsideShell
       stageKey={`projects-${project.name}`}
-      eyebrow="// CHAPTER 03"
+      eyebrow="// PROJECT STACK"
       title={project.name}
     >
       <p className="mb-4 text-sm leading-relaxed theme-soft sm:mb-5">
@@ -233,7 +233,7 @@ function ProjectsAside({ cycle }: { cycle: number }) {
 function SkillsAside() {
   const skills = profile.skillGroups.flatMap((group) => group.items).slice(0, 12);
   return (
-    <AsideShell stageKey="skills" eyebrow="// CHAPTER 04" title="Tech constellation">
+    <AsideShell stageKey="skills" eyebrow="// CAPABILITY MAP" title="Tech constellation">
       <div className="grid grid-cols-3 gap-x-2 gap-y-4 sm:grid-cols-4 sm:gap-y-5">
         {skills.map((skill, index) => (
           <div
@@ -253,7 +253,7 @@ function EducationAside() {
   return (
     <AsideShell
       stageKey="education"
-      eyebrow="// CHAPTER 05"
+      eyebrow="// LEARNING PATH"
       title="Credentials in motion"
     >
       <div className="space-y-3">
@@ -286,7 +286,7 @@ function VoiceAside() {
   return (
     <AsideShell
       stageKey={`voice-${index}`}
-      eyebrow="// CHAPTER 06"
+      eyebrow="// COLLABORATOR SIGNAL"
       title="In their words"
     >
       <blockquote className="rounded-2xl border border-fuchsia-400/20 bg-fuchsia-400/[0.06] p-4 text-sm leading-relaxed theme-muted italic sm:p-5 sm:text-base">
@@ -311,7 +311,7 @@ function VoiceAside() {
 
 function ContactAside() {
   return (
-    <AsideShell stageKey="contact" eyebrow="// EPILOGUE" title="Start the next chapter">
+    <AsideShell stageKey="contact" eyebrow="// NEXT STEP" title="Ready to connect">
       <div className="space-y-4">
         <div className="stage-aside-item rounded-2xl border border-[var(--pf-border)] bg-purple-500/[0.05] p-4 sm:p-5">
           <p className="text-sm theme-muted">{profile.availability.note}</p>

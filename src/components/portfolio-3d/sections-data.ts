@@ -1,15 +1,14 @@
 import { profile } from "@/data/profile";
-import { storyChapters } from "@/components/portfolio-3d/story-chapters";
 
 export const stages = [
-  { id: "hero", label: "Prologue", eyebrow: "Prologue" },
-  { id: "about", label: "Ch. 01", eyebrow: "Chapter 01" },
-  { id: "experience", label: "Ch. 02", eyebrow: "Chapter 02" },
-  { id: "projects", label: "Ch. 03", eyebrow: "Chapter 03" },
-  { id: "skills", label: "Ch. 04", eyebrow: "Chapter 04" },
-  { id: "education", label: "Ch. 05", eyebrow: "Chapter 05" },
-  { id: "voice", label: "Ch. 06", eyebrow: "Chapter 06" },
-  { id: "contact", label: "Epilogue", eyebrow: "Epilogue" },
+  { id: "hero", label: "Intro", eyebrow: "Introduction" },
+  { id: "about", label: "About", eyebrow: "Profile" },
+  { id: "experience", label: "Experience", eyebrow: "Career roadmap" },
+  { id: "projects", label: "Projects", eyebrow: "Project roadmap" },
+  { id: "skills", label: "Skills", eyebrow: "Skills map" },
+  { id: "education", label: "Education", eyebrow: "Learning roadmap" },
+  { id: "voice", label: "Voice", eyebrow: "Recommendations" },
+  { id: "contact", label: "Contact", eyebrow: "Next step" },
 ] as const;
 
 export const totalPages = stages.length;
@@ -18,4 +17,4 @@ export const stageIndex = Object.fromEntries(
   stages.map((stage, index) => [stage.id, index])
 ) as Record<(typeof stages)[number]["id"], number>;
 
-export { profile, storyChapters };
+export { profile };

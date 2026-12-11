@@ -5,65 +5,12 @@ import { HeroOrbit } from "@/components/portfolio-3d/hero-orbit";
 import {
   profile,
   stageIndex,
-  storyChapters,
   totalPages,
 } from "@/components/portfolio-3d/sections-data";
 import { portfolioScroll } from "@/components/portfolio-3d/scroll-store";
 import { cn } from "cn";
 
 const ROLES = ["Python Developer", "Full-stack Developer", "Data Engineer"] as const;
-
-function StoryHeader({
-  index,
-  fallbackTitle,
-}: {
-  index: number;
-  fallbackTitle?: string;
-}) {
-  const chapter = storyChapters[index];
-  if (!chapter) return null;
-  return (
-    <div className="story-chapter-in mb-5">
-      <div className="flex flex-wrap items-center gap-2">
-        <span className="theme-chip inline-flex rounded-full border px-2.5 py-1 font-mono text-[0.65rem] tracking-[0.14em] uppercase">
-          {chapter.chapter}
-        </span>
-        <span className="theme-faint font-mono text-[0.65rem]">
-          {String(index + 1).padStart(2, "0")} / {String(totalPages).padStart(2, "0")}
-        </span>
-      </div>
-      <h2 className="theme-text mt-3 font-display text-2xl font-semibold tracking-tight sm:text-3xl md:text-4xl">
-        {fallbackTitle ?? chapter.title}
-      </h2>
-      <p className="theme-muted mt-3 max-w-2xl text-sm leading-relaxed sm:text-base">
-        {chapter.narration}
-      </p>
-    </div>
-  );
-}
-
-function ContinueStory({
-  index,
-  onContinue,
-}: {
-  index: number;
-  onContinue: (pageIndex: number) => void;
-}) {
-  const chapter = storyChapters[index];
-  if (!chapter?.nextLabel) return null;
-  return (
-    <div className="mt-8 flex justify-end border-t border-[var(--pf-border)] pt-5">
-      <button
-        type="button"
-        onClick={() => onContinue(index + 1)}
-        className="neon-purple inline-flex items-center gap-2 rounded-full bg-purple-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-purple-500"
-      >
-        {chapter.nextLabel}
-        <span aria-hidden>→</span>
-      </button>
-    </div>
-  );
-}
 
 function Panel({
   children,
@@ -75,7 +22,7 @@ function Panel({
   return (
     <div
       className={cn(
-        "theme-panel panel-scroll h-full max-h-[calc(100svh-11.5rem)] w-full overflow-y-auto rounded-2xl border p-4 pb-8 backdrop-blur-xl sm:max-h-[calc(100svh-10rem)] sm:p-6 sm:pb-10 md:p-8 lg:max-h-[calc(100svh-9.5rem)] lg:p-8",
+        "theme-panel panel-scroll h-full max-h-[calc(100svh-9.5rem)] w-full overflow-y-auto rounded-2xl border p-4 backdrop-blur-xl sm:max-h-[calc(100svh-8rem)] sm:p-6 md:p-8 lg:max-h-none lg:p-8",
         className
       )}
     >
@@ -265,19 +212,11 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
         scrollerRef.current = node;
       }}
       className="portfolio-scroll theme-text relative z-10 h-full overflow-y-auto scroll-smooth overscroll-contain"
-      style={{ scrollSnapType: "y mandatory" }}
+      style={{ scrollSnapType: "y proximity" }}
     >
       <Stage id="intro">
         <div className="grid h-full items-center gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,0.95fr)] lg:gap-10 xl:gap-14">
           <div className="relative z-20 max-w-2xl rounded-2xl bg-[color-mix(in_oklab,var(--pf-bg)_72%,transparent)] p-1 sm:p-0 sm:bg-transparent">
-            <div className="mb-4 flex flex-wrap items-center gap-2">
-              <span className="theme-chip inline-flex rounded-full border px-2.5 py-1 font-mono text-[0.65rem] tracking-[0.14em] uppercase">
-                Prologue
-              </span>
-              <span className="theme-faint font-mono text-[0.65rem]">
-                a developer story
-              </span>
-            </div>
             <p className="theme-soft font-mono text-xs">
               {`< ${profile.firstName.toLowerCase()}_dev >`}
             </p>
@@ -288,9 +227,6 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
               I&apos;m {profile.name}.
             </p>
             <p className="theme-muted mt-3 max-w-xl text-sm leading-relaxed sm:text-base">
-              {storyChapters[0].narration}
-            </p>
-            <p className="theme-soft mt-3 max-w-xl text-sm leading-relaxed sm:text-base">
               {profile.tagline}
             </p>
 
@@ -307,11 +243,10 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
             <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
               <button
                 type="button"
-                onClick={() => jumpTo(stageIndex.about)}
-                className="neon-purple inline-flex items-center justify-center gap-2 rounded-full bg-purple-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-purple-500"
+                onClick={() => jumpTo(stageIndex.experience)}
+                className="neon-purple inline-flex items-center justify-center rounded-full bg-purple-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-purple-500"
               >
-                Begin the story
-                <span aria-hidden>→</span>
+                Explore my Universe
               </button>
               <a
                 href={profile.resumeHref}
@@ -322,7 +257,7 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
               </a>
             </div>
             <p className="theme-faint mt-6 font-mono text-[0.7rem]">
-              // scroll — or tap Begin — to turn the next page
+              // scroll to enter the profile journey
             </p>
           </div>
 
@@ -334,10 +269,15 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
 
       <Stage id="about">
         <Panel>
-          <StoryHeader
-            index={1}
-            fallbackTitle="The Human Behind The Code"
-          />
+          <p className="theme-soft font-mono text-xs">
+            // ABOUT — THE HUMAN BEHIND THE CODE
+          </p>
+          <h2 className="mt-3 font-display text-2xl font-semibold theme-text tracking-tight sm:text-3xl md:text-4xl">
+            The Human{" "}
+            <span className="bg-gradient-to-r from-fuchsia-700 to-cyan-700 bg-clip-text text-transparent dark:from-fuchsia-300 dark:to-cyan-300">
+              Behind The Code
+            </span>
+          </h2>
           <div className="mt-5 space-y-4 theme-muted text-sm leading-relaxed sm:text-base">
             {profile.about.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
@@ -356,14 +296,18 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
               </div>
             ))}
           </div>
-          <ContinueStory index={1} onContinue={jumpTo} />
         </Panel>
       </Stage>
 
       <Stage id="experience">
         <Panel>
-          <StoryHeader index={2} fallbackTitle="Experience timeline" />
-          <p className="theme-soft text-sm">
+          <p className="theme-soft font-mono text-xs">
+            // EXPERIENCE — CAREER ROADMAP
+          </p>
+          <h2 className="mt-3 font-display text-2xl font-semibold theme-text tracking-tight sm:text-3xl md:text-4xl">
+            Experience timeline
+          </h2>
+          <p className="mt-3 theme-soft text-sm">
             {selectedSkill
               ? `Showing roles related to ${selectedSkill}.`
               : "A step-by-step path from internship to full-stack Python delivery."}
@@ -402,14 +346,18 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
               )
             )}
           </Roadmap>
-          <ContinueStory index={2} onContinue={jumpTo} />
         </Panel>
       </Stage>
 
       <Stage id="projects">
         <Panel>
-          <StoryHeader index={3} fallbackTitle="Selected builds" />
-          <p className="theme-soft text-sm">
+          <p className="theme-soft font-mono text-xs">
+            // PROJECTS — SELECTED BUILDS
+          </p>
+          <h2 className="mt-3 font-display text-2xl font-semibold theme-text tracking-tight sm:text-3xl md:text-4xl">
+            Selected builds
+          </h2>
+          <p className="mt-3 theme-soft text-sm">
             {selectedSkill
               ? `Filtered by ${selectedSkill}.`
               : "Milestone projects with problem → approach → result case studies."}
@@ -485,14 +433,18 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
               )
             )}
           </Roadmap>
-          <ContinueStory index={3} onContinue={jumpTo} />
         </Panel>
       </Stage>
 
       <Stage id="skills">
         <Panel>
-          <StoryHeader index={4} fallbackTitle="Technical skills" />
-          <p className="theme-soft text-sm">
+          <p className="theme-soft font-mono text-xs">
+            // SKILLS — CAPABILITY MAP
+          </p>
+          <h2 className="mt-3 font-display text-2xl font-semibold theme-text tracking-tight sm:text-3xl md:text-4xl">
+            Technical skills
+          </h2>
+          <p className="mt-3 theme-soft text-sm">
             Click a skill to filter related projects and experience.
           </p>
           {selectedSkill ? (
@@ -537,13 +489,17 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
               </RoadmapItem>
             ))}
           </Roadmap>
-          <ContinueStory index={4} onContinue={jumpTo} />
         </Panel>
       </Stage>
 
       <Stage id="education">
         <Panel>
-          <StoryHeader index={5} fallbackTitle="Education & certifications" />
+          <p className="theme-soft font-mono text-xs">
+            // EDUCATION — LEARNING ROADMAP
+          </p>
+          <h2 className="mt-3 font-display text-2xl font-semibold theme-text tracking-tight sm:text-3xl md:text-4xl">
+            Education & certifications
+          </h2>
           <Roadmap>
             {[
               ...profile.education.map((item) => ({
@@ -570,13 +526,17 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
               />
             ))}
           </Roadmap>
-          <ContinueStory index={5} onContinue={jumpTo} />
         </Panel>
       </Stage>
 
       <Stage id="voice">
         <Panel>
-          <StoryHeader index={6} fallbackTitle="What collaborators notice" />
+          <p className="theme-soft font-mono text-xs">
+            // VOICE — RECOMMENDATIONS
+          </p>
+          <h2 className="mt-3 font-display text-2xl font-semibold theme-text tracking-tight sm:text-3xl md:text-4xl">
+            What collaborators notice
+          </h2>
           <Roadmap>
             {profile.recommendations.map((item, index) => (
               <RoadmapItem
@@ -592,13 +552,17 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
               </RoadmapItem>
             ))}
           </Roadmap>
-          <ContinueStory index={6} onContinue={jumpTo} />
         </Panel>
       </Stage>
 
       <Stage id="contact">
         <Panel>
-          <StoryHeader index={7} fallbackTitle="Let’s connect" />
+          <p className="theme-soft font-mono text-xs">
+            // CONTACT — NEXT STEP
+          </p>
+          <h2 className="mt-3 font-display text-2xl font-semibold theme-text tracking-tight sm:text-3xl md:text-4xl">
+            Let&apos;s connect
+          </h2>
           <div className="mt-4 rounded-xl border border-fuchsia-400/25 bg-fuchsia-500/10 p-4">
             <p className="text-sm font-medium theme-accent-label">
               {profile.availability.status}
