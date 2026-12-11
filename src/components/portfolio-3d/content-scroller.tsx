@@ -213,12 +213,12 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
       style={{ scrollSnapType: "y proximity" }}
     >
       <Stage id="intro">
-        <div className="grid h-full items-center gap-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8">
-          <Panel>
+        <div className="grid h-full items-center gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,0.95fr)] lg:gap-10 xl:gap-14">
+          <div className="max-w-2xl">
             <p className="font-mono text-xs text-purple-200/70">
               {`< ${profile.firstName.toLowerCase()}_dev >`}
             </p>
-            <h1 className="text-chromatic mt-4 font-display text-[clamp(2.4rem,8vw,4.8rem)] leading-[0.98] font-semibold tracking-[-0.04em] text-white">
+            <h1 className="text-chromatic mt-4 font-display text-[clamp(2.6rem,9vw,5.2rem)] leading-[0.95] font-semibold tracking-[-0.045em] text-white">
               HELLO, WORLD!
             </h1>
             <p className="mt-4 font-display text-xl font-semibold text-white sm:text-2xl">
@@ -234,7 +234,7 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
                 key={ROLES[roleIndex]}
                 className="role-cycle-item font-mono text-xs text-fuchsia-100 sm:text-sm"
               >
-                {ROLES[roleIndex]}
+                {`< ${ROLES[roleIndex]} >`}
               </span>
             </div>
 
@@ -249,7 +249,7 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
               <a
                 href={profile.resumeHref}
                 download
-                className="inline-flex items-center justify-center gap-2 rounded-full px-4 py-3 text-sm font-medium text-purple-100/90 transition hover:text-white"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-purple-300/25 px-4 py-3 text-sm font-medium text-purple-100/90 transition hover:bg-white/5 hover:text-white"
               >
                 ↓ Download Resume
               </a>
@@ -257,9 +257,9 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
             <p className="mt-6 font-mono text-[0.7rem] text-purple-200/45">
               // scroll to enter the profile journey
             </p>
-          </Panel>
+          </div>
 
-          <div className="hidden min-h-[22rem] lg:block">
+          <div className="mx-auto hidden min-h-[24rem] w-full max-w-md lg:block xl:max-w-lg">
             <HeroOrbit />
           </div>
         </div>

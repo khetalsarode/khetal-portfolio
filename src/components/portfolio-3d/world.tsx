@@ -25,11 +25,13 @@ function FloatingCore() {
     mesh.current.rotation.x = t * 0.22 + offset * Math.PI * 0.6;
     mesh.current.rotation.y = t * 0.32;
     mesh.current.position.y = Math.sin(t * 0.55) * 0.22;
-    mesh.current.position.x = MathUtils.lerp(1.7, -0.2, offset * 0.55);
-    mesh.current.position.z = MathUtils.lerp(0.1, -8.5, offset);
+    mesh.current.position.x = MathUtils.lerp(2.4, -0.2, offset * 0.55);
+    mesh.current.position.z = MathUtils.lerp(-1.2, -8.5, offset);
     mesh.current.scale.setScalar(
-      MathUtils.lerp(1.25, 0.85, Math.min(offset * 1.15, 1))
+      MathUtils.lerp(0.95, 0.85, Math.min(offset * 1.15, 1))
     );
+    const mat = mesh.current.material as unknown as { opacity: number };
+    mat.opacity = MathUtils.lerp(0.55, 0.9, Math.min(offset * 2, 1));
 
     ring.current.position.copy(mesh.current.position);
     ring.current.rotation.z = t * 0.4;

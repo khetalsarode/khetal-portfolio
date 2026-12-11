@@ -70,16 +70,16 @@ export function HeroOrbit() {
         </div>
       </div>
 
-      <div className="absolute -right-1 bottom-2 w-[78%] rotate-[-6deg] rounded-xl border border-purple-300/30 bg-[#0b0614]/94 p-3 shadow-[0_20px_60px_rgba(88,28,135,0.5)] backdrop-blur-md sm:bottom-4 sm:w-[72%]">
-        <div className="mb-2 flex items-center gap-1.5">
-          <span className="size-2 rounded-full bg-red-400" />
-          <span className="size-2 rounded-full bg-amber-300" />
-          <span className="size-2 rounded-full bg-emerald-400" />
-          <span className="ml-2 font-mono text-[0.65rem] text-purple-200/60">
+      <div className="absolute right-[-4%] bottom-[-2%] z-10 w-[70%] rotate-[-5deg] rounded-xl border border-purple-300/30 bg-[#0b0614]/95 p-2.5 shadow-[0_20px_60px_rgba(88,28,135,0.5)] backdrop-blur-md sm:bottom-0 sm:w-[64%]">
+        <div className="mb-1.5 flex items-center gap-1.5">
+          <span className="size-1.5 rounded-full bg-red-400" />
+          <span className="size-1.5 rounded-full bg-amber-300" />
+          <span className="size-1.5 rounded-full bg-emerald-400" />
+          <span className="ml-1.5 font-mono text-[0.6rem] text-purple-200/60">
             developer.ts
           </span>
         </div>
-        <pre className="overflow-hidden font-mono text-[0.65rem] leading-relaxed text-cyan-100/90 sm:text-xs">
+        <pre className="overflow-hidden font-mono text-[0.58rem] leading-relaxed text-cyan-100/90 sm:text-[0.65rem]">
           <code>{CODE_SNIPPET}</code>
         </pre>
       </div>
