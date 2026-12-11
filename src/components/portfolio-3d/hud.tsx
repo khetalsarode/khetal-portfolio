@@ -1,8 +1,10 @@
 "use client";
 
+import { Moon, Sun } from "lucide-react";
 import { useEffect, useState } from "react";
 import { KsLogo } from "@/components/ks-logo";
 import { profile, stages, totalPages } from "@/components/portfolio-3d/sections-data";
+import { useTheme } from "@/components/theme-provider";
 import { cn } from "cn";
 
 type HudProps = {
@@ -13,6 +15,7 @@ type HudProps = {
 
 export function Hud({ onJump, activeIndex, brandReady = true }: HudProps) {
   const [open, setOpen] = useState(false);
+  const { theme, toggleTheme } = useTheme();
 
   useEffect(() => {
     setOpen(false);
@@ -24,13 +27,13 @@ export function Hud({ onJump, activeIndex, brandReady = true }: HudProps) {
         <div className="mx-auto flex w-full max-w-5xl items-center justify-center px-3 sm:px-6">
           <div
             className={cn(
-              "pointer-events-auto flex w-full items-center justify-between gap-3 rounded-full border border-purple-300/20 bg-[#12081f]/75 px-3 py-2 shadow-[0_10px_50px_rgba(88,28,135,0.35)] backdrop-blur-xl transition duration-500 sm:px-4",
+              "theme-hud pointer-events-auto flex w-full items-center justify-between gap-3 rounded-full border px-3 py-2 backdrop-blur-xl transition duration-500 sm:px-4",
               brandReady ? "translate-y-0 opacity-100" : "-translate-y-2 opacity-0"
             )}
           >
             <div className="flex min-w-0 items-center gap-2">
               <KsLogo className="size-7" />
-              <p className="truncate font-mono text-xs text-purple-100/90 sm:text-sm">
+              <p className="theme-muted truncate font-mono text-xs sm:text-sm">
                 {`< ${profile.firstName.toLowerCase()}_dev >`}
               </p>
             </div>
@@ -47,8 +50,8 @@ export function Hud({ onJump, activeIndex, brandReady = true }: HudProps) {
                   className={cn(
                     "rounded-full px-3 py-1.5 text-xs font-medium transition",
                     activeIndex === index
-                      ? "bg-purple-500/25 text-fuchsia-200"
-                      : "text-purple-100/60 hover:bg-white/5 hover:text-white"
+                      ? "bg-purple-500/25 text-fuchsia-700 dark:text-fuchsia-200"
+                      : "theme-soft hover:bg-purple-500/10 hover:text-[var(--pf-text)]"
                   )}
                 >
                   {stage.label}
@@ -57,16 +60,31 @@ export function Hud({ onJump, activeIndex, brandReady = true }: HudProps) {
             </nav>
 
             <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={toggleTheme}
+                className="inline-flex size-8 items-center justify-center rounded-full border border-[var(--pf-border)] bg-purple-500/5 text-[var(--pf-text)] transition hover:bg-purple-500/15"
+                aria-label={
+                  theme === "dark" ? "Switch to light theme" : "Switch to dark theme"
+                }
+                title={theme === "dark" ? "Light theme" : "Dark theme"}
+              >
+                {theme === "dark" ? (
+                  <Sun className="size-3.5" aria-hidden />
+                ) : (
+                  <Moon className="size-3.5" aria-hidden />
+                )}
+              </button>
               <a
                 href={profile.resumeHref}
                 download
-                className="hidden rounded-full border border-purple-300/25 bg-white/5 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-purple-500/20 sm:inline-flex"
+                className="theme-text hidden rounded-full border border-[var(--pf-border)] bg-purple-500/5 px-3 py-1.5 text-xs font-medium transition hover:bg-purple-500/15 sm:inline-flex"
               >
                 ↓ Resume
               </a>
               <button
                 type="button"
-                className="rounded-full border border-purple-300/25 bg-white/5 px-3 py-1.5 text-xs font-medium text-white lg:hidden"
+                className="theme-text rounded-full border border-[var(--pf-border)] bg-purple-500/5 px-3 py-1.5 text-xs font-medium lg:hidden"
                 onClick={() => setOpen((value) => !value)}
               >
                 {open ? "Close" : "Menu"}
@@ -78,12 +96,12 @@ export function Hud({ onJump, activeIndex, brandReady = true }: HudProps) {
 
       <div className="pointer-events-none fixed inset-x-0 bottom-0 z-40 pb-[env(safe-area-inset-bottom)]">
         <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-3 px-4 pb-3 sm:px-6 sm:pb-4">
-          <p className="shrink-0 font-mono text-[0.7rem] text-purple-200/70 sm:text-xs">
+          <p className="theme-soft shrink-0 font-mono text-[0.7rem] sm:text-xs">
             {stages[activeIndex]?.label} · {activeIndex + 1}/{totalPages}
           </p>
-          <div className="h-0.5 min-w-0 flex-1 max-w-[10rem] overflow-hidden rounded-full bg-white/10 sm:max-w-xs">
+          <div className="h-0.5 min-w-0 flex-1 max-w-[10rem] overflow-hidden rounded-full bg-purple-500/15 sm:max-w-xs">
             <div
-              className="h-full bg-gradient-to-r from-fuchsia-500 to-cyan-300 transition-[width] duration-300"
+              className="h-full bg-gradient-to-r from-fuchsia-500 to-cyan-400 transition-[width] duration-300"
               style={{ width: `${((activeIndex + 1) / totalPages) * 100}%` }}
             />
           </div>
@@ -91,16 +109,32 @@ export function Hud({ onJump, activeIndex, brandReady = true }: HudProps) {
       </div>
 
       {open ? (
-        <div className="fixed inset-0 z-50 bg-[#05010d]/96 backdrop-blur-md lg:hidden">
+        <div className="theme-shell fixed inset-0 z-50 backdrop-blur-md lg:hidden">
           <div className="mx-auto flex h-14 max-w-md items-center justify-between px-4 pt-[env(safe-area-inset-top)]">
-            <p className="font-mono text-sm text-purple-200/70">Navigate</p>
-            <button
-              type="button"
-              className="rounded-full border border-purple-300/25 px-3 py-1.5 text-xs text-white"
-              onClick={() => setOpen(false)}
-            >
-              Close
-            </button>
+            <p className="theme-soft font-mono text-sm">Navigate</p>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={toggleTheme}
+                className="inline-flex size-8 items-center justify-center rounded-full border border-[var(--pf-border)] text-[var(--pf-text)]"
+                aria-label={
+                  theme === "dark" ? "Switch to light theme" : "Switch to dark theme"
+                }
+              >
+                {theme === "dark" ? (
+                  <Sun className="size-3.5" aria-hidden />
+                ) : (
+                  <Moon className="size-3.5" aria-hidden />
+                )}
+              </button>
+              <button
+                type="button"
+                className="theme-text rounded-full border border-[var(--pf-border)] px-3 py-1.5 text-xs"
+                onClick={() => setOpen(false)}
+              >
+                Close
+              </button>
+            </div>
           </div>
           <div className="mx-auto flex max-h-[calc(100svh-4rem)] max-w-md flex-col gap-1 overflow-y-auto px-4 pb-8">
             {stages.map((stage, index) => (
@@ -110,8 +144,8 @@ export function Hud({ onJump, activeIndex, brandReady = true }: HudProps) {
                 className={cn(
                   "rounded-xl px-4 py-3 text-left font-display text-base font-semibold",
                   activeIndex === index
-                    ? "bg-purple-500/20 text-fuchsia-200"
-                    : "text-white hover:bg-white/5"
+                    ? "bg-purple-500/20 text-fuchsia-700 dark:text-fuchsia-200"
+                    : "theme-text hover:bg-purple-500/10"
                 )}
                 onClick={() => {
                   onJump(index);

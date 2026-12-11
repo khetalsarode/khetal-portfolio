@@ -86,12 +86,12 @@ export function Portfolio3DExperience() {
 
   if (reducedMotion) {
     return (
-      <div className="min-h-svh overflow-auto bg-[#05010d] px-4 py-14 text-white sm:px-6 sm:py-16">
+      <div className="theme-shell min-h-svh overflow-auto px-4 py-14 sm:px-6 sm:py-16">
         <div className="mx-auto max-w-3xl">
           <h1 className="font-display text-3xl font-semibold sm:text-4xl">
             {profile.name}
           </h1>
-          <p className="mt-3 text-sm text-purple-100/70 sm:text-base">
+          <p className="theme-muted mt-3 text-sm sm:text-base">
             {profile.tagline}
           </p>
           <a
@@ -106,8 +106,8 @@ export function Portfolio3DExperience() {
   }
 
   return (
-    <div className="relative h-svh w-full overflow-hidden bg-[#05010d]">
-      <div className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_60%_35%,rgba(168,85,247,0.18),transparent_55%),radial-gradient(ellipse_at_25%_75%,rgba(34,211,238,0.08),transparent_50%),#05010d]">
+    <div className="theme-shell relative h-svh w-full overflow-hidden">
+      <div className="theme-veil pointer-events-none absolute inset-0 z-0">
         {mountScene ? <SceneCanvas isDesktop={isDesktop} /> : null}
         {brandReady ? <CodeKeywords /> : null}
       </div>

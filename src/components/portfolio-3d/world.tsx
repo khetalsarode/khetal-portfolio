@@ -1,18 +1,66 @@
 "use client";
 
-import { useFrame } from "@react-three/fiber";
-import { useMemo, useRef } from "react";
+import { useFrame, useThree } from "@react-three/fiber";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { Group, Mesh, Points } from "three";
 import {
   MathUtils,
   BufferAttribute,
   BufferGeometry,
+  Color,
   DoubleSide,
 } from "three";
 import { totalPages } from "@/components/portfolio-3d/sections-data";
 import { portfolioScroll } from "@/components/portfolio-3d/scroll-store";
 
-function FloatingCore() {
+function readCssVar(name: string, fallback: string) {
+  if (typeof window === "undefined") return fallback;
+  const value = getComputedStyle(document.documentElement)
+    .getPropertyValue(name)
+    .trim();
+  return value || fallback;
+}
+
+function useSceneTheme() {
+  const [palette, setPalette] = useState({
+    scene: "#05010d",
+    grid: "#a855f7",
+    core: "#a855f7",
+    emissive: "#6b21a8",
+    cyan: "#22d3ee",
+  });
+
+  useEffect(() => {
+    const sync = () => {
+      setPalette({
+        scene: readCssVar("--pf-scene", "#05010d"),
+        grid: readCssVar("--pf-grid", "#a855f7"),
+        core: readCssVar("--pf-core", "#a855f7"),
+        emissive: readCssVar("--pf-core-emissive", "#6b21a8"),
+        cyan: readCssVar("--pf-cyan", "#22d3ee"),
+      });
+    };
+    sync();
+    const observer = new MutationObserver(sync);
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class", "data-theme"],
+    });
+    return () => observer.disconnect();
+  }, []);
+
+  return palette;
+}
+
+function FloatingCore({
+  color,
+  emissive,
+  cyan,
+}: {
+  color: string;
+  emissive: string;
+  cyan: string;
+}) {
   const mesh = useRef<Mesh>(null);
   const ring = useRef<Mesh>(null);
   const ringB = useRef<Mesh>(null);
@@ -54,34 +102,34 @@ function FloatingCore() {
       <mesh ref={mesh}>
         <icosahedronGeometry args={[1.15, 0]} />
         <meshStandardMaterial
-          color="#a855f7"
+          color={color}
           roughness={0.22}
           metalness={0.4}
           transparent
           opacity={0.9}
-          emissive="#6b21a8"
+          emissive={emissive}
           emissiveIntensity={0.35}
         />
       </mesh>
       <mesh ref={ring} scale={1.7}>
         <torusGeometry args={[1.28, 0.035, 12, 64]} />
         <meshStandardMaterial
-          color="#e879f9"
+          color={color}
           metalness={0.55}
           roughness={0.25}
-          emissive="#a21caf"
+          emissive={emissive}
           emissiveIntensity={0.35}
         />
       </mesh>
       <mesh ref={ringB} scale={1.95}>
         <torusGeometry args={[1.35, 0.018, 10, 48]} />
         <meshStandardMaterial
-          color="#22d3ee"
+          color={cyan}
           metalness={0.4}
           roughness={0.3}
           transparent
           opacity={0.7}
-          emissive="#0891b2"
+          emissive={cyan}
           emissiveIntensity={0.25}
         />
       </mesh>
@@ -89,7 +137,7 @@ function FloatingCore() {
   );
 }
 
-function OrbitNodes() {
+function OrbitNodes({ core, cyan }: { core: string; cyan: string }) {
   const group = useRef<Group>(null);
   const nodes = useMemo(
     () =>
@@ -120,8 +168,8 @@ function OrbitNodes() {
         <mesh key={index} position={position} scale={0.12 + index * 0.012}>
           <sphereGeometry args={[1, 16, 16]} />
           <meshStandardMaterial
-            color={index % 2 === 0 ? "#c084fc" : "#22d3ee"}
-            emissive={index % 2 === 0 ? "#7e22ce" : "#0e7490"}
+            color={index % 2 === 0 ? core : cyan}
+            emissive={index % 2 === 0 ? core : cyan}
             emissiveIntensity={0.4}
             roughness={0.25}
             metalness={0.45}
@@ -132,10 +180,10 @@ function OrbitNodes() {
   );
 }
 
-function NeonGrid() {
+function NeonGrid({ color }: { color: string }) {
   const mesh = useRef<Mesh>(null);
 
-  useFrame((state) => {
+  useFrame(() => {
     if (!mesh.current) return;
     const offset = portfolioScroll.progress;
     mesh.current.position.z = MathUtils.lerp(0, 6, offset * 0.4);
@@ -152,7 +200,7 @@ function NeonGrid() {
     >
       <planeGeometry args={[28, 28, 28, 28]} />
       <meshBasicMaterial
-        color="#a855f7"
+        color={color}
         wireframe
         transparent
         opacity={0.35}
@@ -162,7 +210,7 @@ function NeonGrid() {
   );
 }
 
-function StageFrames() {
+function StageFrames({ accent }: { accent: string }) {
   const group = useRef<Group>(null);
   const frames = useMemo(
     () =>
@@ -213,7 +261,7 @@ function StageFrames() {
           </mesh>
           <mesh position={[0, 0, 0.03]}>
             <ringGeometry args={[1.75, 1.9, 32]} />
-            <meshBasicMaterial color="#e879f9" transparent opacity={0.28} />
+            <meshBasicMaterial color={accent} transparent opacity={0.28} />
           </mesh>
         </group>
       ))}
@@ -221,7 +269,7 @@ function StageFrames() {
   );
 }
 
-function CodeDust() {
+function CodeDust({ color }: { color: string }) {
   const points = useRef<Points>(null);
   const geometry = useMemo(() => {
     const geo = new BufferGeometry();
@@ -247,7 +295,7 @@ function CodeDust() {
     <points ref={points} geometry={geometry}>
       <pointsMaterial
         size={0.032}
-        color="#c084fc"
+        color={color}
         transparent
         opacity={0.55}
         depthWrite={false}
@@ -256,7 +304,7 @@ function CodeDust() {
   );
 }
 
-function WarpBurst() {
+function WarpBurst({ color }: { color: string }) {
   const points = useRef<Points>(null);
   const geometry = useMemo(() => {
     const geo = new BufferGeometry();
@@ -291,7 +339,7 @@ function WarpBurst() {
     <points ref={points} geometry={geometry}>
       <pointsMaterial
         size={0.05}
-        color="#22d3ee"
+        color={color}
         transparent
         opacity={0.35}
         depthWrite={false}
@@ -300,7 +348,13 @@ function WarpBurst() {
   );
 }
 
-function RoadmapSpine() {
+function RoadmapSpine({
+  color,
+  emissive,
+}: {
+  color: string;
+  emissive: string;
+}) {
   const group = useRef<Group>(null);
   const nodesRef = useRef<Group>(null);
   const milestones = useMemo(
@@ -357,8 +411,8 @@ function RoadmapSpine() {
       >
         <cylinderGeometry args={[0.018, 0.018, (totalPages - 1) * 4.2, 8]} />
         <meshStandardMaterial
-          color="#c084fc"
-          emissive="#7e22ce"
+          color={color}
+          emissive={emissive}
           emissiveIntensity={0.35}
           metalness={0.4}
           roughness={0.3}
@@ -371,8 +425,8 @@ function RoadmapSpine() {
           <mesh key={node.index} position={[0, 0, node.z]}>
             <octahedronGeometry args={[0.16, 0]} />
             <meshStandardMaterial
-              color="#e879f9"
-              emissive="#a21caf"
+              color={color}
+              emissive={emissive}
               emissiveIntensity={0.18}
               metalness={0.5}
               roughness={0.25}
@@ -406,23 +460,45 @@ function CameraRig() {
   return null;
 }
 
-export function World() {
+function ThemeSync() {
+  const palette = useSceneTheme();
+  const { scene } = useThree();
+
+  useEffect(() => {
+    scene.background = new Color(palette.scene);
+    scene.fog = null;
+  }, [palette.scene, scene]);
+
   return (
     <>
-      <color attach="background" args={["#05010d"]} />
-      <fog attach="fog" args={["#05010d", 7, 26]} />
-      <ambientLight intensity={0.45} />
-      <directionalLight position={[4, 6, 2]} intensity={0.85} color="#f5f3ff" />
-      <pointLight position={[-3, 2, 2]} intensity={1.1} color="#a855f7" />
-      <pointLight position={[3, -1, -2]} intensity={0.7} color="#22d3ee" />
+      <color attach="background" args={[palette.scene]} />
+      <fog attach="fog" args={[palette.scene, 7, 26]} />
+      <ambientLight intensity={palette.scene.startsWith("#f") || palette.scene.startsWith("#e") ? 0.75 : 0.45} />
+      <directionalLight
+        position={[4, 6, 2]}
+        intensity={palette.scene.startsWith("#f") || palette.scene.startsWith("#e") ? 1.05 : 0.85}
+        color={palette.scene.startsWith("#f") || palette.scene.startsWith("#e") ? "#ffffff" : "#f5f3ff"}
+      />
+      <pointLight position={[-3, 2, 2]} intensity={1.1} color={palette.core} />
+      <pointLight position={[3, -1, -2]} intensity={0.7} color={palette.cyan} />
+    </>
+  );
+}
+
+export function World() {
+  const palette = useSceneTheme();
+
+  return (
+    <>
+      <ThemeSync />
       <CameraRig />
-      <NeonGrid />
-      <FloatingCore />
-      <OrbitNodes />
-      <RoadmapSpine />
-      <StageFrames />
-      <CodeDust />
-      <WarpBurst />
+      <NeonGrid color={palette.grid} />
+      <FloatingCore color={palette.core} emissive={palette.emissive} cyan={palette.cyan} />
+      <OrbitNodes core={palette.core} cyan={palette.cyan} />
+      <RoadmapSpine color={palette.core} emissive={palette.emissive} />
+      <StageFrames accent={palette.core} />
+      <CodeDust color={palette.core} />
+      <WarpBurst color={palette.cyan} />
     </>
   );
 }

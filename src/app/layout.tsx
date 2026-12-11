@@ -28,13 +28,34 @@ export const metadata: Metadata = {
   },
 };
 
+const themeBootScript = `
+(function(){
+  try {
+    var key = "khetal-portfolio-theme";
+    var stored = localStorage.getItem(key);
+    var theme = stored === "light" || stored === "dark"
+      ? stored
+      : (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+    var root = document.documentElement;
+    root.classList.toggle("dark", theme === "dark");
+    root.classList.toggle("light", theme === "light");
+    root.dataset.theme = theme;
+    root.style.colorScheme = theme;
+  } catch (e) {}
+})();
+`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${sora.variable} ${plexSans.variable} ${jetbrains.variable} h-full antialiased`}
+      className={`${sora.variable} ${plexSans.variable} ${jetbrains.variable} dark h-full antialiased`}
+      suppressHydrationWarning
     >
-      <body className="min-h-full overflow-hidden bg-[#05010d] text-white">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
+      </head>
+      <body className="theme-shell min-h-full overflow-hidden">
         {children}
       </body>
     </html>

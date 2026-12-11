@@ -22,7 +22,7 @@ function Panel({
   return (
     <div
       className={cn(
-        "panel-scroll h-full max-h-[calc(100svh-9.5rem)] w-full overflow-y-auto rounded-2xl border border-purple-300/20 bg-[#12081f]/80 p-4 shadow-[0_24px_80px_-30px_rgba(88,28,135,0.85)] backdrop-blur-xl sm:max-h-[calc(100svh-8rem)] sm:p-6 md:p-8 lg:max-h-none lg:p-8",
+        "theme-panel panel-scroll h-full max-h-[calc(100svh-9.5rem)] w-full overflow-y-auto rounded-2xl border p-4 backdrop-blur-xl sm:max-h-[calc(100svh-8rem)] sm:p-6 md:p-8 lg:max-h-none lg:p-8",
         className
       )}
     >
@@ -80,7 +80,7 @@ function RoadmapItem({
             aria-hidden
           />
         ) : null}
-        <span className="relative z-10 mt-1 flex size-7 items-center justify-center rounded-full border border-fuchsia-300/50 bg-[#12081f] text-[0.65rem] font-semibold text-fuchsia-200 shadow-[0_0_0_4px_rgba(168,85,247,0.12)] sm:size-8">
+        <span className="theme-surface-solid relative z-10 mt-1 flex size-7 items-center justify-center rounded-full border border-fuchsia-400/50 text-[0.65rem] font-semibold text-fuchsia-700 shadow-[0_0_0_4px_rgba(168,85,247,0.12)] dark:text-fuchsia-200 sm:size-8">
           {String(index + 1).padStart(2, "0")}
         </span>
       </div>
@@ -93,18 +93,20 @@ function RoadmapItem({
         )}
       >
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h3 className="font-display text-lg font-semibold text-white sm:text-xl">
+          <h3 className="theme-text font-display text-lg font-semibold sm:text-xl">
             {title}
           </h3>
           {meta ? (
-            <p className="text-xs font-medium text-purple-200/60">{meta}</p>
+            <p className="theme-soft text-xs font-medium">{meta}</p>
           ) : null}
         </div>
         {subtitle ? (
-          <p className="mt-1 text-sm font-medium text-fuchsia-300">{subtitle}</p>
+          <p className="mt-1 text-sm font-medium text-fuchsia-700 dark:text-fuchsia-300">
+            {subtitle}
+          </p>
         ) : null}
         {detail ? (
-          <p className="mt-1 text-sm text-purple-200/45">{detail}</p>
+          <p className="theme-faint mt-1 text-sm">{detail}</p>
         ) : null}
         {children}
       </div>
@@ -209,30 +211,30 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
         localRef.current = node;
         scrollerRef.current = node;
       }}
-      className="portfolio-scroll relative z-10 h-full overflow-y-auto scroll-smooth overscroll-contain text-slate-100"
+      className="portfolio-scroll theme-text relative z-10 h-full overflow-y-auto scroll-smooth overscroll-contain"
       style={{ scrollSnapType: "y proximity" }}
     >
       <Stage id="intro">
         <div className="grid h-full items-center gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,0.95fr)] lg:gap-10 xl:gap-14">
           <div className="max-w-2xl">
-            <p className="font-mono text-xs text-purple-200/70">
+            <p className="theme-soft font-mono text-xs">
               {`< ${profile.firstName.toLowerCase()}_dev >`}
             </p>
-            <h1 className="text-chromatic mt-4 font-display text-[clamp(2.6rem,9vw,5.2rem)] leading-[0.95] font-semibold tracking-[-0.045em] text-white">
+            <h1 className="text-chromatic theme-text mt-4 font-display text-[clamp(2.6rem,9vw,5.2rem)] leading-[0.95] font-semibold tracking-[-0.045em]">
               HELLO, WORLD!
             </h1>
-            <p className="mt-4 font-display text-xl font-semibold text-white sm:text-2xl">
+            <p className="theme-text mt-4 font-display text-xl font-semibold sm:text-2xl">
               I&apos;m {profile.name}.
             </p>
-            <p className="mt-3 max-w-xl text-sm leading-relaxed text-purple-100/75 sm:text-base">
+            <p className="theme-muted mt-3 max-w-xl text-sm leading-relaxed sm:text-base">
               {profile.tagline}
             </p>
 
-            <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-purple-300/25 bg-[#1a0f2e]/80 px-3 py-2">
-              <span className="size-2 rounded-full bg-fuchsia-400 shadow-[0_0_12px_rgba(232,121,249,0.8)]" />
+            <div className="theme-chip mt-5 inline-flex items-center gap-2 rounded-full border px-3 py-2">
+              <span className="size-2 rounded-full bg-fuchsia-500 shadow-[0_0_12px_rgba(232,121,249,0.8)]" />
               <span
                 key={ROLES[roleIndex]}
-                className="role-cycle-item font-mono text-xs text-fuchsia-100 sm:text-sm"
+                className="role-cycle-item font-mono text-xs text-fuchsia-800 dark:text-fuchsia-800 dark:text-fuchsia-100 sm:text-sm"
               >
                 {`< ${ROLES[roleIndex]} >`}
               </span>
@@ -242,19 +244,19 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
               <button
                 type="button"
                 onClick={() => jumpTo(stageIndex.experience)}
-                className="neon-purple inline-flex items-center justify-center rounded-full bg-purple-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-purple-500"
+                className="neon-purple inline-flex items-center justify-center rounded-full bg-purple-600 px-5 py-3 text-sm theme-text font-semibold transition hover:bg-purple-500"
               >
                 Explore my Universe
               </button>
               <a
                 href={profile.resumeHref}
                 download
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-purple-300/25 px-4 py-3 text-sm font-medium text-purple-100/90 transition hover:bg-white/5 hover:text-white"
+                className="theme-muted inline-flex items-center justify-center gap-2 rounded-full border border-[var(--pf-border)] px-4 py-3 text-sm font-medium transition hover:bg-purple-500/10 hover:text-[var(--pf-text)]"
               >
                 ↓ Download Resume
               </a>
             </div>
-            <p className="mt-6 font-mono text-[0.7rem] text-purple-200/45">
+            <p className="theme-faint mt-6 font-mono text-[0.7rem]">
               // scroll to enter the profile journey
             </p>
           </div>
@@ -267,16 +269,16 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
 
       <Stage id="about">
         <Panel>
-          <p className="font-mono text-xs text-purple-200/70">
+          <p className="theme-soft font-mono text-xs">
             // ABOUT — THE HUMAN BEHIND THE CODE
           </p>
-          <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight text-white sm:text-3xl md:text-4xl">
+          <h2 className="mt-3 font-display text-2xl font-semibold theme-text tracking-tight sm:text-3xl md:text-4xl">
             The Human{" "}
             <span className="bg-gradient-to-r from-fuchsia-300 to-cyan-300 bg-clip-text text-transparent">
               Behind The Code
             </span>
           </h2>
-          <div className="mt-5 space-y-4 text-sm leading-relaxed text-purple-100/80 sm:text-base">
+          <div className="mt-5 space-y-4 theme-muted text-sm leading-relaxed sm:text-base">
             {profile.about.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
@@ -287,10 +289,10 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
                 key={item.label}
                 className="rounded-xl border border-purple-300/20 bg-purple-500/5 p-4"
               >
-                <p className="font-display text-2xl font-semibold text-white">
+                <p className="font-display text-2xl theme-text font-semibold">
                   {item.value}
                 </p>
-                <p className="mt-1 text-xs text-purple-200/60">{item.label}</p>
+                <p className="mt-1 theme-soft text-xs">{item.label}</p>
               </div>
             ))}
           </div>
@@ -299,13 +301,13 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
 
       <Stage id="experience">
         <Panel>
-          <p className="font-mono text-xs text-purple-200/70">
+          <p className="theme-soft font-mono text-xs">
             // EXPERIENCE — CAREER ROADMAP
           </p>
-          <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight text-white sm:text-3xl md:text-4xl">
+          <h2 className="mt-3 font-display text-2xl font-semibold theme-text tracking-tight sm:text-3xl md:text-4xl">
             Experience timeline
           </h2>
-          <p className="mt-3 text-sm text-purple-200/60">
+          <p className="mt-3 theme-soft text-sm">
             {selectedSkill
               ? `Showing roles related to ${selectedSkill}.`
               : "A step-by-step path from internship to full-stack Python delivery."}
@@ -314,7 +316,7 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
             <button
               type="button"
               onClick={() => setSelectedSkill(null)}
-              className="mt-3 text-xs font-medium text-fuchsia-300 hover:text-fuchsia-200"
+              className="mt-3 text-xs font-medium text-fuchsia-700 hover:text-fuchsia-600 dark:text-fuchsia-300 dark:hover:text-fuchsia-200"
             >
               Clear skill filter
             </button>
@@ -332,7 +334,7 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
                   isLast={index === list.length - 1}
                   highlighted={Boolean(selectedSkill)}
                 >
-                  <ul className="mt-3 space-y-2 text-sm leading-relaxed text-purple-100/80">
+                  <ul className="mt-3 space-y-2 theme-muted text-sm leading-relaxed">
                     {job.bullets.map((bullet) => (
                       <li key={bullet} className="flex gap-3">
                         <span className="mt-2 size-1 shrink-0 rounded-full bg-fuchsia-400" />
@@ -349,13 +351,13 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
 
       <Stage id="projects">
         <Panel>
-          <p className="font-mono text-xs text-purple-200/70">
+          <p className="theme-soft font-mono text-xs">
             // PROJECTS — SELECTED BUILDS
           </p>
-          <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight text-white sm:text-3xl md:text-4xl">
+          <h2 className="mt-3 font-display text-2xl font-semibold theme-text tracking-tight sm:text-3xl md:text-4xl">
             Selected builds
           </h2>
-          <p className="mt-3 text-sm text-purple-200/60">
+          <p className="mt-3 theme-soft text-sm">
             {selectedSkill
               ? `Filtered by ${selectedSkill}.`
               : "Milestone projects with problem → approach → result case studies."}
@@ -364,7 +366,7 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
             <button
               type="button"
               onClick={() => setSelectedSkill(null)}
-              className="mt-3 text-xs font-medium text-fuchsia-300 hover:text-fuchsia-200"
+              className="mt-3 text-xs font-medium text-fuchsia-700 hover:text-fuchsia-600 dark:text-fuchsia-300 dark:hover:text-fuchsia-200"
             >
               Show all projects
             </button>
@@ -379,7 +381,7 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
                   isLast={index === list.length - 1}
                   highlighted={Boolean(selectedSkill)}
                 >
-                  <p className="mt-2 text-sm leading-relaxed text-purple-100/80">
+                  <p className="mt-2 theme-muted text-sm leading-relaxed">
                     {project.description}
                   </p>
                   {"caseStudy" in project && project.caseStudy ? (
@@ -392,10 +394,10 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
                         ] as const
                       ).map(([label, text]) => (
                         <div key={label}>
-                          <p className="font-mono text-[0.65rem] tracking-[0.12em] text-fuchsia-300/90 uppercase">
+                          <p className="font-mono text-[0.65rem] tracking-[0.12em] text-fuchsia-700/90 dark:text-fuchsia-300/90 uppercase">
                             {label}
                           </p>
-                          <p className="mt-1 text-sm leading-relaxed text-purple-100/75">
+                          <p className="mt-1 theme-muted text-sm leading-relaxed">
                             {text}
                           </p>
                         </div>
@@ -411,8 +413,8 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
                         className={cn(
                           "rounded-md border px-2 py-1 text-[0.7rem] transition",
                           selectedSkill === item
-                            ? "border-fuchsia-400/50 bg-fuchsia-500/15 text-fuchsia-100"
-                            : "border-purple-300/20 text-purple-200/70 hover:border-fuchsia-400/40"
+                            ? "border-fuchsia-400/50 bg-fuchsia-500/15 text-fuchsia-800 dark:text-fuchsia-100"
+                            : "border-purple-300/20 theme-soft hover:border-fuchsia-400/40"
                         )}
                       >
                         {item}
@@ -422,7 +424,7 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
                       href={project.href}
                       target="_blank"
                       rel="noreferrer"
-                      className="ml-auto text-xs font-medium text-fuchsia-300 hover:text-fuchsia-200"
+                      className="ml-auto text-xs font-medium text-fuchsia-700 hover:text-fuchsia-600 dark:text-fuchsia-300 dark:hover:text-fuchsia-200"
                     >
                       Open on GitHub
                     </a>
@@ -436,24 +438,24 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
 
       <Stage id="skills">
         <Panel>
-          <p className="font-mono text-xs text-purple-200/70">
+          <p className="theme-soft font-mono text-xs">
             // SKILLS — CAPABILITY MAP
           </p>
-          <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight text-white sm:text-3xl md:text-4xl">
+          <h2 className="mt-3 font-display text-2xl font-semibold theme-text tracking-tight sm:text-3xl md:text-4xl">
             Technical skills
           </h2>
-          <p className="mt-3 text-sm text-purple-200/60">
+          <p className="mt-3 theme-soft text-sm">
             Click a skill to filter related projects and experience.
           </p>
           {selectedSkill ? (
             <div className="mt-4 flex flex-wrap items-center gap-3">
-              <span className="rounded-full border border-fuchsia-400/40 bg-fuchsia-500/10 px-3 py-1.5 text-sm text-fuchsia-100">
+              <span className="rounded-full border border-fuchsia-400/40 bg-fuchsia-500/10 px-3 py-1.5 text-sm text-fuchsia-800 dark:text-fuchsia-100">
                 Active: {selectedSkill}
               </span>
               <button
                 type="button"
                 onClick={() => setSelectedSkill(null)}
-                className="text-xs font-medium text-purple-200/70 hover:text-white"
+                className="theme-soft text-xs font-medium hover:text-[var(--pf-text)]"
               >
                 Clear
               </button>
@@ -476,8 +478,8 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
                       className={cn(
                         "rounded-md border px-2.5 py-1 text-sm transition",
                         selectedSkill === item
-                          ? "border-fuchsia-400/50 bg-fuchsia-500/15 text-fuchsia-100"
-                          : "border-purple-400/25 bg-purple-500/5 text-purple-50 hover:border-fuchsia-400/40"
+                          ? "border-fuchsia-400/50 bg-fuchsia-500/15 text-fuchsia-800 dark:text-fuchsia-100"
+                          : "border-purple-400/25 bg-purple-500/5 theme-text hover:border-fuchsia-400/40"
                       )}
                     >
                       {item}
@@ -492,10 +494,10 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
 
       <Stage id="education">
         <Panel>
-          <p className="font-mono text-xs text-purple-200/70">
+          <p className="theme-soft font-mono text-xs">
             // EDUCATION — LEARNING ROADMAP
           </p>
-          <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight text-white sm:text-3xl md:text-4xl">
+          <h2 className="mt-3 font-display text-2xl font-semibold theme-text tracking-tight sm:text-3xl md:text-4xl">
             Education & certifications
           </h2>
           <Roadmap>
@@ -529,10 +531,10 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
 
       <Stage id="voice">
         <Panel>
-          <p className="font-mono text-xs text-purple-200/70">
+          <p className="theme-soft font-mono text-xs">
             // VOICE — RECOMMENDATIONS
           </p>
-          <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight text-white sm:text-3xl md:text-4xl">
+          <h2 className="mt-3 font-display text-2xl font-semibold theme-text tracking-tight sm:text-3xl md:text-4xl">
             What collaborators notice
           </h2>
           <Roadmap>
@@ -544,7 +546,7 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
                 subtitle={item.role}
                 isLast={index === profile.recommendations.length - 1}
               >
-                <blockquote className="mt-3 text-sm leading-relaxed text-purple-100/80 italic">
+                <blockquote className="mt-3 theme-muted text-sm leading-relaxed italic">
                   “{item.quote}”
                 </blockquote>
               </RoadmapItem>
@@ -555,21 +557,21 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
 
       <Stage id="contact">
         <Panel>
-          <p className="font-mono text-xs text-purple-200/70">
+          <p className="theme-soft font-mono text-xs">
             // CONTACT — NEXT STEP
           </p>
-          <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight text-white sm:text-3xl md:text-4xl">
+          <h2 className="mt-3 font-display text-2xl font-semibold theme-text tracking-tight sm:text-3xl md:text-4xl">
             Let&apos;s connect
           </h2>
           <div className="mt-4 rounded-xl border border-fuchsia-400/25 bg-fuchsia-500/10 p-4">
-            <p className="text-sm font-medium text-fuchsia-100">
+            <p className="text-sm font-medium text-fuchsia-800 dark:text-fuchsia-100">
               {profile.availability.status}
             </p>
-            <p className="mt-1 text-sm text-purple-100/80">
+            <p className="mt-1 theme-muted text-sm">
               Focus: {profile.availability.focus.join(" · ")} ·{" "}
               {profile.availability.preference}
             </p>
-            <p className="mt-2 text-sm leading-relaxed text-purple-200/60">
+            <p className="mt-2 theme-soft text-sm leading-relaxed">
               {profile.availability.note}
             </p>
           </div>
@@ -583,13 +585,13 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
             <a
               href={profile.resumeHref}
               download
-              className="inline-flex items-center justify-center rounded-full border border-purple-300/25 px-4 py-3 text-sm font-semibold text-white transition hover:bg-white/5 sm:px-5"
+              className="inline-flex items-center justify-center rounded-full border border-[var(--pf-border)] px-4 py-3 text-sm font-semibold theme-text transition hover:bg-purple-500/10 sm:px-5"
             >
               Download resume
             </a>
             <a
               href={`tel:${profile.phone.replace(/\s/g, "")}`}
-              className="inline-flex items-center justify-center rounded-full border border-purple-300/25 px-4 py-3 text-sm font-semibold text-white transition hover:bg-white/5 sm:px-5"
+              className="inline-flex items-center justify-center rounded-full border border-[var(--pf-border)] px-4 py-3 text-sm font-semibold theme-text transition hover:bg-purple-500/10 sm:px-5"
             >
               {profile.phone}
             </a>
@@ -597,7 +599,7 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
               href={profile.links.linkedin}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center justify-center rounded-full border border-purple-300/25 px-4 py-3 text-sm font-semibold text-white transition hover:bg-white/5 sm:px-5"
+              className="inline-flex items-center justify-center rounded-full border border-[var(--pf-border)] px-4 py-3 text-sm font-semibold theme-text transition hover:bg-purple-500/10 sm:px-5"
             >
               LinkedIn
             </a>
@@ -605,7 +607,7 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
               href={profile.links.github}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center justify-center rounded-full border border-purple-300/25 px-4 py-3 text-sm font-semibold text-white transition hover:bg-white/5 sm:col-span-2 sm:px-5 lg:col-span-1"
+              className="inline-flex items-center justify-center rounded-full border border-[var(--pf-border)] px-4 py-3 text-sm font-semibold theme-text transition hover:bg-purple-500/10 sm:col-span-2 sm:px-5 lg:col-span-1"
             >
               GitHub
             </a>

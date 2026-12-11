@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { ProfileLoader } from "@/components/portfolio-3d/profile-loader";
+import { ThemeProvider } from "@/components/theme-provider";
 
 const Portfolio3DExperience = dynamic(
   () =>
@@ -15,5 +16,9 @@ const Portfolio3DExperience = dynamic(
 );
 
 export default function Home() {
-  return <Portfolio3DExperience />;
+  return (
+    <ThemeProvider>
+      <Portfolio3DExperience />
+    </ThemeProvider>
+  );
 }

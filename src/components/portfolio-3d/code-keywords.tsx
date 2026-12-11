@@ -122,7 +122,7 @@ export function CodeKeywords() {
       {KEYWORDS.map((item, index) => (
         <span
           key={`${item.text}-${index}`}
-          className={`code-keyword code-keyword-${item.drift} absolute font-mono text-purple-200/20`}
+          className={`code-keyword code-keyword-${item.drift} absolute font-mono`}
           style={{
             top: item.top,
             left: item.left,
