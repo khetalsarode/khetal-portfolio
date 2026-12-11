@@ -419,6 +419,17 @@ html.light {
   }
 }
 
+@keyframes story-chapter-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .stage-aside-panel {
   animation: stage-aside-in 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -483,6 +494,10 @@ html.light {
   animation: role-fade 380ms ease both;
 }
 
+.story-chapter-in {
+  animation: story-chapter-in 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 .terminal-cursor {
   animation: terminal-blink 1s step-end infinite;
 }
@@ -498,6 +513,7 @@ html.light {
   .tech-orbit,
   .tech-orbit-counter,
   .role-cycle-item,
+  .story-chapter-in,
   .terminal-cursor,
   .project-visual,
   .code-keyword-a,

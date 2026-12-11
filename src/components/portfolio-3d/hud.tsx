@@ -3,7 +3,12 @@
 import { Moon, Sun } from "lucide-react";
 import { useEffect, useState } from "react";
 import { KsLogo } from "@/components/ks-logo";
-import { profile, stages, totalPages } from "@/components/portfolio-3d/sections-data";
+import {
+  profile,
+  stages,
+  storyChapters,
+  totalPages,
+} from "@/components/portfolio-3d/sections-data";
 import { useTheme } from "@/components/theme-provider";
 import { cn } from "cn";
 
@@ -95,11 +100,21 @@ export function Hud({ onJump, activeIndex, brandReady = true }: HudProps) {
       </header>
 
       <div className="pointer-events-none fixed inset-x-0 bottom-0 z-40 pb-[env(safe-area-inset-bottom)]">
-        <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-3 px-4 pb-3 sm:px-6 sm:pb-4">
-          <p className="theme-soft shrink-0 font-mono text-[0.7rem] sm:text-xs">
-            {stages[activeIndex]?.label} · {activeIndex + 1}/{totalPages}
-          </p>
-          <div className="h-0.5 min-w-0 flex-1 max-w-[10rem] overflow-hidden rounded-full bg-purple-500/15 sm:max-w-xs">
+        <div className="mx-auto flex w-full max-w-5xl flex-col gap-2 px-4 pb-3 sm:px-6 sm:pb-4">
+          <div className="flex items-end justify-between gap-3">
+            <div className="min-w-0">
+              <p className="theme-accent-label font-mono text-[0.65rem] tracking-[0.12em] uppercase sm:text-[0.7rem]">
+                {storyChapters[activeIndex]?.chapter ?? stages[activeIndex]?.label}
+              </p>
+              <p className="theme-soft truncate text-[0.7rem] sm:text-xs">
+                {storyChapters[activeIndex]?.title ?? stages[activeIndex]?.label}
+              </p>
+            </div>
+            <p className="theme-faint shrink-0 font-mono text-[0.65rem] sm:text-[0.7rem]">
+              {activeIndex + 1}/{totalPages}
+            </p>
+          </div>
+          <div className="h-0.5 w-full overflow-hidden rounded-full bg-purple-500/15">
             <div
               className="h-full bg-gradient-to-r from-fuchsia-500 to-cyan-400 transition-[width] duration-300"
               style={{ width: `${((activeIndex + 1) / totalPages) * 100}%` }}

@@ -4,11 +4,11 @@ import { useEffect, useState } from "react";
 import { KsLogo } from "@/components/ks-logo";
 
 const LOGS = [
-  "> initializing web universe...",
-  "> loading dimensions...",
-  "> compiling portfolio modules...",
-  "> hydrating developer profile...",
-  "> ready.",
+  "> opening developer story...",
+  "> loading prologue...",
+  "> binding career chapters...",
+  "> hydrating profile scenes...",
+  "> ready to begin.",
 ] as const;
 
 type ProfileLoaderProps = {
@@ -58,7 +58,7 @@ export function ProfileLoader({
               {"< khetal_dev >"}
             </p>
             <p className="theme-faint mt-0.5 font-mono text-[0.65rem]">
-              // boot sequence
+              // story boot sequence
             </p>
           </div>
         </div>
