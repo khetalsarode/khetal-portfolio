@@ -75,7 +75,7 @@ function Panel({
   return (
     <div
       className={cn(
-        "theme-panel panel-scroll h-full max-h-[calc(100svh-9.5rem)] w-full overflow-y-auto rounded-2xl border p-4 backdrop-blur-xl sm:max-h-[calc(100svh-8rem)] sm:p-6 md:p-8 lg:max-h-none lg:p-8",
+        "theme-panel panel-scroll h-full max-h-[calc(100svh-11.5rem)] w-full overflow-y-auto rounded-2xl border p-4 pb-8 backdrop-blur-xl sm:max-h-[calc(100svh-10rem)] sm:p-6 sm:pb-10 md:p-8 lg:max-h-[calc(100svh-9.5rem)] lg:p-8",
         className
       )}
     >
