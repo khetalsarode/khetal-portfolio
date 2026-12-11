@@ -275,26 +275,24 @@
 }
 
 .tech-orbit {
+  position: absolute;
+  inset: 0;
   transform-origin: 50% 50%;
   animation: tech-orbit-spin 24s linear infinite;
   will-change: transform;
 }
 
+/* Full-size rotated plane; icon sits on the outer ring (inset 10%) */
 .tech-orbit-slot {
-  --orbit-radius: 40%;
   position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 0;
-  height: 0;
-  transform-origin: 0 0;
-  transform: rotate(var(--orbit-angle)) translateY(calc(var(--orbit-radius) * -1));
+  inset: 0;
+  transform: rotate(var(--orbit-angle));
 }
 
 .tech-orbit-counter {
   position: absolute;
-  top: 0;
-  left: 0;
+  top: 10%;
+  left: 50%;
   transform-origin: center;
   animation: tech-orbit-spin-reverse 24s linear infinite;
   will-change: transform;
@@ -328,18 +326,6 @@
 
 .project-visual {
   animation: stage-aside-in 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@media (min-width: 640px) {
-  .tech-orbit-slot {
-    --orbit-radius: 41%;
-  }
-}
-
-@media (min-width: 1280px) {
-  .tech-orbit-slot {
-    --orbit-radius: 42%;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
