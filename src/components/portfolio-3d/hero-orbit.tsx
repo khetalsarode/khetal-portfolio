@@ -64,9 +64,9 @@ export function HeroOrbit() {
         })}
       </div>
 
-      <div className="absolute inset-0 flex items-center justify-center">
-        <div className="relative flex size-28 items-center justify-center rounded-full border border-purple-300/40 bg-[#12081f]/95 shadow-[0_0_50px_rgba(168,85,247,0.4)] sm:size-32">
-          <KsLogo className="size-20 sm:size-24" />
+      <div className="absolute inset-0 z-20 flex items-center justify-center">
+        <div className="relative flex size-28 items-center justify-center rounded-full border border-purple-300/50 bg-[#12081f] shadow-[0_0_50px_rgba(168,85,247,0.55)] sm:size-32">
+          <KsLogo className="size-20 sm:size-24" title="Khetal Sarode logo" />
         </div>
       </div>
 

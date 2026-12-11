@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { KsLogo } from "@/components/ks-logo";
 
 const LOGS = [
   "> initializing web universe...",
@@ -50,6 +51,18 @@ export function ProfileLoader({
     <div className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-[#05010d] px-5 text-white">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(168,85,247,0.16),transparent_55%)]" />
       <div className="relative w-full max-w-md text-left">
+        <div className="mb-6 flex items-center gap-3">
+          <KsLogo className="size-12 sm:size-14" title="Khetal Sarode logo" />
+          <div>
+            <p className="font-mono text-xs text-purple-200/80 sm:text-sm">
+              {"< khetal_dev >"}
+            </p>
+            <p className="mt-0.5 font-mono text-[0.65rem] text-purple-200/45">
+              // boot sequence
+            </p>
+          </div>
+        </div>
+
         <div className="mb-6 space-y-1.5 font-mono text-[0.7rem] text-white/55 sm:text-xs">
           {LOGS.slice(0, logCount).map((line) => (
             <p key={line}>
