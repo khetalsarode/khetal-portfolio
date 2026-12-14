@@ -537,6 +537,21 @@ html.light {
   animation: terminal-blink 1s step-end infinite;
 }
 
+.type-caret {
+  display: inline-block;
+  width: 0.55ch;
+  height: 1.05em;
+  margin-left: 0.08em;
+  vertical-align: text-bottom;
+  background: color-mix(in oklab, var(--pf-accent, #d946ef) 85%, white);
+  box-shadow: 0 0 10px color-mix(in oklab, var(--pf-accent, #d946ef) 55%, transparent);
+  animation: terminal-blink 1s step-end infinite;
+}
+
+.type-text {
+  overflow-wrap: anywhere;
+}
+
 .project-visual {
   animation: stage-aside-in 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -552,12 +567,17 @@ html.light {
   .project-visual,
   .stage-reveal,
   .stage-reveal.is-visible,
+  .type-caret,
   .code-keyword-a,
   .code-keyword-b,
   .code-keyword-c,
   .code-keywords-layer.is-warping .code-keyword {
     animation: none !important;
     transition: none !important;
+  }
+
+  .type-caret {
+    display: none !important;
   }
 
   .stage-reveal {

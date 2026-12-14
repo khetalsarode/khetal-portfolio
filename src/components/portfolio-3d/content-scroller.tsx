@@ -11,6 +11,12 @@ import {
   portfolioScroll,
   pulseWarp,
 } from "@/components/portfolio-3d/scroll-store";
+import {
+  StageTypingProvider,
+  TypeLines,
+  TypeText,
+  typeDelay,
+} from "@/components/portfolio-3d/type-text";
 import { cn } from "cn";
 
 const ROLES = ["Python Developer", "Full-stack Developer", "Data Engineer"] as const;
@@ -88,11 +94,13 @@ function Stage({
       data-stage={id}
       className="flex min-h-full w-full snap-start snap-always items-stretch py-2 sm:py-3 lg:items-center lg:py-4"
     >
-      <div
-        className={cn("stage-reveal w-full", visible ? "is-visible" : "")}
-      >
-        {children}
-      </div>
+      <StageTypingProvider active={visible}>
+        <div
+          className={cn("stage-reveal w-full", visible ? "is-visible" : "")}
+        >
+          {children}
+        </div>
+      </StageTypingProvider>
     </section>
   );
 }
@@ -142,20 +150,40 @@ function RoadmapItem({
         )}
       >
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h3 className="theme-text font-display text-lg font-semibold sm:text-xl">
-            {title}
-          </h3>
+          <TypeText
+            as="h3"
+            text={title}
+            delay={typeDelay(index, 260, 160)}
+            cps={46}
+            className="theme-text font-display text-lg font-semibold sm:text-xl"
+          />
           {meta ? (
-            <p className="theme-soft text-xs font-medium">{meta}</p>
+            <TypeText
+              as="p"
+              text={meta}
+              delay={typeDelay(index, 360, 160)}
+              cps={40}
+              className="theme-soft text-xs font-medium"
+            />
           ) : null}
         </div>
         {subtitle ? (
-          <p className="mt-1 text-sm font-medium text-fuchsia-700 dark:text-fuchsia-300">
-            {subtitle}
-          </p>
+          <TypeText
+            as="p"
+            text={subtitle}
+            delay={typeDelay(index, 420, 160)}
+            cps={42}
+            className="mt-1 text-sm font-medium text-fuchsia-700 dark:text-fuchsia-300"
+          />
         ) : null}
         {detail ? (
-          <p className="theme-faint mt-1 text-sm">{detail}</p>
+          <TypeText
+            as="p"
+            text={detail}
+            delay={typeDelay(index, 480, 160)}
+            cps={40}
+            className="theme-faint mt-1 text-sm"
+          />
         ) : null}
         {children}
       </div>
@@ -383,18 +411,34 @@ export function ContentScroller({
       <Stage id="intro" active={activeIndex === 0}>
         <div className="grid h-full items-center gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,0.95fr)] lg:gap-10 xl:gap-14">
           <div className="relative z-20 max-w-2xl rounded-2xl bg-[color-mix(in_oklab,var(--pf-bg)_72%,transparent)] p-1 sm:p-0 sm:bg-transparent">
-            <p className="theme-soft font-mono text-xs">
-              {`< ${profile.firstName.toLowerCase()}_dev >`}
-            </p>
-            <h1 className="text-chromatic theme-text mt-4 font-display text-[clamp(2.6rem,9vw,5.2rem)] leading-[0.95] font-semibold tracking-[-0.045em]">
-              HELLO, WORLD!
-            </h1>
-            <p className="theme-text mt-4 font-display text-xl font-semibold sm:text-2xl">
-              I&apos;m {profile.name}.
-            </p>
-            <p className="theme-muted mt-3 max-w-xl text-sm leading-relaxed sm:text-base">
-              {profile.tagline}
-            </p>
+            <TypeText
+              as="p"
+              text={`< ${profile.firstName.toLowerCase()}_dev >`}
+              delay={80}
+              cps={36}
+              className="theme-soft font-mono text-xs"
+            />
+            <TypeText
+              as="h1"
+              text="HELLO, WORLD!"
+              delay={220}
+              cps={32}
+              className="text-chromatic theme-text mt-4 font-display text-[clamp(2.6rem,9vw,5.2rem)] leading-[0.95] font-semibold tracking-[-0.045em]"
+            />
+            <TypeText
+              as="p"
+              text={`I'm ${profile.name}.`}
+              delay={780}
+              cps={40}
+              className="theme-text mt-4 font-display text-xl font-semibold sm:text-2xl"
+            />
+            <TypeText
+              as="p"
+              text={profile.tagline}
+              delay={1100}
+              cps={54}
+              className="theme-muted mt-3 max-w-xl text-sm leading-relaxed sm:text-base"
+            />
 
             <div className="theme-chip mt-5 inline-flex items-center gap-2 rounded-full border px-3 py-2">
               <span className="size-2 rounded-full bg-fuchsia-500 shadow-[0_0_12px_rgba(232,121,249,0.8)]" />
@@ -422,9 +466,13 @@ export function ContentScroller({
                 ↓ Download Resume
               </a>
             </div>
-            <p className="theme-faint mt-6 font-mono text-[0.7rem]">
-              // scroll to enter the profile journey
-            </p>
+            <TypeText
+              as="p"
+              text="// scroll to enter the profile journey"
+              delay={1600}
+              cps={38}
+              className="theme-faint mt-6 font-mono text-[0.7rem]"
+            />
           </div>
 
           <div className="relative z-20 mx-auto mt-4 w-full max-w-sm sm:max-w-md lg:mt-0 xl:max-w-lg">
@@ -435,30 +483,45 @@ export function ContentScroller({
 
       <Stage id="about" active={activeIndex === 1}>
         <Panel>
-          <p className="theme-soft font-mono text-xs">
-            // ABOUT — THE HUMAN BEHIND THE CODE
-          </p>
+          <TypeText
+            as="p"
+            text="// ABOUT — THE HUMAN BEHIND THE CODE"
+            delay={40}
+            cps={40}
+            className="theme-soft font-mono text-xs"
+          />
           <h2 className="mt-3 font-display text-2xl font-semibold theme-text tracking-tight sm:text-3xl md:text-4xl">
-            The Human{" "}
-            <span className="bg-gradient-to-r from-fuchsia-700 to-cyan-700 bg-clip-text text-transparent dark:from-fuchsia-300 dark:to-cyan-300">
-              Behind The Code
-            </span>
+            <TypeText text="The Human " delay={180} cps={36} />
+            <TypeText
+              text="Behind The Code"
+              delay={520}
+              cps={36}
+              className="bg-gradient-to-r from-fuchsia-700 to-cyan-700 bg-clip-text text-transparent dark:from-fuchsia-300 dark:to-cyan-300"
+            />
           </h2>
           <div className="mt-5 space-y-4 theme-muted text-sm leading-relaxed sm:text-base">
-            {profile.about.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
+            <TypeLines lines={profile.about} delay={900} gap={420} cps={58} />
           </div>
           <div className="mt-8 grid gap-3 sm:grid-cols-3">
-            {profile.highlights.map((item) => (
+            {profile.highlights.map((item, index) => (
               <div
                 key={item.label}
                 className="rounded-xl border border-purple-300/20 bg-purple-500/5 p-4"
               >
-                <p className="font-display text-2xl theme-text font-semibold">
-                  {item.value}
-                </p>
-                <p className="mt-1 theme-soft text-xs">{item.label}</p>
+                <TypeText
+                  as="p"
+                  text={item.value}
+                  delay={typeDelay(index, 1600, 180)}
+                  cps={28}
+                  className="font-display text-2xl theme-text font-semibold"
+                />
+                <TypeText
+                  as="p"
+                  text={item.label}
+                  delay={typeDelay(index, 1750, 180)}
+                  cps={36}
+                  className="mt-1 theme-soft text-xs"
+                />
               </div>
             ))}
           </div>
@@ -467,17 +530,31 @@ export function ContentScroller({
 
       <Stage id="experience" active={activeIndex === 2}>
         <Panel>
-          <p className="theme-soft font-mono text-xs">
-            // EXPERIENCE — CAREER ROADMAP
-          </p>
-          <h2 className="mt-3 font-display text-2xl font-semibold theme-text tracking-tight sm:text-3xl md:text-4xl">
-            Experience timeline
-          </h2>
-          <p className="mt-3 theme-soft text-sm">
-            {selectedSkill
-              ? `Showing roles related to ${selectedSkill}.`
-              : "A step-by-step path from internship to full-stack Python delivery."}
-          </p>
+          <TypeText
+            as="p"
+            text="// EXPERIENCE — CAREER ROADMAP"
+            delay={40}
+            cps={40}
+            className="theme-soft font-mono text-xs"
+          />
+          <TypeText
+            as="h2"
+            text="Experience timeline"
+            delay={180}
+            cps={36}
+            className="mt-3 font-display text-2xl font-semibold theme-text tracking-tight sm:text-3xl md:text-4xl"
+          />
+          <TypeText
+            as="p"
+            text={
+              selectedSkill
+                ? `Showing roles related to ${selectedSkill}.`
+                : "A step-by-step path from internship to full-stack Python delivery."
+            }
+            delay={520}
+            cps={48}
+            className="mt-3 theme-soft text-sm"
+          />
           {selectedSkill ? (
             <button
               type="button"
@@ -501,10 +578,14 @@ export function ContentScroller({
                   highlighted={Boolean(selectedSkill)}
                 >
                   <ul className="mt-3 space-y-2 theme-muted text-sm leading-relaxed">
-                    {job.bullets.map((bullet) => (
+                    {job.bullets.map((bullet, bulletIndex) => (
                       <li key={bullet} className="flex gap-3">
                         <span className="mt-2 size-1 shrink-0 rounded-full bg-fuchsia-400" />
-                        <span>{bullet}</span>
+                        <TypeText
+                          text={bullet}
+                          delay={typeDelay(index, 640, 180) + bulletIndex * 220}
+                          cps={56}
+                        />
                       </li>
                     ))}
                   </ul>
@@ -517,17 +598,31 @@ export function ContentScroller({
 
       <Stage id="projects" active={activeIndex === 3}>
         <Panel>
-          <p className="theme-soft font-mono text-xs">
-            // PROJECTS — SELECTED BUILDS
-          </p>
-          <h2 className="mt-3 font-display text-2xl font-semibold theme-text tracking-tight sm:text-3xl md:text-4xl">
-            Selected builds
-          </h2>
-          <p className="mt-3 theme-soft text-sm">
-            {selectedSkill
-              ? `Filtered by ${selectedSkill}.`
-              : "Milestone projects with problem → approach → result case studies."}
-          </p>
+          <TypeText
+            as="p"
+            text="// PROJECTS — SELECTED BUILDS"
+            delay={40}
+            cps={40}
+            className="theme-soft font-mono text-xs"
+          />
+          <TypeText
+            as="h2"
+            text="Selected builds"
+            delay={180}
+            cps={36}
+            className="mt-3 font-display text-2xl font-semibold theme-text tracking-tight sm:text-3xl md:text-4xl"
+          />
+          <TypeText
+            as="p"
+            text={
+              selectedSkill
+                ? `Filtered by ${selectedSkill}.`
+                : "Milestone projects with problem → approach → result case studies."
+            }
+            delay={480}
+            cps={48}
+            className="mt-3 theme-soft text-sm"
+          />
           {selectedSkill ? (
             <button
               type="button"
@@ -547,9 +642,13 @@ export function ContentScroller({
                   isLast={index === list.length - 1}
                   highlighted={Boolean(selectedSkill)}
                 >
-                  <p className="mt-2 theme-muted text-sm leading-relaxed">
-                    {project.description}
-                  </p>
+                  <TypeText
+                    as="p"
+                    text={project.description}
+                    delay={typeDelay(index, 620, 180)}
+                    cps={56}
+                    className="mt-2 theme-muted text-sm leading-relaxed"
+                  />
                   {"caseStudy" in project && project.caseStudy ? (
                     <div className="mt-4 space-y-3 border-t border-purple-300/15 pt-4">
                       {(
@@ -558,14 +657,22 @@ export function ContentScroller({
                           ["Approach", project.caseStudy.approach],
                           ["Result", project.caseStudy.result],
                         ] as const
-                      ).map(([label, text]) => (
+                      ).map(([label, text], caseIndex) => (
                         <div key={label}>
-                          <p className="font-mono text-[0.65rem] tracking-[0.12em] text-fuchsia-700/90 dark:text-fuchsia-300/90 uppercase">
-                            {label}
-                          </p>
-                          <p className="mt-1 theme-muted text-sm leading-relaxed">
-                            {text}
-                          </p>
+                          <TypeText
+                            as="p"
+                            text={label}
+                            delay={typeDelay(index, 780, 180) + caseIndex * 260}
+                            cps={34}
+                            className="font-mono text-[0.65rem] tracking-[0.12em] text-fuchsia-700/90 dark:text-fuchsia-300/90 uppercase"
+                          />
+                          <TypeText
+                            as="p"
+                            text={text}
+                            delay={typeDelay(index, 860, 180) + caseIndex * 260}
+                            cps={56}
+                            className="mt-1 theme-muted text-sm leading-relaxed"
+                          />
                         </div>
                       ))}
                     </div>
@@ -604,15 +711,27 @@ export function ContentScroller({
 
       <Stage id="skills" active={activeIndex === 4}>
         <Panel>
-          <p className="theme-soft font-mono text-xs">
-            // SKILLS — CAPABILITY MAP
-          </p>
-          <h2 className="mt-3 font-display text-2xl font-semibold theme-text tracking-tight sm:text-3xl md:text-4xl">
-            Technical skills
-          </h2>
-          <p className="mt-3 theme-soft text-sm">
-            Click a skill to filter related projects and experience.
-          </p>
+          <TypeText
+            as="p"
+            text="// SKILLS — CAPABILITY MAP"
+            delay={40}
+            cps={40}
+            className="theme-soft font-mono text-xs"
+          />
+          <TypeText
+            as="h2"
+            text="Technical skills"
+            delay={180}
+            cps={36}
+            className="mt-3 font-display text-2xl font-semibold theme-text tracking-tight sm:text-3xl md:text-4xl"
+          />
+          <TypeText
+            as="p"
+            text="Click a skill to filter related projects and experience."
+            delay={480}
+            cps={48}
+            className="mt-3 theme-soft text-sm"
+          />
           {selectedSkill ? (
             <div className="mt-4 flex flex-wrap items-center gap-3">
               <span className="rounded-full border border-fuchsia-400/40 bg-fuchsia-500/10 px-3 py-1.5 text-sm theme-accent-label">
@@ -660,12 +779,20 @@ export function ContentScroller({
 
       <Stage id="education" active={activeIndex === 5}>
         <Panel>
-          <p className="theme-soft font-mono text-xs">
-            // EDUCATION — LEARNING ROADMAP
-          </p>
-          <h2 className="mt-3 font-display text-2xl font-semibold theme-text tracking-tight sm:text-3xl md:text-4xl">
-            Education & certifications
-          </h2>
+          <TypeText
+            as="p"
+            text="// EDUCATION — LEARNING ROADMAP"
+            delay={40}
+            cps={40}
+            className="theme-soft font-mono text-xs"
+          />
+          <TypeText
+            as="h2"
+            text="Education & certifications"
+            delay={180}
+            cps={36}
+            className="mt-3 font-display text-2xl font-semibold theme-text tracking-tight sm:text-3xl md:text-4xl"
+          />
           <Roadmap>
             {[
               ...profile.education.map((item) => ({
@@ -697,12 +824,20 @@ export function ContentScroller({
 
       <Stage id="voice" active={activeIndex === 6}>
         <Panel>
-          <p className="theme-soft font-mono text-xs">
-            // VOICE — RECOMMENDATIONS
-          </p>
-          <h2 className="mt-3 font-display text-2xl font-semibold theme-text tracking-tight sm:text-3xl md:text-4xl">
-            What collaborators notice
-          </h2>
+          <TypeText
+            as="p"
+            text="// VOICE — RECOMMENDATIONS"
+            delay={40}
+            cps={40}
+            className="theme-soft font-mono text-xs"
+          />
+          <TypeText
+            as="h2"
+            text="What collaborators notice"
+            delay={180}
+            cps={36}
+            className="mt-3 font-display text-2xl font-semibold theme-text tracking-tight sm:text-3xl md:text-4xl"
+          />
           <Roadmap>
             {profile.recommendations.map((item, index) => (
               <RoadmapItem
@@ -712,9 +847,13 @@ export function ContentScroller({
                 subtitle={item.role}
                 isLast={index === profile.recommendations.length - 1}
               >
-                <blockquote className="mt-3 theme-muted text-sm leading-relaxed italic">
-                  “{item.quote}”
-                </blockquote>
+                <TypeText
+                  as="blockquote"
+                  text={`“${item.quote}”`}
+                  delay={typeDelay(index, 620, 220)}
+                  cps={54}
+                  className="mt-3 theme-muted text-sm leading-relaxed italic"
+                />
               </RoadmapItem>
             ))}
           </Roadmap>
@@ -723,23 +862,42 @@ export function ContentScroller({
 
       <Stage id="contact" active={activeIndex === 7}>
         <Panel>
-          <p className="theme-soft font-mono text-xs">
-            // CONTACT — NEXT STEP
-          </p>
-          <h2 className="mt-3 font-display text-2xl font-semibold theme-text tracking-tight sm:text-3xl md:text-4xl">
-            Let&apos;s connect
-          </h2>
+          <TypeText
+            as="p"
+            text="// CONTACT — NEXT STEP"
+            delay={40}
+            cps={40}
+            className="theme-soft font-mono text-xs"
+          />
+          <TypeText
+            as="h2"
+            text="Let's connect"
+            delay={180}
+            cps={36}
+            className="mt-3 font-display text-2xl font-semibold theme-text tracking-tight sm:text-3xl md:text-4xl"
+          />
           <div className="mt-4 rounded-xl border border-fuchsia-400/25 bg-fuchsia-500/10 p-4">
-            <p className="text-sm font-medium theme-accent-label">
-              {profile.availability.status}
-            </p>
-            <p className="mt-1 theme-muted text-sm">
-              Focus: {profile.availability.focus.join(" · ")} ·{" "}
-              {profile.availability.preference}
-            </p>
-            <p className="mt-2 theme-soft text-sm leading-relaxed">
-              {profile.availability.note}
-            </p>
+            <TypeText
+              as="p"
+              text={profile.availability.status}
+              delay={480}
+              cps={40}
+              className="text-sm font-medium theme-accent-label"
+            />
+            <TypeText
+              as="p"
+              text={`Focus: ${profile.availability.focus.join(" · ")} · ${profile.availability.preference}`}
+              delay={720}
+              cps={48}
+              className="mt-1 theme-muted text-sm"
+            />
+            <TypeText
+              as="p"
+              text={profile.availability.note}
+              delay={980}
+              cps={52}
+              className="mt-2 theme-soft text-sm leading-relaxed"
+            />
           </div>
           <div className="mt-6 grid grid-cols-1 gap-2.5 sm:mt-8 sm:grid-cols-2 sm:gap-3 lg:flex lg:flex-wrap">
             <a
