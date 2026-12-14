@@ -1,5 +1,12 @@
 "use client";
 
+import { useEffect, useState } from "react";
+import {
+  portfolioScroll,
+  tickWarp,
+} from "@/components/portfolio-3d/scroll-store";
+import { cn } from "cn";
+
 const WORD_POOL = [
   "import",
   "async",
@@ -84,6 +91,8 @@ function buildKeywords() {
     size: string;
     delay: string;
     drift: (typeof DRIFTS)[number];
+    warpX: string;
+    warpY: string;
   }[] = [];
 
   // Deterministic scatter so SSR/client match, but reads as random placement
@@ -98,6 +107,8 @@ function buildKeywords() {
     const size = `${0.65 + ((i * 17) % 5) * 0.06}rem`;
     const delay = `${((i * 0.37) % 4).toFixed(2)}s`;
     const drift = DRIFTS[i % DRIFTS.length];
+    const outwardX = (left - 50) * 0.55;
+    const outwardY = -28 - ((i * 13) % 18);
     items.push({
       text: word,
       top: `${top}%`,
@@ -105,6 +116,8 @@ function buildKeywords() {
       size,
       delay,
       drift,
+      warpX: `${outwardX}vw`,
+      warpY: `${outwardY}vh`,
     });
   }
 
@@ -114,9 +127,32 @@ function buildKeywords() {
 const KEYWORDS = buildKeywords();
 
 export function CodeKeywords() {
+  const [warping, setWarping] = useState(false);
+
+  useEffect(() => {
+    let raf = 0;
+    let last = false;
+
+    const tick = () => {
+      tickWarp();
+      const next = portfolioScroll.warping > 0.42;
+      if (next !== last) {
+        last = next;
+        setWarping(next);
+      }
+      raf = window.requestAnimationFrame(tick);
+    };
+
+    raf = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(raf);
+  }, []);
+
   return (
     <div
-      className="pointer-events-none absolute inset-0 z-[1] overflow-hidden"
+      className={cn(
+        "code-keywords-layer pointer-events-none absolute inset-0 z-[1] overflow-hidden",
+        warping && "is-warping"
+      )}
       aria-hidden
     >
       {KEYWORDS.map((item, index) => (
@@ -127,7 +163,11 @@ export function CodeKeywords() {
             top: item.top,
             left: item.left,
             fontSize: item.size,
-            animationDelay: item.delay,
+            animationDelay: warping
+              ? `${(index % 8) * 0.04}s`
+              : item.delay,
+            ["--warp-x" as string]: item.warpX,
+            ["--warp-y" as string]: item.warpY,
           }}
         >
           {item.text}

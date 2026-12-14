@@ -419,6 +419,33 @@ html.light {
   }
 }
 
+@keyframes stage-reveal-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0) scale(0.985);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes keyword-warp-rush {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.85);
+    opacity: 0.15;
+  }
+  45% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(var(--warp-x, 0), var(--warp-y, -18vh), 0) scale(1.35);
+    opacity: 0;
+  }
+}
+
 .stage-aside-panel {
   animation: stage-aside-in 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -483,6 +510,29 @@ html.light {
   animation: role-fade 380ms ease both;
 }
 
+.stage-reveal {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0) scale(0.985);
+  filter: blur(4px);
+  transition:
+    opacity 480ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 480ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 480ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform, filter;
+}
+
+.stage-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: blur(0);
+  animation: stage-reveal-in 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.code-keywords-layer.is-warping .code-keyword {
+  animation: keyword-warp-rush 900ms ease-out both;
+  opacity: 0.95;
+}
+
 .terminal-cursor {
   animation: terminal-blink 1s step-end infinite;
 }
@@ -500,10 +550,20 @@ html.light {
   .role-cycle-item,
   .terminal-cursor,
   .project-visual,
+  .stage-reveal,
+  .stage-reveal.is-visible,
   .code-keyword-a,
   .code-keyword-b,
-  .code-keyword-c {
+  .code-keyword-c,
+  .code-keywords-layer.is-warping .code-keyword {
     animation: none !important;
+    transition: none !important;
+  }
+
+  .stage-reveal {
+    opacity: 1;
+    transform: none;
+    filter: none;
   }
 
   .metric-bar {

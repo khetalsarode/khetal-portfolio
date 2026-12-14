@@ -7,10 +7,24 @@ import {
   stageIndex,
   totalPages,
 } from "@/components/portfolio-3d/sections-data";
-import { portfolioScroll } from "@/components/portfolio-3d/scroll-store";
+import {
+  portfolioScroll,
+  pulseWarp,
+} from "@/components/portfolio-3d/scroll-store";
 import { cn } from "cn";
 
 const ROLES = ["Python Developer", "Full-stack Developer", "Data Engineer"] as const;
+
+const STAGE_DOM_IDS = [
+  "intro",
+  "about",
+  "experience",
+  "projects",
+  "skills",
+  "education",
+  "voice",
+  "contact",
+] as const;
 
 function Panel({
   children,
@@ -34,16 +48,51 @@ function Panel({
 function Stage({
   id,
   children,
+  active = false,
 }: {
   id: string;
   children: React.ReactNode;
+  active?: boolean;
 }) {
+  const ref = useRef<HTMLElement | null>(null);
+  const [visible, setVisible] = useState(active);
+
+  useEffect(() => {
+    const node = ref.current;
+    if (!node) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && entry.intersectionRatio >= 0.42) {
+          setVisible(true);
+        } else if (entry.intersectionRatio < 0.12) {
+          setVisible(false);
+        }
+      },
+      { threshold: [0.12, 0.42, 0.6] }
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!active) return;
+    // Wait for the section snap to settle, then reveal like the video
+    const timer = window.setTimeout(() => setVisible(true), 220);
+    return () => window.clearTimeout(timer);
+  }, [active]);
+
   return (
     <section
+      ref={ref}
       id={id}
-      className="flex min-h-full w-full snap-start items-stretch py-2 sm:py-3 lg:items-center lg:py-4"
+      data-stage={id}
+      className="flex min-h-full w-full snap-start snap-always items-stretch py-2 sm:py-3 lg:items-center lg:py-4"
     >
-      <div className="w-full">{children}</div>
+      <div
+        className={cn("stage-reveal w-full", visible ? "is-visible" : "")}
+      >
+        {children}
+      </div>
     </section>
   );
 }
@@ -140,12 +189,22 @@ function skillMatches(selected: string | null, skills: readonly string[]) {
 type ContentScrollerProps = {
   onProgress: (progress: number, index: number) => void;
   scrollerRef: React.MutableRefObject<HTMLDivElement | null>;
+  activeIndex?: number;
 };
 
-export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProps) {
+export function ContentScroller({
+  onProgress,
+  scrollerRef,
+  activeIndex = 0,
+}: ContentScrollerProps) {
   const localRef = useRef<HTMLDivElement | null>(null);
+  const activeIndexRef = useRef(activeIndex);
   const [selectedSkill, setSelectedSkill] = useState<string | null>(null);
   const [roleIndex, setRoleIndex] = useState(0);
+
+  useEffect(() => {
+    activeIndexRef.current = activeIndex;
+  }, [activeIndex]);
 
   const filteredProjects = useMemo(
     () =>
@@ -170,19 +229,75 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
     return () => window.clearInterval(id);
   }, []);
 
+  const jumpTo = (pageIndex: number) => {
+    const el = scrollerRef.current ?? localRef.current;
+    if (!el) return;
+    const targetId = STAGE_DOM_IDS[pageIndex] ?? STAGE_DOM_IDS[0];
+    const stage = el.querySelector<HTMLElement>(`[data-stage="${targetId}"]`);
+    if (!stage) return;
+    const to = Math.max(0, stage.offsetTop);
+    const from = el.scrollTop;
+    el.style.scrollSnapType = "none";
+    el.classList.remove("scroll-smooth");
+
+    const duration = 620;
+    const start = performance.now();
+    const ease = (t: number) => 1 - Math.pow(1 - t, 3);
+
+    const step = (now: number) => {
+      const t = Math.min(1, (now - start) / duration);
+      el.scrollTop = from + (to - from) * ease(t);
+      if (t < 1) {
+        window.requestAnimationFrame(step);
+        return;
+      }
+      el.scrollTop = to;
+      el.classList.add("scroll-smooth");
+      el.style.scrollSnapType = "y proximity";
+    };
+    window.requestAnimationFrame(step);
+  };
+  const jumpToRef = useRef(jumpTo);
+  jumpToRef.current = jumpTo;
+
   useEffect(() => {
     const el = localRef.current;
     if (!el) return;
 
+    const nearestIndex = () => {
+      const stages = STAGE_DOM_IDS.map((id) =>
+        el.querySelector<HTMLElement>(`[data-stage="${id}"]`)
+      );
+      let best = 0;
+      let bestDist = Number.POSITIVE_INFINITY;
+      stages.forEach((stage, index) => {
+        if (!stage) return;
+        const dist = Math.abs(stage.offsetTop - el.scrollTop);
+        if (dist < bestDist) {
+          bestDist = dist;
+          best = index;
+        }
+      });
+      return best;
+    };
+
     const handle = () => {
       const max = Math.max(1, el.scrollHeight - el.clientHeight);
       const progress = Math.min(1, Math.max(0, el.scrollTop / max));
-      const index = Math.min(
-        totalPages - 1,
-        Math.max(0, Math.round(progress * (totalPages - 1)))
-      );
+      const index = nearestIndex();
+      const delta = Math.abs(progress - portfolioScroll.lastProgress);
+      portfolioScroll.lastProgress = progress;
       portfolioScroll.progress = progress;
       portfolioScroll.activeIndex = index;
+      if (delta > 0.004) {
+        portfolioScroll.warping = Math.min(
+          1,
+          Math.max(portfolioScroll.warping, delta * 22)
+        );
+        if (delta > 0.02) {
+          pulseWarp(720);
+        }
+      }
       onProgress(progress, index);
     };
 
@@ -191,13 +306,64 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
     return () => el.removeEventListener("scroll", handle);
   }, [onProgress]);
 
-  const jumpTo = (pageIndex: number) => {
-    const el = scrollerRef.current;
+  // Video-like: one scroll gesture advances one full section; content then reveals
+  useEffect(() => {
+    const el = localRef.current;
     if (!el) return;
-    const max = el.scrollHeight - el.clientHeight;
-    const top = (pageIndex / Math.max(1, totalPages - 1)) * max;
-    el.scrollTo({ top, behavior: "smooth" });
-  };
+
+    let locked = false;
+    let unlockTimer = 0;
+
+    const canLeavePanel = (panel: HTMLElement, deltaY: number) => {
+      const atTop = panel.scrollTop <= 1;
+      const atBottom =
+        panel.scrollTop + panel.clientHeight >= panel.scrollHeight - 2;
+      if (deltaY > 0) return atBottom;
+      return atTop;
+    };
+
+    const onWheel = (event: WheelEvent) => {
+      if (Math.abs(event.deltaY) < 8) return;
+
+      const target = event.target as HTMLElement | null;
+      const panel = target?.closest(".panel-scroll") as HTMLElement | null;
+      if (panel && !canLeavePanel(panel, event.deltaY)) {
+        return;
+      }
+
+      event.preventDefault();
+      if (locked) return;
+
+      const dir = event.deltaY > 0 ? 1 : -1;
+      const next = Math.min(
+        totalPages - 1,
+        Math.max(0, activeIndexRef.current + dir)
+      );
+      if (next === activeIndexRef.current) return;
+
+      locked = true;
+      pulseWarp(920);
+      activeIndexRef.current = next;
+      portfolioScroll.activeIndex = next;
+      onProgress(next / Math.max(1, totalPages - 1), next);
+      // Wait for aside/layout reflow (intro ↔ content grid) before measuring
+      window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(() => {
+          jumpToRef.current(next);
+        });
+      });
+      window.clearTimeout(unlockTimer);
+      unlockTimer = window.setTimeout(() => {
+        locked = false;
+      }, 820);
+    };
+
+    el.addEventListener("wheel", onWheel, { passive: false });
+    return () => {
+      el.removeEventListener("wheel", onWheel);
+      window.clearTimeout(unlockTimer);
+    };
+  }, [onProgress]);
 
   const onSkillSelect = (skill: string) => {
     const next = selectedSkill === skill ? null : skill;
@@ -214,7 +380,7 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
       className="portfolio-scroll theme-text relative z-10 h-full overflow-y-auto scroll-smooth overscroll-contain"
       style={{ scrollSnapType: "y proximity" }}
     >
-      <Stage id="intro">
+      <Stage id="intro" active={activeIndex === 0}>
         <div className="grid h-full items-center gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,0.95fr)] lg:gap-10 xl:gap-14">
           <div className="relative z-20 max-w-2xl rounded-2xl bg-[color-mix(in_oklab,var(--pf-bg)_72%,transparent)] p-1 sm:p-0 sm:bg-transparent">
             <p className="theme-soft font-mono text-xs">
@@ -267,7 +433,7 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
         </div>
       </Stage>
 
-      <Stage id="about">
+      <Stage id="about" active={activeIndex === 1}>
         <Panel>
           <p className="theme-soft font-mono text-xs">
             // ABOUT — THE HUMAN BEHIND THE CODE
@@ -299,7 +465,7 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
         </Panel>
       </Stage>
 
-      <Stage id="experience">
+      <Stage id="experience" active={activeIndex === 2}>
         <Panel>
           <p className="theme-soft font-mono text-xs">
             // EXPERIENCE — CAREER ROADMAP
@@ -349,7 +515,7 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
         </Panel>
       </Stage>
 
-      <Stage id="projects">
+      <Stage id="projects" active={activeIndex === 3}>
         <Panel>
           <p className="theme-soft font-mono text-xs">
             // PROJECTS — SELECTED BUILDS
@@ -436,7 +602,7 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
         </Panel>
       </Stage>
 
-      <Stage id="skills">
+      <Stage id="skills" active={activeIndex === 4}>
         <Panel>
           <p className="theme-soft font-mono text-xs">
             // SKILLS — CAPABILITY MAP
@@ -492,7 +658,7 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
         </Panel>
       </Stage>
 
-      <Stage id="education">
+      <Stage id="education" active={activeIndex === 5}>
         <Panel>
           <p className="theme-soft font-mono text-xs">
             // EDUCATION — LEARNING ROADMAP
@@ -529,7 +695,7 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
         </Panel>
       </Stage>
 
-      <Stage id="voice">
+      <Stage id="voice" active={activeIndex === 6}>
         <Panel>
           <p className="theme-soft font-mono text-xs">
             // VOICE — RECOMMENDATIONS
@@ -555,7 +721,7 @@ export function ContentScroller({ onProgress, scrollerRef }: ContentScrollerProp
         </Panel>
       </Stage>
 
-      <Stage id="contact">
+      <Stage id="contact" active={activeIndex === 7}>
         <Panel>
           <p className="theme-soft font-mono text-xs">
             // CONTACT — NEXT STEP

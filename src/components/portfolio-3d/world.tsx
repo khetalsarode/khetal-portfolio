@@ -291,8 +291,9 @@ function CodeDust({ color }: { color: string }) {
   useFrame((state) => {
     if (!points.current) return;
     const offset = portfolioScroll.progress;
-    points.current.rotation.y = state.clock.elapsedTime * 0.02;
-    points.current.position.z = offset * 4;
+    const warp = portfolioScroll.warping;
+    points.current.rotation.y = state.clock.elapsedTime * (0.02 + warp * 0.2);
+    points.current.position.z = offset * 4 + warp * 3.2;
   });
 
   return (
@@ -312,14 +313,14 @@ function WarpBurst({ color }: { color: string }) {
   const points = useRef<Points>(null);
   const geometry = useMemo(() => {
     const geo = new BufferGeometry();
-    const count = 90;
+    const count = 140;
     const arr = new Float32Array(count * 3);
     for (let i = 0; i < count; i += 1) {
       const angle = Math.random() * Math.PI * 2;
-      const radius = 0.2 + Math.random() * 6;
+      const radius = 0.15 + Math.random() * 7;
       arr[i * 3] = Math.cos(angle) * radius;
-      arr[i * 3 + 1] = (Math.random() - 0.5) * 4;
-      arr[i * 3 + 2] = -Math.random() * 12 - 1;
+      arr[i * 3 + 1] = (Math.random() - 0.5) * 5;
+      arr[i * 3 + 2] = -Math.random() * 16 - 0.5;
     }
     geo.setAttribute("position", new BufferAttribute(arr, 3));
     return geo;
@@ -328,15 +329,19 @@ function WarpBurst({ color }: { color: string }) {
   useFrame((state) => {
     if (!points.current) return;
     const offset = portfolioScroll.progress;
+    const warp = portfolioScroll.warping;
     const intensity = Math.sin(Math.min(offset, 1) * Math.PI);
-    points.current.position.z = offset * 10;
-    points.current.rotation.z = state.clock.elapsedTime * 0.08;
+    const boost = 1 + warp * 2.4;
+    points.current.position.z = offset * 10 + warp * 4.5;
+    points.current.rotation.z =
+      state.clock.elapsedTime * (0.08 + warp * 0.55);
+    points.current.scale.setScalar(1 + warp * 0.35);
     const mat = points.current.material as unknown as {
       opacity: number;
       size: number;
     };
-    mat.opacity = 0.15 + intensity * 0.55;
-    mat.size = 0.04 + intensity * 0.06;
+    mat.opacity = 0.12 + intensity * 0.45 + warp * 0.55;
+    mat.size = (0.04 + intensity * 0.06 + warp * 0.1) * boost;
   });
 
   return (
@@ -445,20 +450,28 @@ function RoadmapSpine({
 function CameraRig() {
   useFrame((state, delta) => {
     const offset = portfolioScroll.progress;
+    const warp = portfolioScroll.warping;
     const camera = state.camera;
+    const damp = 4 + warp * 6;
     camera.position.z = MathUtils.damp(
       camera.position.z,
-      5.5 - offset * 2.0,
-      4,
+      5.5 - offset * 2.0 - warp * 1.4,
+      damp,
       delta
     );
     camera.position.y = MathUtils.damp(
       camera.position.y,
-      0.15 + Math.sin(offset * Math.PI) * 0.12,
-      4,
+      0.15 + Math.sin(offset * Math.PI) * 0.12 + warp * 0.08,
+      damp,
       delta
     );
-    camera.lookAt(0, 0, -offset * 7.5);
+    camera.position.x = MathUtils.damp(
+      camera.position.x,
+      Math.sin(offset * Math.PI * 2) * 0.08 * (1 + warp),
+      damp,
+      delta
+    );
+    camera.lookAt(0, 0, -offset * 7.5 - warp * 2);
   });
 
   return null;

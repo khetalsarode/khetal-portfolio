@@ -71,8 +71,28 @@ export function Portfolio3DExperience() {
   const onJump = useCallback((pageIndex: number) => {
     const el = scrollerRef.current;
     if (!el) return;
-    const max = el.scrollHeight - el.clientHeight;
-    const top = (pageIndex / Math.max(1, totalPages - 1)) * max;
+    const ids = [
+      "intro",
+      "about",
+      "experience",
+      "projects",
+      "skills",
+      "education",
+      "voice",
+      "contact",
+    ];
+    const stage = el.querySelector<HTMLElement>(
+      `[data-stage="${ids[pageIndex] ?? ids[0]}"]`
+    );
+    if (!stage) return;
+    setActiveIndex(pageIndex);
+    const top = Math.max(
+      0,
+      el.scrollTop +
+        stage.getBoundingClientRect().top -
+        el.getBoundingClientRect().top -
+        8
+    );
     el.scrollTo({ top, behavior: "smooth" });
   }, []);
 
@@ -139,6 +159,7 @@ export function Portfolio3DExperience() {
             <ContentScroller
               onProgress={onProgress}
               scrollerRef={scrollerRef}
+              activeIndex={activeIndex}
             />
           </div>
           {isDesktop && activeIndex > 0 ? (
