@@ -422,8 +422,8 @@ html.light {
 @keyframes stage-reveal-in {
   from {
     opacity: 0;
-    transform: translate3d(0, 28px, 0) scale(0.985);
-    filter: blur(4px);
+    transform: translate3d(0, 18px, 0) scale(0.992);
+    filter: blur(1.5px);
   }
   to {
     opacity: 1;
@@ -434,15 +434,26 @@ html.light {
 
 @keyframes keyword-warp-rush {
   0% {
-    transform: translate3d(0, 0, 0) scale(0.85);
-    opacity: 0.15;
+    transform: translate3d(0, 0, 0) scale(0.96);
+    opacity: 0.08;
   }
-  45% {
-    opacity: 0.9;
+  40% {
+    opacity: 0.42;
   }
   100% {
-    transform: translate3d(var(--warp-x, 0), var(--warp-y, -18vh), 0) scale(1.35);
+    transform: translate3d(var(--warp-x, 0), var(--warp-y, -10vh), 0) scale(1.12);
     opacity: 0;
+  }
+}
+
+@keyframes type-caret-soft {
+  0%,
+  45% {
+    opacity: 0.7;
+  }
+  50%,
+  100% {
+    opacity: 0.15;
   }
 }
 
@@ -512,12 +523,12 @@ html.light {
 
 .stage-reveal {
   opacity: 0;
-  transform: translate3d(0, 28px, 0) scale(0.985);
-  filter: blur(4px);
+  transform: translate3d(0, 18px, 0) scale(0.992);
+  filter: blur(1.5px);
   transition:
-    opacity 480ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 480ms cubic-bezier(0.22, 1, 0.36, 1),
-    filter 480ms cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 720ms cubic-bezier(0.22, 1, 0.36, 1) 120ms,
+    transform 720ms cubic-bezier(0.22, 1, 0.36, 1) 120ms,
+    filter 720ms cubic-bezier(0.22, 1, 0.36, 1) 120ms;
   will-change: opacity, transform, filter;
 }
 
@@ -525,12 +536,13 @@ html.light {
   opacity: 1;
   transform: translate3d(0, 0, 0) scale(1);
   filter: blur(0);
-  animation: stage-reveal-in 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: stage-reveal-in 820ms cubic-bezier(0.22, 1, 0.36, 1) 140ms both;
 }
 
 .code-keywords-layer.is-warping .code-keyword {
-  animation: keyword-warp-rush 900ms ease-out both;
-  opacity: 0.95;
+  animation: keyword-warp-rush 1400ms ease-in-out both;
+  animation-delay: 220ms;
+  opacity: 0.55;
 }
 
 .terminal-cursor {
@@ -539,13 +551,13 @@ html.light {
 
 .type-caret {
   display: inline-block;
-  width: 0.55ch;
-  height: 1.05em;
-  margin-left: 0.08em;
+  width: 1.5px;
+  height: 0.9em;
+  margin-left: 0.12em;
   vertical-align: text-bottom;
-  background: color-mix(in oklab, var(--pf-accent, #d946ef) 85%, white);
-  box-shadow: 0 0 10px color-mix(in oklab, var(--pf-accent, #d946ef) 55%, transparent);
-  animation: terminal-blink 1s step-end infinite;
+  background: color-mix(in oklab, var(--pf-accent, #d946ef) 55%, transparent);
+  box-shadow: none;
+  animation: type-caret-soft 1.4s ease-in-out infinite;
 }
 
 .type-text {

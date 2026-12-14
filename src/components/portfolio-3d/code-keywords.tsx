@@ -135,7 +135,7 @@ export function CodeKeywords() {
 
     const tick = () => {
       tickWarp();
-      const next = portfolioScroll.warping > 0.42;
+      const next = portfolioScroll.warping > 0.28;
       if (next !== last) {
         last = next;
         setWarping(next);

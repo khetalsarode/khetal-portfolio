@@ -82,8 +82,8 @@ function Stage({
 
   useEffect(() => {
     if (!active) return;
-    // Wait for the section snap to settle, then reveal like the video
-    const timer = window.setTimeout(() => setVisible(true), 220);
+    // Wait for the section snap + warp delay, then reveal calmly
+    const timer = window.setTimeout(() => setVisible(true), 360);
     return () => window.clearTimeout(timer);
   }, [active]);
 
@@ -163,7 +163,8 @@ function RoadmapItem({
               text={meta}
               delay={typeDelay(index, 360, 160)}
               cps={40}
-              className="theme-soft text-xs font-medium"
+              caret={false}
+            className="theme-soft text-xs font-medium"
             />
           ) : null}
         </div>
@@ -173,6 +174,7 @@ function RoadmapItem({
             text={subtitle}
             delay={typeDelay(index, 420, 160)}
             cps={42}
+            caret={false}
             className="mt-1 text-sm font-medium text-fuchsia-700 dark:text-fuchsia-300"
           />
         ) : null}
@@ -182,6 +184,7 @@ function RoadmapItem({
             text={detail}
             delay={typeDelay(index, 480, 160)}
             cps={40}
+            caret={false}
             className="theme-faint mt-1 text-sm"
           />
         ) : null}
@@ -317,14 +320,8 @@ export function ContentScroller({
       portfolioScroll.lastProgress = progress;
       portfolioScroll.progress = progress;
       portfolioScroll.activeIndex = index;
-      if (delta > 0.004) {
-        portfolioScroll.warping = Math.min(
-          1,
-          Math.max(portfolioScroll.warping, delta * 22)
-        );
-        if (delta > 0.02) {
-          pulseWarp(720);
-        }
+      if (delta > 0.025) {
+        pulseWarp(1300, 260);
       }
       onProgress(progress, index);
     };
@@ -370,7 +367,7 @@ export function ContentScroller({
       if (next === activeIndexRef.current) return;
 
       locked = true;
-      pulseWarp(920);
+      pulseWarp(1400, 280);
       activeIndexRef.current = next;
       portfolioScroll.activeIndex = next;
       onProgress(next / Math.max(1, totalPages - 1), next);
@@ -416,7 +413,8 @@ export function ContentScroller({
               text={`< ${profile.firstName.toLowerCase()}_dev >`}
               delay={80}
               cps={36}
-              className="theme-soft font-mono text-xs"
+              caret={false}
+            className="theme-soft font-mono text-xs"
             />
             <TypeText
               as="h1"
@@ -430,14 +428,16 @@ export function ContentScroller({
               text={`I'm ${profile.name}.`}
               delay={780}
               cps={40}
-              className="theme-text mt-4 font-display text-xl font-semibold sm:text-2xl"
+              caret={false}
+            className="theme-text mt-4 font-display text-xl font-semibold sm:text-2xl"
             />
             <TypeText
               as="p"
               text={profile.tagline}
               delay={1100}
               cps={54}
-              className="theme-muted mt-3 max-w-xl text-sm leading-relaxed sm:text-base"
+              caret={false}
+            className="theme-muted mt-3 max-w-xl text-sm leading-relaxed sm:text-base"
             />
 
             <div className="theme-chip mt-5 inline-flex items-center gap-2 rounded-full border px-3 py-2">
@@ -471,7 +471,8 @@ export function ContentScroller({
               text="// scroll to enter the profile journey"
               delay={1600}
               cps={38}
-              className="theme-faint mt-6 font-mono text-[0.7rem]"
+              caret={false}
+            className="theme-faint mt-6 font-mono text-[0.7rem]"
             />
           </div>
 
@@ -488,10 +489,11 @@ export function ContentScroller({
             text="// ABOUT — THE HUMAN BEHIND THE CODE"
             delay={40}
             cps={40}
+            caret={false}
             className="theme-soft font-mono text-xs"
           />
           <h2 className="mt-3 font-display text-2xl font-semibold theme-text tracking-tight sm:text-3xl md:text-4xl">
-            <TypeText text="The Human " delay={180} cps={36} />
+            <TypeText text="The Human " delay={180} cps={36} caret={false} />
             <TypeText
               text="Behind The Code"
               delay={520}
@@ -500,7 +502,7 @@ export function ContentScroller({
             />
           </h2>
           <div className="mt-5 space-y-4 theme-muted text-sm leading-relaxed sm:text-base">
-            <TypeLines lines={profile.about} delay={900} gap={420} cps={58} />
+            <TypeLines lines={profile.about} delay={1100} gap={520} cps={48} />
           </div>
           <div className="mt-8 grid gap-3 sm:grid-cols-3">
             {profile.highlights.map((item, index) => (
@@ -513,14 +515,16 @@ export function ContentScroller({
                   text={item.value}
                   delay={typeDelay(index, 1600, 180)}
                   cps={28}
-                  className="font-display text-2xl theme-text font-semibold"
+                  caret={false}
+            className="font-display text-2xl theme-text font-semibold"
                 />
                 <TypeText
                   as="p"
                   text={item.label}
                   delay={typeDelay(index, 1750, 180)}
                   cps={36}
-                  className="mt-1 theme-soft text-xs"
+                  caret={false}
+            className="mt-1 theme-soft text-xs"
                 />
               </div>
             ))}
@@ -535,6 +539,7 @@ export function ContentScroller({
             text="// EXPERIENCE — CAREER ROADMAP"
             delay={40}
             cps={40}
+            caret={false}
             className="theme-soft font-mono text-xs"
           />
           <TypeText
@@ -553,6 +558,7 @@ export function ContentScroller({
             }
             delay={520}
             cps={48}
+            caret={false}
             className="mt-3 theme-soft text-sm"
           />
           {selectedSkill ? (
@@ -585,7 +591,7 @@ export function ContentScroller({
                           text={bullet}
                           delay={typeDelay(index, 640, 180) + bulletIndex * 220}
                           cps={56}
-                        />
+                        caret={false} />
                       </li>
                     ))}
                   </ul>
@@ -603,6 +609,7 @@ export function ContentScroller({
             text="// PROJECTS — SELECTED BUILDS"
             delay={40}
             cps={40}
+            caret={false}
             className="theme-soft font-mono text-xs"
           />
           <TypeText
@@ -621,6 +628,7 @@ export function ContentScroller({
             }
             delay={480}
             cps={48}
+            caret={false}
             className="mt-3 theme-soft text-sm"
           />
           {selectedSkill ? (
@@ -647,7 +655,8 @@ export function ContentScroller({
                     text={project.description}
                     delay={typeDelay(index, 620, 180)}
                     cps={56}
-                    className="mt-2 theme-muted text-sm leading-relaxed"
+                    caret={false}
+            className="mt-2 theme-muted text-sm leading-relaxed"
                   />
                   {"caseStudy" in project && project.caseStudy ? (
                     <div className="mt-4 space-y-3 border-t border-purple-300/15 pt-4">
@@ -664,14 +673,16 @@ export function ContentScroller({
                             text={label}
                             delay={typeDelay(index, 780, 180) + caseIndex * 260}
                             cps={34}
-                            className="font-mono text-[0.65rem] tracking-[0.12em] text-fuchsia-700/90 dark:text-fuchsia-300/90 uppercase"
+                            caret={false}
+            className="font-mono text-[0.65rem] tracking-[0.12em] text-fuchsia-700/90 dark:text-fuchsia-300/90 uppercase"
                           />
                           <TypeText
                             as="p"
                             text={text}
                             delay={typeDelay(index, 860, 180) + caseIndex * 260}
                             cps={56}
-                            className="mt-1 theme-muted text-sm leading-relaxed"
+                            caret={false}
+            className="mt-1 theme-muted text-sm leading-relaxed"
                           />
                         </div>
                       ))}
@@ -716,6 +727,7 @@ export function ContentScroller({
             text="// SKILLS — CAPABILITY MAP"
             delay={40}
             cps={40}
+            caret={false}
             className="theme-soft font-mono text-xs"
           />
           <TypeText
@@ -730,6 +742,7 @@ export function ContentScroller({
             text="Click a skill to filter related projects and experience."
             delay={480}
             cps={48}
+            caret={false}
             className="mt-3 theme-soft text-sm"
           />
           {selectedSkill ? (
@@ -784,6 +797,7 @@ export function ContentScroller({
             text="// EDUCATION — LEARNING ROADMAP"
             delay={40}
             cps={40}
+            caret={false}
             className="theme-soft font-mono text-xs"
           />
           <TypeText
@@ -829,6 +843,7 @@ export function ContentScroller({
             text="// VOICE — RECOMMENDATIONS"
             delay={40}
             cps={40}
+            caret={false}
             className="theme-soft font-mono text-xs"
           />
           <TypeText
@@ -852,7 +867,8 @@ export function ContentScroller({
                   text={`“${item.quote}”`}
                   delay={typeDelay(index, 620, 220)}
                   cps={54}
-                  className="mt-3 theme-muted text-sm leading-relaxed italic"
+                  caret={false}
+            className="mt-3 theme-muted text-sm leading-relaxed italic"
                 />
               </RoadmapItem>
             ))}
@@ -867,6 +883,7 @@ export function ContentScroller({
             text="// CONTACT — NEXT STEP"
             delay={40}
             cps={40}
+            caret={false}
             className="theme-soft font-mono text-xs"
           />
           <TypeText
@@ -882,21 +899,24 @@ export function ContentScroller({
               text={profile.availability.status}
               delay={480}
               cps={40}
-              className="text-sm font-medium theme-accent-label"
+              caret={false}
+            className="text-sm font-medium theme-accent-label"
             />
             <TypeText
               as="p"
               text={`Focus: ${profile.availability.focus.join(" · ")} · ${profile.availability.preference}`}
               delay={720}
               cps={48}
-              className="mt-1 theme-muted text-sm"
+              caret={false}
+            className="mt-1 theme-muted text-sm"
             />
             <TypeText
               as="p"
               text={profile.availability.note}
               delay={980}
               cps={52}
-              className="mt-2 theme-soft text-sm leading-relaxed"
+              caret={false}
+            className="mt-2 theme-soft text-sm leading-relaxed"
             />
           </div>
           <div className="mt-6 grid grid-cols-1 gap-2.5 sm:mt-8 sm:grid-cols-2 sm:gap-3 lg:flex lg:flex-wrap">

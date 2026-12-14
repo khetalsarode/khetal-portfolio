@@ -292,8 +292,8 @@ function CodeDust({ color }: { color: string }) {
     if (!points.current) return;
     const offset = portfolioScroll.progress;
     const warp = portfolioScroll.warping;
-    points.current.rotation.y = state.clock.elapsedTime * (0.02 + warp * 0.2);
-    points.current.position.z = offset * 4 + warp * 3.2;
+    points.current.rotation.y = state.clock.elapsedTime * (0.015 + warp * 0.06);
+    points.current.position.z = offset * 3.2 + warp * 1.1;
   });
 
   return (
@@ -313,14 +313,14 @@ function WarpBurst({ color }: { color: string }) {
   const points = useRef<Points>(null);
   const geometry = useMemo(() => {
     const geo = new BufferGeometry();
-    const count = 140;
+    const count = 64;
     const arr = new Float32Array(count * 3);
     for (let i = 0; i < count; i += 1) {
       const angle = Math.random() * Math.PI * 2;
-      const radius = 0.15 + Math.random() * 7;
+      const radius = 0.4 + Math.random() * 5.5;
       arr[i * 3] = Math.cos(angle) * radius;
-      arr[i * 3 + 1] = (Math.random() - 0.5) * 5;
-      arr[i * 3 + 2] = -Math.random() * 16 - 0.5;
+      arr[i * 3 + 1] = (Math.random() - 0.5) * 3.5;
+      arr[i * 3 + 2] = -Math.random() * 14 - 1;
     }
     geo.setAttribute("position", new BufferAttribute(arr, 3));
     return geo;
@@ -331,26 +331,25 @@ function WarpBurst({ color }: { color: string }) {
     const offset = portfolioScroll.progress;
     const warp = portfolioScroll.warping;
     const intensity = Math.sin(Math.min(offset, 1) * Math.PI);
-    const boost = 1 + warp * 2.4;
-    points.current.position.z = offset * 10 + warp * 4.5;
+    points.current.position.z = offset * 8 + warp * 1.6;
     points.current.rotation.z =
-      state.clock.elapsedTime * (0.08 + warp * 0.55);
-    points.current.scale.setScalar(1 + warp * 0.35);
+      state.clock.elapsedTime * (0.05 + warp * 0.12);
+    points.current.scale.setScalar(1 + warp * 0.12);
     const mat = points.current.material as unknown as {
       opacity: number;
       size: number;
     };
-    mat.opacity = 0.12 + intensity * 0.45 + warp * 0.55;
-    mat.size = (0.04 + intensity * 0.06 + warp * 0.1) * boost;
+    mat.opacity = 0.08 + intensity * 0.18 + warp * 0.22;
+    mat.size = 0.028 + intensity * 0.02 + warp * 0.03;
   });
 
   return (
     <points ref={points} geometry={geometry}>
       <pointsMaterial
-        size={0.05}
+        size={0.03}
         color={color}
         transparent
-        opacity={0.35}
+        opacity={0.2}
         depthWrite={false}
       />
     </points>
@@ -452,26 +451,26 @@ function CameraRig() {
     const offset = portfolioScroll.progress;
     const warp = portfolioScroll.warping;
     const camera = state.camera;
-    const damp = 4 + warp * 6;
+    const damp = 3.2 + warp * 1.4;
     camera.position.z = MathUtils.damp(
       camera.position.z,
-      5.5 - offset * 2.0 - warp * 1.4,
+      5.5 - offset * 2.0 - warp * 0.45,
       damp,
       delta
     );
     camera.position.y = MathUtils.damp(
       camera.position.y,
-      0.15 + Math.sin(offset * Math.PI) * 0.12 + warp * 0.08,
+      0.15 + Math.sin(offset * Math.PI) * 0.1 + warp * 0.03,
       damp,
       delta
     );
     camera.position.x = MathUtils.damp(
       camera.position.x,
-      Math.sin(offset * Math.PI * 2) * 0.08 * (1 + warp),
+      Math.sin(offset * Math.PI * 2) * 0.04 * (1 + warp * 0.5),
       damp,
       delta
     );
-    camera.lookAt(0, 0, -offset * 7.5 - warp * 2);
+    camera.lookAt(0, 0, -offset * 7.5 - warp * 0.6);
   });
 
   return null;

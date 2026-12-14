@@ -170,6 +170,7 @@ export function TypeLines({
           className={className}
           delay={delay + index * gap}
           cps={cps}
+          caret={false}
         />
       ))}
     </>
