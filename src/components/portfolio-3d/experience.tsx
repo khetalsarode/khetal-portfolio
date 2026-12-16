@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { CodeKeywords } from "@/components/portfolio-3d/code-keywords";
 import { ContentScroller } from "@/components/portfolio-3d/content-scroller";
+import { DevTerminal } from "@/components/portfolio-3d/dev-terminal";
 import { Hud } from "@/components/portfolio-3d/hud";
 import { ProfileLoader } from "@/components/portfolio-3d/profile-loader";
 import {
@@ -28,6 +29,7 @@ export function Portfolio3DExperience() {
   const [ready, setReady] = useState(false);
   const [mountScene, setMountScene] = useState(false);
   const [brandReady, setBrandReady] = useState(false);
+  const [terminalOpen, setTerminalOpen] = useState(false);
   const scrollerRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -86,14 +88,25 @@ export function Portfolio3DExperience() {
     );
     if (!stage) return;
     setActiveIndex(pageIndex);
-    const top = Math.max(
-      0,
-      el.scrollTop +
-        stage.getBoundingClientRect().top -
-        el.getBoundingClientRect().top -
-        8
-    );
-    el.scrollTo({ top, behavior: "smooth" });
+    const to = Math.max(0, stage.offsetTop);
+    const from = el.scrollTop;
+    el.style.scrollSnapType = "none";
+    el.classList.remove("scroll-smooth");
+    const duration = 620;
+    const start = performance.now();
+    const ease = (t: number) => 1 - Math.pow(1 - t, 3);
+    const step = (now: number) => {
+      const t = Math.min(1, (now - start) / duration);
+      el.scrollTop = from + (to - from) * ease(t);
+      if (t < 1) {
+        window.requestAnimationFrame(step);
+        return;
+      }
+      el.scrollTop = to;
+      el.classList.add("scroll-smooth");
+      el.style.scrollSnapType = "y proximity";
+    };
+    window.requestAnimationFrame(step);
   }, []);
 
   const onBrandComplete = useCallback(() => {
@@ -138,6 +151,7 @@ export function Portfolio3DExperience() {
         activeIndex={activeIndex}
         onJump={onJump}
         brandReady={brandReady}
+        onOpenTerminal={() => setTerminalOpen(true)}
       />
       <StageSpine activeIndex={activeIndex} onJump={onJump} />
 
@@ -171,6 +185,12 @@ export function Portfolio3DExperience() {
       </div>
 
       {!isDesktop ? <MobileAnalysisSheet activeIndex={activeIndex} /> : null}
+      <DevTerminal
+        onJump={onJump}
+        brandReady={brandReady}
+        open={terminalOpen}
+        onOpenChange={setTerminalOpen}
+      />
     </div>
   );
 }

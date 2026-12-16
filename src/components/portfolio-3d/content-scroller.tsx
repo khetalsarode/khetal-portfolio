@@ -468,11 +468,11 @@ export function ContentScroller({
             </div>
             <TypeText
               as="p"
-              text="// scroll to enter the profile journey"
+              text="// scroll · or open _ terminal (` / help)"
               delay={1600}
               cps={38}
               caret={false}
-            className="theme-faint mt-6 font-mono text-[0.7rem]"
+              className="theme-faint mt-6 font-mono text-[0.7rem]"
             />
           </div>
 

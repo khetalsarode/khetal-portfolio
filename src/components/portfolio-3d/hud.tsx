@@ -1,6 +1,6 @@
 "use client";
 
-import { Moon, Sun } from "lucide-react";
+import { Moon, Sun, TerminalSquare } from "lucide-react";
 import { useEffect, useState } from "react";
 import { KsLogo } from "@/components/ks-logo";
 import { profile, stages, totalPages } from "@/components/portfolio-3d/sections-data";
@@ -11,9 +11,15 @@ type HudProps = {
   onJump: (pageIndex: number) => void;
   activeIndex: number;
   brandReady?: boolean;
+  onOpenTerminal?: () => void;
 };
 
-export function Hud({ onJump, activeIndex, brandReady = true }: HudProps) {
+export function Hud({
+  onJump,
+  activeIndex,
+  brandReady = true,
+  onOpenTerminal,
+}: HudProps) {
   const [open, setOpen] = useState(false);
   const { theme, toggleTheme } = useTheme();
 
@@ -60,6 +66,17 @@ export function Hud({ onJump, activeIndex, brandReady = true }: HudProps) {
             </nav>
 
             <div className="flex items-center gap-2">
+              {onOpenTerminal ? (
+                <button
+                  type="button"
+                  onClick={onOpenTerminal}
+                  className="inline-flex size-8 items-center justify-center rounded-full border border-[var(--pf-border)] bg-purple-500/5 text-[var(--pf-text)] transition hover:bg-purple-500/15"
+                  aria-label="Open developer terminal"
+                  title="Terminal (`)"
+                >
+                  <TerminalSquare className="size-3.5" aria-hidden />
+                </button>
+              ) : null}
               <button
                 type="button"
                 onClick={toggleTheme}
