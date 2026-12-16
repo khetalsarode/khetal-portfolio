@@ -587,7 +587,12 @@ html.light {
   will-change: transform;
 }
 
+.code-keyword-anchor {
+  display: inline-block;
+}
+
 .code-keyword {
+  display: inline-block;
   letter-spacing: 0.02em;
   white-space: nowrap;
   user-select: none;
@@ -698,5 +703,10 @@ html.light {
 
   .code-keyword {
     opacity: 0.55;
+  }
+
+  .code-keyword-anchor {
+    transform: none !important;
+    transition: none !important;
   }
 }
