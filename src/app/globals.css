@@ -472,6 +472,95 @@ html.light {
 
 .hero-orbit-stage {
   isolation: isolate;
+  perspective: 900px;
+}
+
+.hero-orbit-ring {
+  border-radius: 9999px;
+  border: 1.5px solid color-mix(in oklab, var(--pf-cyan, #22d3ee) 55%, transparent);
+  box-shadow:
+    0 0 18px color-mix(in oklab, var(--pf-cyan, #22d3ee) 28%, transparent),
+    inset 0 0 18px color-mix(in oklab, var(--pf-cyan, #22d3ee) 12%, transparent);
+  transform-style: preserve-3d;
+}
+
+.hero-orbit-ring-a {
+  border-color: color-mix(in oklab, #22d3ee 65%, transparent);
+  animation: hero-ring-spin-a 18s linear infinite;
+}
+
+.hero-orbit-ring-b {
+  border-color: color-mix(in oklab, #e879f9 55%, transparent);
+  box-shadow:
+    0 0 16px color-mix(in oklab, #e879f9 22%, transparent),
+    inset 0 0 14px color-mix(in oklab, #e879f9 10%, transparent);
+  animation: hero-ring-spin-b 26s linear infinite reverse;
+}
+
+.hero-orbit-ring-c {
+  border-color: color-mix(in oklab, #a855f7 50%, transparent);
+  animation: hero-ring-spin-c 22s linear infinite;
+}
+
+.hero-photo-glow::after {
+  content: "";
+  position: absolute;
+  inset: -10%;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    color-mix(in oklab, #a855f7 35%, transparent),
+    transparent 70%
+  );
+  z-index: -1;
+  filter: blur(8px);
+}
+
+.hero-float-card {
+  animation: hero-float-card 7s ease-in-out infinite;
+}
+
+.about-photo-card {
+  animation: stage-aside-in 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes hero-ring-spin-a {
+  from {
+    transform: rotateX(68deg) rotateZ(0deg);
+  }
+  to {
+    transform: rotateX(68deg) rotateZ(360deg);
+  }
+}
+
+@keyframes hero-ring-spin-b {
+  from {
+    transform: rotateX(62deg) rotateY(-12deg) rotateZ(0deg);
+  }
+  to {
+    transform: rotateX(62deg) rotateY(-12deg) rotateZ(360deg);
+  }
+}
+
+@keyframes hero-ring-spin-c {
+  from {
+    transform: rotateX(74deg) rotateY(10deg) rotateZ(0deg);
+  }
+  to {
+    transform: rotateX(74deg) rotateY(10deg) rotateZ(360deg);
+  }
+}
+
+@keyframes hero-float-card {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.92;
+  }
+  50% {
+    transform: translateY(-8px);
+    opacity: 1;
+  }
 }
 
 .tech-orbit {
@@ -574,6 +663,11 @@ html.light {
   .metric-bar,
   .tech-orbit,
   .tech-orbit-counter,
+  .hero-orbit-ring-a,
+  .hero-orbit-ring-b,
+  .hero-orbit-ring-c,
+  .hero-float-card,
+  .about-photo-card,
   .role-cycle-item,
   .terminal-cursor,
   .project-visual,

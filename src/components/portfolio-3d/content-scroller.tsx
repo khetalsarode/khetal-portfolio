@@ -416,13 +416,15 @@ export function ContentScroller({
               caret={false}
             className="theme-soft font-mono text-xs"
             />
-            <TypeText
-              as="h1"
-              text="HELLO, WORLD!"
-              delay={220}
-              cps={32}
-              className="text-chromatic theme-text mt-4 font-display text-[clamp(2.6rem,9vw,5.2rem)] leading-[0.95] font-semibold tracking-[-0.045em]"
-            />
+            <h1 className="theme-text mt-4 font-display text-[clamp(2.6rem,9vw,5.2rem)] leading-[0.95] font-semibold tracking-[-0.045em]">
+              <TypeText text="HELLO, " delay={220} cps={32} className="text-chromatic" />
+              <TypeText
+                text="WORLD!"
+                delay={520}
+                cps={32}
+                className="bg-gradient-to-r from-fuchsia-500 via-purple-400 to-cyan-400 bg-clip-text text-transparent"
+              />
+            </h1>
             <TypeText
               as="p"
               text={`I'm ${profile.name}.`}
@@ -501,9 +503,31 @@ export function ContentScroller({
               className="bg-gradient-to-r from-fuchsia-700 to-cyan-700 bg-clip-text text-transparent dark:from-fuchsia-300 dark:to-cyan-300"
             />
           </h2>
-          <div className="mt-5 space-y-4 theme-muted text-sm leading-relaxed sm:text-base">
-            <TypeLines lines={profile.about} delay={1100} gap={520} cps={48} />
+
+          <div className="mt-6 grid items-start gap-6 md:grid-cols-[minmax(11rem,0.85fr)_minmax(0,1.35fr)] md:gap-8">
+            <div className="about-photo-card relative mx-auto w-full max-w-[15rem] overflow-hidden rounded-2xl border border-purple-400/30 shadow-[var(--pf-panel-shadow)] md:mx-0 md:max-w-none">
+              <img
+                src="/profile-about.jpg"
+                alt="Khetal Sarode"
+                width={720}
+                height={900}
+                className="aspect-[4/5] w-full object-cover object-[50%_12%]"
+                decoding="async"
+              />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[color-mix(in_oklab,var(--pf-bg)_75%,transparent)] via-transparent to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 p-3">
+                <p className="font-mono text-[0.65rem] text-fuchsia-200">
+                  {profile.name}
+                </p>
+                <p className="theme-soft text-[0.7rem]">{profile.title}</p>
+              </div>
+            </div>
+
+            <div className="space-y-4 theme-muted text-sm leading-relaxed sm:text-base">
+              <TypeLines lines={profile.about} delay={900} gap={480} cps={48} />
+            </div>
           </div>
+
           <div className="mt-8 grid gap-3 sm:grid-cols-3">
             {profile.highlights.map((item, index) => (
               <div
@@ -516,7 +540,7 @@ export function ContentScroller({
                   delay={typeDelay(index, 1600, 180)}
                   cps={28}
                   caret={false}
-            className="font-display text-2xl theme-text font-semibold"
+                  className="font-display text-2xl theme-text font-semibold"
                 />
                 <TypeText
                   as="p"
@@ -524,7 +548,7 @@ export function ContentScroller({
                   delay={typeDelay(index, 1750, 180)}
                   cps={36}
                   caret={false}
-            className="mt-1 theme-soft text-xs"
+                  className="mt-1 theme-soft text-xs"
                 />
               </div>
             ))}
