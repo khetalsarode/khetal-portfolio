@@ -182,9 +182,9 @@ export function CodeKeywords() {
         const my = mouse.current.y;
         const active = mouse.current.active;
         // Axima-like void (~120px) that follows the cursor
-        const radius = Math.min(160, Math.min(ww, wh) * 0.24);
-        const parallaxX = active ? (0.5 - mx / ww) * 22 : 0;
-        const parallaxY = active ? (0.5 - my / wh) * 14 : 0;
+        const radius = Math.min(120, Math.min(ww, wh) * 0.18);
+        const parallaxX = active ? (0.5 - mx / ww) * 12 : 0;
+        const parallaxY = active ? (0.5 - my / wh) * 8 : 0;
 
         KEYWORDS.forEach((item, index) => {
           const el = nodeRefs.current[index];
@@ -202,7 +202,7 @@ export function CodeKeywords() {
             const dist = Math.hypot(dx, dy) || 0.0001;
             if (dist < radius) {
               const force =
-                Math.pow(1 - dist / radius, 1.1) * (95 + item.depth * 35);
+                Math.pow(1 - dist / radius, 1.15) * (48 + item.depth * 18);
               targetX += (dx / dist) * force;
               targetY += (dy / dist) * force;
             }
@@ -248,7 +248,7 @@ export function CodeKeywords() {
           style={{
             top: `${item.topPct}%`,
             left: `${item.leftPct}%`,
-            opacity: 0.38 + item.depth * 0.3,
+            opacity: 0.14 + item.depth * 0.12,
           }}
           data-keyword={item.text}
         >

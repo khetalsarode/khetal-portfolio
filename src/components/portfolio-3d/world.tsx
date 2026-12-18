@@ -339,8 +339,8 @@ function WarpBurst({ color }: { color: string }) {
       opacity: number;
       size: number;
     };
-    mat.opacity = 0.08 + intensity * 0.18 + warp * 0.22;
-    mat.size = 0.028 + intensity * 0.02 + warp * 0.03;
+    mat.opacity = 0.04 + intensity * 0.1 + warp * 0.12;
+    mat.size = 0.022 + intensity * 0.015 + warp * 0.02;
   });
 
   return (
@@ -489,14 +489,14 @@ function ThemeSync() {
     <>
       <color attach="background" args={[palette.scene]} />
       <fog attach="fog" args={[palette.scene, 7, 26]} />
-      <ambientLight intensity={palette.scene.startsWith("#f") || palette.scene.startsWith("#e") ? 0.75 : 0.45} />
+      <ambientLight intensity={palette.scene.startsWith("#f") || palette.scene.startsWith("#e") ? 0.7 : 0.38} />
       <directionalLight
         position={[4, 6, 2]}
-        intensity={palette.scene.startsWith("#f") || palette.scene.startsWith("#e") ? 1.05 : 0.85}
+        intensity={palette.scene.startsWith("#f") || palette.scene.startsWith("#e") ? 0.9 : 0.65}
         color={palette.scene.startsWith("#f") || palette.scene.startsWith("#e") ? "#ffffff" : "#f5f3ff"}
       />
-      <pointLight position={[-3, 2, 2]} intensity={1.1} color={palette.core} />
-      <pointLight position={[3, -1, -2]} intensity={0.7} color={palette.cyan} />
+      <pointLight position={[-3, 2, 2]} intensity={0.7} color={palette.core} />
+      <pointLight position={[3, -1, -2]} intensity={0.4} color={palette.cyan} />
     </>
   );
 }

@@ -141,8 +141,12 @@ export function Portfolio3DExperience() {
   return (
     <div className="theme-shell relative h-svh w-full overflow-hidden">
       <div className="theme-veil pointer-events-none absolute inset-0 z-0">
-        {mountScene ? <SceneCanvas isDesktop={isDesktop} /> : null}
-        {brandReady ? <CodeKeywords /> : null}
+        <div className="scene-atmosphere absolute inset-0">
+          {mountScene ? <SceneCanvas isDesktop={isDesktop} /> : null}
+          {brandReady ? <CodeKeywords /> : null}
+        </div>
+        {/* Soft reading scrim so copy stays above the motion */}
+        <div className="scene-reading-scrim absolute inset-0" aria-hidden />
       </div>
 
       {!brandReady ? <ProfileLoader onComplete={onBrandComplete} /> : null}

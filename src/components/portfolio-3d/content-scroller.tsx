@@ -407,7 +407,7 @@ export function ContentScroller({
     >
       <Stage id="intro" active={activeIndex === 0}>
         <div className="grid h-full items-center gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,0.95fr)] lg:gap-10 xl:gap-14">
-          <div className="relative z-20 max-w-2xl rounded-2xl bg-[color-mix(in_oklab,var(--pf-bg)_72%,transparent)] p-1 sm:p-0 sm:bg-transparent">
+          <div className="relative z-20 max-w-2xl rounded-2xl bg-[color-mix(in_oklab,var(--pf-bg)_82%,transparent)] p-3 sm:bg-[color-mix(in_oklab,var(--pf-bg)_55%,transparent)] sm:p-4 sm:backdrop-blur-md">
             <TypeText
               as="p"
               text={`< ${profile.firstName.toLowerCase()}_dev >`}
