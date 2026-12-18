@@ -12,6 +12,12 @@ import {
   pulseWarp,
 } from "@/components/portfolio-3d/scroll-store";
 import {
+  isStageScrollAnimating,
+  nearestStageIndex,
+  scrollToStage,
+  stageScrollTargetIndex,
+} from "@/components/portfolio-3d/scroll-to-stage";
+import {
   StageTypingProvider,
   TypeLines,
   TypeText,
@@ -20,17 +26,6 @@ import {
 import { cn } from "cn";
 
 const ROLES = ["Python Developer", "Full-stack Developer", "Data Engineer"] as const;
-
-const STAGE_DOM_IDS = [
-  "intro",
-  "about",
-  "experience",
-  "projects",
-  "skills",
-  "education",
-  "voice",
-  "contact",
-] as const;
 
 function Panel({
   children,
@@ -42,7 +37,7 @@ function Panel({
   return (
     <div
       className={cn(
-        "theme-panel panel-scroll h-full max-h-[calc(100svh-9.5rem)] w-full overflow-y-auto rounded-2xl border p-4 backdrop-blur-xl sm:max-h-[calc(100svh-8rem)] sm:p-6 md:p-8 lg:max-h-none lg:p-8",
+        "theme-panel panel-scroll h-full max-h-[calc(100svh-9.5rem)] w-full overflow-y-auto overscroll-contain rounded-2xl border p-4 backdrop-blur-xl sm:max-h-[calc(100svh-8rem)] sm:p-6 md:p-8 lg:max-h-[calc(100svh-7.5rem)] lg:p-8",
         className
       )}
     >
@@ -260,33 +255,10 @@ export function ContentScroller({
     return () => window.clearInterval(id);
   }, []);
 
-  const jumpTo = (pageIndex: number) => {
+  const jumpTo = (pageIndex: number, settleMs = 50) => {
     const el = scrollerRef.current ?? localRef.current;
     if (!el) return;
-    const targetId = STAGE_DOM_IDS[pageIndex] ?? STAGE_DOM_IDS[0];
-    const stage = el.querySelector<HTMLElement>(`[data-stage="${targetId}"]`);
-    if (!stage) return;
-    const to = Math.max(0, stage.offsetTop);
-    const from = el.scrollTop;
-    el.style.scrollSnapType = "none";
-    el.classList.remove("scroll-smooth");
-
-    const duration = 620;
-    const start = performance.now();
-    const ease = (t: number) => 1 - Math.pow(1 - t, 3);
-
-    const step = (now: number) => {
-      const t = Math.min(1, (now - start) / duration);
-      el.scrollTop = from + (to - from) * ease(t);
-      if (t < 1) {
-        window.requestAnimationFrame(step);
-        return;
-      }
-      el.scrollTop = to;
-      el.classList.add("scroll-smooth");
-      el.style.scrollSnapType = "y proximity";
-    };
-    window.requestAnimationFrame(step);
+    scrollToStage(el, pageIndex, { settleMs });
   };
   const jumpToRef = useRef(jumpTo);
   jumpToRef.current = jumpTo;
@@ -295,32 +267,18 @@ export function ContentScroller({
     const el = localRef.current;
     if (!el) return;
 
-    const nearestIndex = () => {
-      const stages = STAGE_DOM_IDS.map((id) =>
-        el.querySelector<HTMLElement>(`[data-stage="${id}"]`)
-      );
-      let best = 0;
-      let bestDist = Number.POSITIVE_INFINITY;
-      stages.forEach((stage, index) => {
-        if (!stage) return;
-        const dist = Math.abs(stage.offsetTop - el.scrollTop);
-        if (dist < bestDist) {
-          bestDist = dist;
-          best = index;
-        }
-      });
-      return best;
-    };
-
     const handle = () => {
       const max = Math.max(1, el.scrollHeight - el.clientHeight);
       const progress = Math.min(1, Math.max(0, el.scrollTop / max));
-      const index = nearestIndex();
+      // Don't let mid-animation proximity reset the active stage
+      const index = isStageScrollAnimating()
+        ? stageScrollTargetIndex()
+        : nearestStageIndex(el);
       const delta = Math.abs(progress - portfolioScroll.lastProgress);
       portfolioScroll.lastProgress = progress;
       portfolioScroll.progress = progress;
       portfolioScroll.activeIndex = index;
-      if (delta > 0.025) {
+      if (delta > 0.025 && !isStageScrollAnimating()) {
         pulseWarp(1300, 260);
       }
       onProgress(progress, index);
@@ -331,15 +289,21 @@ export function ContentScroller({
     return () => el.removeEventListener("scroll", handle);
   }, [onProgress]);
 
-  // Video-like: one scroll gesture advances one full section; content then reveals
+  // One gesture → one section; panels keep their own scroll until edges
   useEffect(() => {
     const el = localRef.current;
     if (!el) return;
 
     let locked = false;
     let unlockTimer = 0;
+    let wheelBudget = 0;
+    let wheelResetTimer = 0;
+    let touchStartY = 0;
+    let touchStartX = 0;
 
     const canLeavePanel = (panel: HTMLElement, deltaY: number) => {
+      const overflow = panel.scrollHeight - panel.clientHeight > 4;
+      if (!overflow) return true;
       const atTop = panel.scrollTop <= 1;
       const atBottom =
         panel.scrollTop + panel.clientHeight >= panel.scrollHeight - 2;
@@ -347,46 +311,135 @@ export function ContentScroller({
       return atTop;
     };
 
-    const onWheel = (event: WheelEvent) => {
-      if (Math.abs(event.deltaY) < 8) return;
+    const go = (dir: 1 | -1) => {
+      if (locked) return false;
+      const from = activeIndexRef.current;
+      const next = Math.min(totalPages - 1, Math.max(0, from + dir));
+      if (next === from) return false;
 
-      const target = event.target as HTMLElement | null;
-      const panel = target?.closest(".panel-scroll") as HTMLElement | null;
-      if (panel && !canLeavePanel(panel, event.deltaY)) {
-        return;
-      }
-
-      event.preventDefault();
-      if (locked) return;
-
-      const dir = event.deltaY > 0 ? 1 : -1;
-      const next = Math.min(
-        totalPages - 1,
-        Math.max(0, activeIndexRef.current + dir)
-      );
-      if (next === activeIndexRef.current) return;
+      // Intro toggles the aside grid — give layout time before measuring
+      const settleMs = from === 0 || next === 0 ? 140 : 70;
 
       locked = true;
-      pulseWarp(1400, 280);
+      pulseWarp(1200, 240);
       activeIndexRef.current = next;
       portfolioScroll.activeIndex = next;
       onProgress(next / Math.max(1, totalPages - 1), next);
-      // Wait for aside/layout reflow (intro ↔ content grid) before measuring
-      window.requestAnimationFrame(() => {
-        window.requestAnimationFrame(() => {
-          jumpToRef.current(next);
-        });
-      });
+      jumpToRef.current(next, settleMs);
       window.clearTimeout(unlockTimer);
       unlockTimer = window.setTimeout(() => {
         locked = false;
-      }, 820);
+        wheelBudget = 0;
+      }, 1050);
+      return true;
     };
 
+    const onWheel = (event: WheelEvent) => {
+      const target = event.target as HTMLElement | null;
+      const panel = target?.closest(".panel-scroll") as HTMLElement | null;
+      const deltaY = event.deltaY;
+
+      if (panel && !canLeavePanel(panel, deltaY)) {
+        // Let the panel scroll its own content
+        return;
+      }
+
+      // Always take over outer scroll so trackpads don't land mid-section
+      event.preventDefault();
+      if (locked) return;
+
+      wheelBudget += deltaY;
+      window.clearTimeout(wheelResetTimer);
+      wheelResetTimer = window.setTimeout(() => {
+        wheelBudget = 0;
+      }, 180);
+
+      // Require a clear gesture before advancing (trackpad + mouse)
+      if (Math.abs(wheelBudget) < 40) return;
+      const dir = wheelBudget > 0 ? 1 : -1;
+      wheelBudget = 0;
+      go(dir);
+    };
+
+    const onTouchStart = (event: TouchEvent) => {
+      if (event.touches.length !== 1) return;
+      touchStartY = event.touches[0].clientY;
+      touchStartX = event.touches[0].clientX;
+    };
+
+    const onTouchEnd = (event: TouchEvent) => {
+      if (locked) return;
+      const touch = event.changedTouches[0];
+      if (!touch) return;
+      const dy = touchStartY - touch.clientY;
+      const dx = touchStartX - touch.clientX;
+      if (Math.abs(dy) < 56 || Math.abs(dy) < Math.abs(dx) * 1.2) return;
+
+      const target = event.target as HTMLElement | null;
+      const panel = target?.closest(".panel-scroll") as HTMLElement | null;
+      if (panel && !canLeavePanel(panel, dy)) return;
+
+      go(dy > 0 ? 1 : -1);
+    };
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      const tag = (event.target as HTMLElement | null)?.tagName?.toLowerCase();
+      if (tag === "input" || tag === "textarea") return;
+
+      let dir: 1 | -1 | 0 = 0;
+      if (
+        event.key === "ArrowDown" ||
+        event.key === "PageDown" ||
+        event.key === " "
+      ) {
+        dir = 1;
+      } else if (event.key === "ArrowUp" || event.key === "PageUp") {
+        dir = -1;
+      } else if (event.key === "Home") {
+        event.preventDefault();
+        if (locked) return;
+        locked = true;
+        activeIndexRef.current = 0;
+        onProgress(0, 0);
+        jumpToRef.current(0, 140);
+        window.clearTimeout(unlockTimer);
+        unlockTimer = window.setTimeout(() => {
+          locked = false;
+          wheelBudget = 0;
+        }, 1050);
+        return;
+      } else if (event.key === "End") {
+        event.preventDefault();
+        if (locked) return;
+        locked = true;
+        const last = totalPages - 1;
+        activeIndexRef.current = last;
+        onProgress(1, last);
+        jumpToRef.current(last, 140);
+        window.clearTimeout(unlockTimer);
+        unlockTimer = window.setTimeout(() => {
+          locked = false;
+          wheelBudget = 0;
+        }, 1050);
+        return;
+      }
+      if (!dir) return;
+      event.preventDefault();
+      go(dir);
+    };
+
+    el.tabIndex = 0;
     el.addEventListener("wheel", onWheel, { passive: false });
+    el.addEventListener("touchstart", onTouchStart, { passive: true });
+    el.addEventListener("touchend", onTouchEnd, { passive: true });
+    el.addEventListener("keydown", onKeyDown);
     return () => {
       el.removeEventListener("wheel", onWheel);
+      el.removeEventListener("touchstart", onTouchStart);
+      el.removeEventListener("touchend", onTouchEnd);
+      el.removeEventListener("keydown", onKeyDown);
       window.clearTimeout(unlockTimer);
+      window.clearTimeout(wheelResetTimer);
     };
   }, [onProgress]);
 

@@ -12,7 +12,8 @@ import {
   StageAside,
 } from "@/components/portfolio-3d/stage-aside";
 import { StageSpine } from "@/components/portfolio-3d/stage-spine";
-import { profile, totalPages } from "@/components/portfolio-3d/sections-data";
+import { profile } from "@/components/portfolio-3d/sections-data";
+import { scrollToStage } from "@/components/portfolio-3d/scroll-to-stage";
 
 const SceneCanvas = dynamic(
   () =>
@@ -70,43 +71,17 @@ export function Portfolio3DExperience() {
     setActiveIndex(index);
   }, []);
 
+  const activeIndexRef = useRef(activeIndex);
+  activeIndexRef.current = activeIndex;
+
   const onJump = useCallback((pageIndex: number) => {
     const el = scrollerRef.current;
     if (!el) return;
-    const ids = [
-      "intro",
-      "about",
-      "experience",
-      "projects",
-      "skills",
-      "education",
-      "voice",
-      "contact",
-    ];
-    const stage = el.querySelector<HTMLElement>(
-      `[data-stage="${ids[pageIndex] ?? ids[0]}"]`
-    );
-    if (!stage) return;
+    const from = activeIndexRef.current;
     setActiveIndex(pageIndex);
-    const to = Math.max(0, stage.offsetTop);
-    const from = el.scrollTop;
-    el.style.scrollSnapType = "none";
-    el.classList.remove("scroll-smooth");
-    const duration = 620;
-    const start = performance.now();
-    const ease = (t: number) => 1 - Math.pow(1 - t, 3);
-    const step = (now: number) => {
-      const t = Math.min(1, (now - start) / duration);
-      el.scrollTop = from + (to - from) * ease(t);
-      if (t < 1) {
-        window.requestAnimationFrame(step);
-        return;
-      }
-      el.scrollTop = to;
-      el.classList.add("scroll-smooth");
-      el.style.scrollSnapType = "y proximity";
-    };
-    window.requestAnimationFrame(step);
+    // Leaving intro toggles the aside grid — wait for that reflow
+    const settleMs = from === 0 || pageIndex === 0 ? 140 : 50;
+    scrollToStage(el, pageIndex, { settleMs });
   }, []);
 
   const onBrandComplete = useCallback(() => {
