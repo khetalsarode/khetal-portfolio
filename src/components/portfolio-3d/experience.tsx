@@ -80,7 +80,7 @@ export function Portfolio3DExperience() {
     const from = activeIndexRef.current;
     setActiveIndex(pageIndex);
     // Leaving intro toggles the aside grid — wait for that reflow
-    const settleMs = from === 0 || pageIndex === 0 ? 140 : 50;
+    const settleMs = from === 0 || pageIndex === 0 ? 120 : 50;
     scrollToStage(el, pageIndex, { settleMs });
   }, []);
 

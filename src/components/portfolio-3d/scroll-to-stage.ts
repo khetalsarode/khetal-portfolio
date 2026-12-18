@@ -40,14 +40,29 @@ export function scrollToStage(
   );
   if (!stage) return;
 
+  // Ignore duplicate jumps to the same stage while one is already in flight
+  if (pageIndex === targetPageIndex && isStageScrollAnimating()) {
+    return;
+  }
+
   const animId = ++activeAnim;
   targetPageIndex = pageIndex;
   animatingUntil = performance.now() + settleMs + duration + 120;
   scroller.style.scrollSnapType = "none";
   scroller.classList.remove("scroll-smooth");
 
+  const finish = () => {
+    if (animId !== activeAnim) return;
+    scroller.scrollTop = Math.max(0, stage.offsetTop);
+    scroller.classList.add("scroll-smooth");
+    scroller.style.scrollSnapType = "y proximity";
+    animatingUntil = performance.now() + 80;
+  };
+
   const run = () => {
     if (animId !== activeAnim) return;
+    // Force layout read after intro↔aside grid swap
+    void scroller.offsetHeight;
     const from = scroller.scrollTop;
     const start = performance.now();
     const ease = (t: number) => 1 - Math.pow(1 - t, 3);
@@ -62,11 +77,11 @@ export function scrollToStage(
         window.requestAnimationFrame(step);
         return;
       }
-      // Remeasure in case layout shifted during the animation
+      // Remeasure after paint in case the aside grid finished late
       scroller.scrollTop = Math.max(0, stage.offsetTop);
-      scroller.classList.add("scroll-smooth");
-      scroller.style.scrollSnapType = "y proximity";
-      animatingUntil = performance.now() + 80;
+      window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(finish);
+      });
     };
 
     window.requestAnimationFrame(step);

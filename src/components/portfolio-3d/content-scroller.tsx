@@ -56,6 +56,8 @@ function Stage({
   active?: boolean;
 }) {
   const ref = useRef<HTMLElement | null>(null);
+  const activeRef = useRef(active);
+  activeRef.current = active;
   const [visible, setVisible] = useState(active);
 
   useEffect(() => {
@@ -63,6 +65,11 @@ function Stage({
     if (!node) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
+        // Active stage stays lit during programmatic jumps (ratio is low mid-flight)
+        if (activeRef.current) {
+          setVisible(true);
+          return;
+        }
         if (entry.isIntersecting && entry.intersectionRatio >= 0.42) {
           setVisible(true);
         } else if (entry.intersectionRatio < 0.12) {
@@ -77,9 +84,7 @@ function Stage({
 
   useEffect(() => {
     if (!active) return;
-    // Wait for the section snap + warp delay, then reveal calmly
-    const timer = window.setTimeout(() => setVisible(true), 360);
-    return () => window.clearTimeout(timer);
+    setVisible(true);
   }, [active]);
 
   return (
@@ -318,7 +323,7 @@ export function ContentScroller({
       if (next === from) return false;
 
       // Intro toggles the aside grid — give layout time before measuring
-      const settleMs = from === 0 || next === 0 ? 140 : 70;
+      const settleMs = from === 0 || next === 0 ? 120 : 70;
 
       locked = true;
       pulseWarp(1200, 240);
@@ -401,7 +406,7 @@ export function ContentScroller({
         locked = true;
         activeIndexRef.current = 0;
         onProgress(0, 0);
-        jumpToRef.current(0, 140);
+        jumpToRef.current(0, 120);
         window.clearTimeout(unlockTimer);
         unlockTimer = window.setTimeout(() => {
           locked = false;
@@ -415,7 +420,7 @@ export function ContentScroller({
         const last = totalPages - 1;
         activeIndexRef.current = last;
         onProgress(1, last);
-        jumpToRef.current(last, 140);
+        jumpToRef.current(last, 120);
         window.clearTimeout(unlockTimer);
         unlockTimer = window.setTimeout(() => {
           locked = false;
