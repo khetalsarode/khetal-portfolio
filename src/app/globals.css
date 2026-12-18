@@ -223,8 +223,8 @@ html.light {
   }
 
   .scene-atmosphere {
-    opacity: 0.42;
-    filter: saturate(0.85) blur(0.2px);
+    opacity: 0.48;
+    filter: saturate(0.88);
   }
 
   .scene-reading-scrim {

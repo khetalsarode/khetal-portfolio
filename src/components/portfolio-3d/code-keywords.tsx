@@ -248,7 +248,7 @@ export function CodeKeywords() {
           style={{
             top: `${item.topPct}%`,
             left: `${item.leftPct}%`,
-            opacity: 0.14 + item.depth * 0.12,
+            opacity: 0.2 + item.depth * 0.14,
           }}
           data-keyword={item.text}
         >
