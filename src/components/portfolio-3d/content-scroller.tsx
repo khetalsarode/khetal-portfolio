@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { ArchitectureTour } from "@/components/portfolio-3d/architecture-tour";
 import { HeroOrbit } from "@/components/portfolio-3d/hero-orbit";
 import {
   profile,
@@ -37,7 +38,7 @@ function Panel({
   return (
     <div
       className={cn(
-        "theme-panel panel-scroll h-full max-h-[calc(100svh-9.5rem)] w-full overflow-y-auto overscroll-contain rounded-2xl border p-4 backdrop-blur-xl sm:max-h-[calc(100svh-8rem)] sm:p-6 md:p-8 lg:max-h-[calc(100svh-7.5rem)] lg:p-8",
+        "theme-panel panel-scroll h-full max-h-[calc(100svh-9.5rem)] w-full overflow-y-auto overscroll-contain rounded-2xl border p-4 pb-24 backdrop-blur-xl sm:max-h-[calc(100svh-8rem)] sm:p-6 sm:pb-20 md:p-8 lg:max-h-[calc(100svh-7.5rem)] lg:p-8 lg:pb-8",
         className
       )}
     >
@@ -221,16 +222,21 @@ type ContentScrollerProps = {
   onProgress: (progress: number, index: number) => void;
   scrollerRef: React.MutableRefObject<HTMLDivElement | null>;
   activeIndex?: number;
+  onProjectChange?: (projectName: string) => void;
 };
 
 export function ContentScroller({
   onProgress,
   scrollerRef,
   activeIndex = 0,
+  onProjectChange,
 }: ContentScrollerProps) {
   const localRef = useRef<HTMLDivElement | null>(null);
   const activeIndexRef = useRef(activeIndex);
   const [selectedSkill, setSelectedSkill] = useState<string | null>(null);
+  const [selectedProject, setSelectedProject] = useState<string>(
+    profile.projects[0]?.name ?? ""
+  );
   const [roleIndex, setRoleIndex] = useState(0);
 
   useEffect(() => {
@@ -244,6 +250,11 @@ export function ContentScroller({
       ),
     [selectedSkill]
   );
+
+  const activeProject =
+    filteredProjects.find((project) => project.name === selectedProject) ??
+    filteredProjects[0] ??
+    profile.projects[0];
 
   const filteredExperience = useMemo(
     () =>
@@ -451,7 +462,16 @@ export function ContentScroller({
   const onSkillSelect = (skill: string) => {
     const next = selectedSkill === skill ? null : skill;
     setSelectedSkill(next);
-    if (next) jumpTo(stageIndex.projects);
+    if (next) {
+      const match = profile.projects.find((project) =>
+        skillMatches(next, project.stack)
+      );
+      if (match) {
+        setSelectedProject(match.name);
+        onProjectChange?.(match.name);
+      }
+      jumpTo(stageIndex.projects);
+    }
   };
 
   return (
@@ -688,7 +708,7 @@ export function ContentScroller({
         <Panel>
           <TypeText
             as="p"
-            text="// PROJECTS — SELECTED BUILDS"
+            text="// PROJECTS — ARCHITECTURE TOUR"
             delay={40}
             cps={40}
             caret={false}
@@ -696,7 +716,7 @@ export function ContentScroller({
           />
           <TypeText
             as="h2"
-            text="Selected builds"
+            text="How the builds move"
             delay={180}
             cps={36}
             className="mt-3 font-display text-2xl font-semibold theme-text tracking-tight sm:text-3xl md:text-4xl"
@@ -706,7 +726,7 @@ export function ContentScroller({
             text={
               selectedSkill
                 ? `Filtered by ${selectedSkill}.`
-                : "Milestone projects with problem → approach → result case studies."
+                : "Pick a project, pan the diagram, and inspect each step from source to output."
             }
             delay={480}
             cps={48}
@@ -722,56 +742,81 @@ export function ContentScroller({
               Show all projects
             </button>
           ) : null}
-          <Roadmap>
-            {(selectedSkill ? filteredProjects : profile.projects).map(
-              (project, index, list) => (
-                <RoadmapItem
-                  key={project.name}
-                  index={index}
-                  title={project.name}
-                  isLast={index === list.length - 1}
-                  highlighted={Boolean(selectedSkill)}
-                >
+
+          {filteredProjects.length === 0 ? (
+            <p className="theme-muted mt-6 text-sm">
+              No selected builds use {selectedSkill}. Clear the filter to see the
+              architecture tours.
+            </p>
+          ) : (
+            <>
+              <div className="mt-5 flex flex-wrap gap-2">
+                {filteredProjects.map((project) => (
+                  <button
+                    key={project.name}
+                    type="button"
+                    onClick={() => {
+                      setSelectedProject(project.name);
+                      onProjectChange?.(project.name);
+                    }}
+                    className={cn(
+                      "rounded-full border px-3 py-1.5 text-xs font-medium transition",
+                      activeProject?.name === project.name
+                        ? "border-fuchsia-400/50 bg-fuchsia-500/15 theme-accent-label"
+                        : "border-purple-300/20 theme-soft hover:border-fuchsia-400/40"
+                    )}
+                  >
+                    {project.name}
+                  </button>
+                ))}
+              </div>
+
+              {activeProject ? (
+                <div className="mt-5">
+                  <TypeText
+                    as="h3"
+                    text={activeProject.name}
+                    delay={200}
+                    cps={40}
+                    className="font-display text-xl font-semibold theme-text sm:text-2xl"
+                  />
                   <TypeText
                     as="p"
-                    text={project.description}
-                    delay={typeDelay(index, 620, 180)}
-                    cps={56}
+                    text={activeProject.description}
+                    delay={360}
+                    cps={52}
                     caret={false}
-            className="mt-2 theme-muted text-sm leading-relaxed"
+                    className="mt-2 theme-muted text-sm leading-relaxed"
                   />
-                  {"caseStudy" in project && project.caseStudy ? (
+                  {"architecture" in activeProject &&
+                  activeProject.architecture ? (
+                    <ArchitectureTour
+                      key={activeProject.name}
+                      architecture={activeProject.architecture}
+                    />
+                  ) : null}
+                  {"caseStudy" in activeProject && activeProject.caseStudy ? (
                     <div className="mt-4 space-y-3 border-t border-purple-300/15 pt-4">
                       {(
                         [
-                          ["Problem", project.caseStudy.problem],
-                          ["Approach", project.caseStudy.approach],
-                          ["Result", project.caseStudy.result],
+                          ["Problem", activeProject.caseStudy.problem],
+                          ["Approach", activeProject.caseStudy.approach],
+                          ["Result", activeProject.caseStudy.result],
                         ] as const
-                      ).map(([label, text], caseIndex) => (
+                      ).map(([label, text]) => (
                         <div key={label}>
-                          <TypeText
-                            as="p"
-                            text={label}
-                            delay={typeDelay(index, 780, 180) + caseIndex * 260}
-                            cps={34}
-                            caret={false}
-            className="font-mono text-[0.65rem] tracking-[0.12em] text-fuchsia-700/90 dark:text-fuchsia-300/90 uppercase"
-                          />
-                          <TypeText
-                            as="p"
-                            text={text}
-                            delay={typeDelay(index, 860, 180) + caseIndex * 260}
-                            cps={56}
-                            caret={false}
-            className="mt-1 theme-muted text-sm leading-relaxed"
-                          />
+                          <p className="font-mono text-[0.65rem] tracking-[0.12em] text-fuchsia-700/90 uppercase dark:text-fuchsia-300/90">
+                            {label}
+                          </p>
+                          <p className="mt-1 theme-muted text-sm leading-relaxed">
+                            {text}
+                          </p>
                         </div>
                       ))}
                     </div>
                   ) : null}
                   <div className="mt-3 flex flex-wrap items-center gap-2">
-                    {project.stack.map((item) => (
+                    {activeProject.stack.map((item) => (
                       <button
                         key={item}
                         type="button"
@@ -787,7 +832,7 @@ export function ContentScroller({
                       </button>
                     ))}
                     <a
-                      href={project.href}
+                      href={activeProject.href}
                       target="_blank"
                       rel="noreferrer"
                       className="ml-auto text-xs font-medium text-fuchsia-700 hover:text-fuchsia-600 dark:text-fuchsia-300 dark:hover:text-fuchsia-200"
@@ -795,10 +840,10 @@ export function ContentScroller({
                       Open on GitHub
                     </a>
                   </div>
-                </RoadmapItem>
-              )
-            )}
-          </Roadmap>
+                </div>
+              ) : null}
+            </>
+          )}
         </Panel>
       </Stage>
 

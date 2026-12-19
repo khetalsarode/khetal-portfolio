@@ -4,7 +4,7 @@ export const stages = [
   { id: "hero", label: "Intro", eyebrow: "Introduction" },
   { id: "about", label: "About", eyebrow: "Profile" },
   { id: "experience", label: "Experience", eyebrow: "Career roadmap" },
-  { id: "projects", label: "Projects", eyebrow: "Project roadmap" },
+  { id: "projects", label: "Projects", eyebrow: "Architecture tour" },
   { id: "skills", label: "Skills", eyebrow: "Skills map" },
   { id: "education", label: "Education", eyebrow: "Learning roadmap" },
   { id: "voice", label: "Voice", eyebrow: "Recommendations" },

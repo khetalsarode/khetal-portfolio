@@ -9,6 +9,7 @@ import { cn } from "cn";
 type StageAsideProps = {
   activeIndex: number;
   className?: string;
+  projectName?: string;
 };
 
 function AsideShell({
@@ -172,8 +173,10 @@ function ExperienceAside() {
   );
 }
 
-function ProjectsAside({ cycle }: { cycle: number }) {
-  const project = profile.projects[cycle % profile.projects.length];
+function ProjectsAside({ projectName }: { projectName?: string }) {
+  const project =
+    profile.projects.find((item) => item.name === projectName) ??
+    profile.projects[0];
 
   return (
     <AsideShell
@@ -182,7 +185,7 @@ function ProjectsAside({ cycle }: { cycle: number }) {
       title={project.name}
     >
       <p className="mb-4 text-sm leading-relaxed theme-soft sm:mb-5">
-        A visual signature for this build, plus the stack in focus.
+        Open Projects to pan the architecture diagram and inspect each step.
       </p>
       <div className="stage-aside-item mb-5 aspect-[280/180] w-full">
         <ProjectVisual name={project.name} className="h-full" />
@@ -344,17 +347,8 @@ function ContactAside() {
   );
 }
 
-function useStageBody(activeIndex: number) {
-  const [projectCycle, setProjectCycle] = useState(0);
+function useStageBody(activeIndex: number, projectName?: string) {
   const stage = stages[activeIndex] ?? stages[0];
-
-  useEffect(() => {
-    if (stage.id !== "projects") return;
-    const id = window.setInterval(() => {
-      setProjectCycle((value) => value + 1);
-    }, 3800);
-    return () => window.clearInterval(id);
-  }, [stage.id]);
 
   switch (stage.id) {
     case "about":
@@ -362,7 +356,7 @@ function useStageBody(activeIndex: number) {
     case "experience":
       return <ExperienceAside />;
     case "projects":
-      return <ProjectsAside cycle={projectCycle} />;
+      return <ProjectsAside projectName={projectName} />;
     case "skills":
       return <SkillsAside />;
     case "education":
@@ -376,8 +370,12 @@ function useStageBody(activeIndex: number) {
   }
 }
 
-export function StageAside({ activeIndex, className }: StageAsideProps) {
-  const body = useStageBody(activeIndex);
+export function StageAside({
+  activeIndex,
+  className,
+  projectName,
+}: StageAsideProps) {
+  const body = useStageBody(activeIndex, projectName);
 
   return (
     <aside
@@ -395,9 +393,15 @@ export function StageAside({ activeIndex, className }: StageAsideProps) {
   );
 }
 
-export function MobileAnalysisSheet({ activeIndex }: { activeIndex: number }) {
+export function MobileAnalysisSheet({
+  activeIndex,
+  projectName,
+}: {
+  activeIndex: number;
+  projectName?: string;
+}) {
   const [open, setOpen] = useState(false);
-  const body = useStageBody(activeIndex);
+  const body = useStageBody(activeIndex, projectName);
   const stage = stages[activeIndex] ?? stages[0];
 
   useEffect(() => {
@@ -419,7 +423,7 @@ export function MobileAnalysisSheet({ activeIndex }: { activeIndex: number }) {
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="theme-accent-label theme-hud rounded-md border border-fuchsia-400/30 px-3 py-2 text-xs font-semibold shadow-lg backdrop-blur-md"
+          className="theme-accent-label theme-hud mr-24 rounded-md border border-fuchsia-400/30 px-3 py-2 text-xs font-semibold shadow-lg backdrop-blur-md"
         >
           Stage analysis · {stage.label}
         </button>

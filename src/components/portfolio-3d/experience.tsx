@@ -31,6 +31,7 @@ export function Portfolio3DExperience() {
   const [mountScene, setMountScene] = useState(false);
   const [brandReady, setBrandReady] = useState(false);
   const [terminalOpen, setTerminalOpen] = useState(false);
+  const [projectName, setProjectName] = useState("Customer Analytics with Python");
   const scrollerRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -153,17 +154,20 @@ export function Portfolio3DExperience() {
               onProgress={onProgress}
               scrollerRef={scrollerRef}
               activeIndex={activeIndex}
+              onProjectChange={setProjectName}
             />
           </div>
           {isDesktop && activeIndex > 0 ? (
             <div className="stage-panel-shell min-h-0 min-w-0">
-              <StageAside activeIndex={activeIndex} />
+              <StageAside activeIndex={activeIndex} projectName={projectName} />
             </div>
           ) : null}
         </div>
       </div>
 
-      {!isDesktop ? <MobileAnalysisSheet activeIndex={activeIndex} /> : null}
+      {!isDesktop ? (
+        <MobileAnalysisSheet activeIndex={activeIndex} projectName={projectName} />
+      ) : null}
       <DevTerminal
         onJump={onJump}
         brandReady={brandReady}
