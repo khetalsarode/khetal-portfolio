@@ -4,9 +4,8 @@ import {
   createContext,
   useCallback,
   useContext,
-  useEffect,
   useMemo,
-  useState,
+  useSyncExternalStore,
 } from "react";
 
 export type ThemeMode = "dark" | "light";
@@ -19,6 +18,7 @@ type ThemeContextValue = {
 };
 
 const STORAGE_KEY = "khetal-portfolio-theme";
+const listeners = new Set<() => void>();
 
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
@@ -30,27 +30,34 @@ function applyTheme(theme: ThemeMode) {
   root.style.colorScheme = theme;
 }
 
-export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = useState<ThemeMode>("dark");
-  const [ready, setReady] = useState(false);
+function readTheme(): ThemeMode {
+  const stored = window.localStorage.getItem(STORAGE_KEY);
+  if (stored === "light" || stored === "dark") return stored;
+  return window.matchMedia("(prefers-color-scheme: light)").matches
+    ? "light"
+    : "dark";
+}
 
-  useEffect(() => {
-    const stored = window.localStorage.getItem(STORAGE_KEY);
-    const initial: ThemeMode =
-      stored === "light" || stored === "dark"
-        ? stored
-        : window.matchMedia("(prefers-color-scheme: light)").matches
-          ? "light"
-          : "dark";
-    setThemeState(initial);
-    applyTheme(initial);
-    setReady(true);
-  }, []);
+function subscribe(listener: () => void) {
+  listeners.add(listener);
+  window.addEventListener("storage", listener);
+  return () => {
+    listeners.delete(listener);
+    window.removeEventListener("storage", listener);
+  };
+}
+
+function emit() {
+  listeners.forEach((listener) => listener());
+}
+
+export function ThemeProvider({ children }: { children: React.ReactNode }) {
+  const theme = useSyncExternalStore(subscribe, readTheme, () => "dark" as const);
 
   const setTheme = useCallback((next: ThemeMode) => {
-    setThemeState(next);
-    applyTheme(next);
     window.localStorage.setItem(STORAGE_KEY, next);
+    applyTheme(next);
+    emit();
   }, []);
 
   const toggleTheme = useCallback(() => {
@@ -58,8 +65,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   }, [setTheme, theme]);
 
   const value = useMemo(
-    () => ({ theme, ready, toggleTheme, setTheme }),
-    [theme, ready, toggleTheme, setTheme]
+    () => ({ theme, ready: true, toggleTheme, setTheme }),
+    [theme, toggleTheme, setTheme]
   );
 
   return (

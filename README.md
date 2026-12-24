@@ -1,18 +1,17 @@
-# Khetal Sarode — Portfolio
+# Khetal Sarode — Developer Portfolio
 
 Personal portfolio site for **Khetal Sarode**, Python Developer based in Mumbai.
 
 ## What’s included
 
-- Full-viewport **3D portfolio journey** (React Three Fiber + scroll)
-- Stages: Intro, About, Experience, Projects, Skills, Education, Voice, Contact
-- Roadmap timelines, project architecture tours, work highlights, interactive skill filter
-- Responsive layout: mobile analysis sheet, tablet-friendly panels, desktop two-column frame
-- Fast first paint: UI loads first, 3D scene is deferred and code-split
-- Recommendations, availability focus, and downloadable resume PDF
-- Contact links (email, phone, LinkedIn, GitHub)
+- Developer workspace UI: file explorer, editor tabs, outline, status bar
+- Same profile content as the professional portfolio: about, experience, projects, skills, education, recommendations, contact
+- Command palette (`Ctrl/Cmd+K`) and interactive terminal (`` ` ``)
+- Skill filter across experience and repositories
+- Project case studies with architecture flow
+- Dark and light themes, resume PDF, GitHub / LinkedIn / email / phone
 
-Theme direction: cyberpunk developer aesthetic — purple/cyan neon, terminal boot loader, pill nav, HELLO WORLD hero with orbiting tech marks, floating code windows, perspective grid, and scroll-synced 3D journey. Profile content stays in `src/data/profile.ts`.
+Theme direction: **khetal.runtime** — a Python workspace look with warm charcoal, gold, and blueprint cyan. Profile content stays in `src/data/profile.ts`.
 
 ## Run locally
 

@@ -5,12 +5,7 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   experimental: {
-    optimizePackageImports: [
-      "three",
-      "@react-three/fiber",
-      "@react-three/drei",
-      "lucide-react",
-    ],
+    optimizePackageImports: ["lucide-react"],
   },
   turbopack: {
     rules: {

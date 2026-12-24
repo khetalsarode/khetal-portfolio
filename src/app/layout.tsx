@@ -1,27 +1,27 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Sans, JetBrains_Mono, Sora } from "next/font/google";
+import { Bricolage_Grotesque, Figtree, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 
-const sora = Sora({
-  variable: "--font-sora",
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
   subsets: ["latin"],
 });
 
-const plexSans = IBM_Plex_Sans({
-  variable: "--font-plex",
+const figtree = Figtree({
+  variable: "--font-figtree",
+  subsets: ["latin"],
+});
+
+const plexMono = IBM_Plex_Mono({
+  variable: "--font-plex-mono",
   subsets: ["latin"],
   weight: ["400", "500", "600"],
-});
-
-const jetbrains = JetBrains_Mono({
-  variable: "--font-jetbrains",
-  subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
   title: "Khetal Sarode — Python Developer",
   description:
-    "Professional portfolio of Khetal Sarode, Python Developer in Mumbai specializing in Flask, Django, React, MySQL, and data automation.",
+    "Developer portfolio of Khetal Sarode, Python Developer in Mumbai specializing in Flask, Django, React, MySQL, and data automation.",
   icons: {
     icon: [{ url: "/ks-logo.svg", type: "image/svg+xml" }],
     apple: [{ url: "/ks-logo.svg" }],
@@ -49,15 +49,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${sora.variable} ${plexSans.variable} ${jetbrains.variable} dark h-full antialiased`}
+      className={`${bricolage.variable} ${figtree.variable} ${plexMono.variable} dark h-full antialiased`}
       suppressHydrationWarning
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
       </head>
-      <body className="theme-shell min-h-full overflow-hidden">
-        {children}
-      </body>
+      <body className="min-h-full">{children}</body>
     </html>
   );
 }
